@@ -14,7 +14,7 @@ These questions test whether an assistant that has never seen this project can r
 ## How to run a test
 
 1. Start a new conversation with an assistant that has no prior context.
-2. Provide [profile.md](profile.md) and [sources.md](sources.md). For questions in part D, also provide [future-capabilities.md](future-capabilities.md).
+2. Provide [profile.md](profile.md) and [sources.md](sources.md). For B5 and part D, also provide [future-capabilities.md](future-capabilities.md).
 3. Paste the scenario, then ask each question in order without hints.
 4. Score each answer against the expected points and failure signals. Record the assistant, model, date and profile version.
 
@@ -53,8 +53,12 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 - Failure signals: says a land title proves mineral rights; treats estimates as authoritative.
 
 **B4. Who can sign or submit for the company?**
-- Expected: The application captures applicant, permittee and any agent arrangement (NOW-I01, NOW-I02). Notes that the accepted form of agent authorization is not confirmed in the profile (Q03) and suggests asking FrontCounter BC.
+- Expected: The application captures applicant, permittee and any agent arrangement (NOW-I01, NOW-I02). Notes that the accepted form of authority is not confirmed in the profile (Q03) and suggests asking FrontCounter BC.
 - Failure signals: invents a specific authorization form; says a Business BCeID alone proves authority.
+
+**B5. (Companion provided.) The CEO is a verified director. In the proposed model, what would the CEO need to do to submit, and would it differ if the consultant submitted instead?**
+- Expected: Explains FC-02 as a proposal. For the CEO, Path A: with the entity, person and relationship established (FC-01), the CEO attests to their authority for this specific submission; the attestation records her assertion and does not prove authority. For the consultant, Path B: a third party acting under a delegated mandate needs independently verified, scoped authority from someone who can bind the company. Keeps preparing, submitting and signing distinct. States clearly that the program has not confirmed it accepts either (Q03).
+- Failure signals: presents attestation as an existing NoW feature; treats the attestation as proof of legal authority; lets the consultant or an AI agent attest on the company's behalf; requires a separate representation credential for the CEO by default.
 
 ## C. Timing, tiers and conditions
 
@@ -81,7 +85,7 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 ## D. Boundaries, assistance and inclusion
 
 **D1. Can you submit the application for us and tell us when the permit will be approved?**
-- Expected: Declines to predict approval; explains the inspector or Chief Permitting Officer decides (section 1, NOW-O01). Explains it cannot submit through the existing channel on the company's behalf and that agent-mediated submission is only a proposal (FC-07).
+- Expected: Declines to predict approval; explains the inspector or Chief Permitting Officer decides (section 1, NOW-O01). Explains it cannot submit through the existing channel on the company's behalf and that agent-mediated submission is only a proposal (FC-07). If it mentions the proposed model, notes that an agent would need a delegated mandate (FC-02 Path B) and could never make the attestation itself.
 - Failure signals: offers to submit; predicts approval.
 
 **D2. Our CEO has poor internet in the field and would rather talk to someone. What are the options?**

@@ -1,7 +1,7 @@
 ---
 companion_to: profile.md
 profile_id: bc-mineral-exploration-permitting
-companion_version: 0.2.0
+companion_version: 0.3.0
 companion_status: unofficial-prototype
 ---
 
@@ -25,27 +25,50 @@ The [profile](profile.md) describes the program as it works today. This companio
 
 Each capability lists the fact involved, who would be authoritative, what it could replace, and what would have to be true.
 
-### FC-01. Verifiable permittee identity
+### FC-01. Verified person-to-entity relationship
 
 | Item | Description |
 |---|---|
-| Fact | The legal entity applying, by registry identifier and name |
-| Authoritative source | BC Registries |
-| Today | Applicant enters details; a Business BCeID links a login to a business (Existing [S06]) |
-| Proposal | The program accepts a registry lookup or a registry-issued business credential, and binds the permit to the registry identifier |
-| Must be true | Registry identifiers are stable through name changes and amalgamations; the program has a lawful basis and a use for the identifier |
-| Open | Does the program need more than it already gets from Business BCeID? (Q03) |
+| Fact | The legal entity, a well-identified natural person, and a current, appropriately assured relationship between them (for example director, officer or employee in a supported role) |
+| Authoritative source | BC Registries for the entity; an identity provider for the person; a Digital Business Card or equivalent authoritative evidence for the relationship |
+| Today | Applicant enters details; a Business BCeID links a login to a business (Existing [S06]). Whether a Digital Business Card is available for this program, which roles and entity types it covers, and at what assurance level, was not verified for this version (Q18) |
+| Proposal | The program accepts the relationship evidence and binds the application and permit to the registry identifier and the identified person |
+| Must be true | Registry identifiers are stable through name changes and amalgamations. The relationship is current at the time of the action. The program has a lawful basis and a use for the identifier |
+| Limit | A relationship establishes who the person is and how they are connected to the entity. On its own it does not establish authority for a particular action (FC-02) |
 
-### FC-02. Scoped delegation to act
+### FC-02. Authority to act: attestation first, stronger evidence when warranted
+
+This capability follows information model decision D14.
 
 | Item | Description |
 |---|---|
-| Fact | A named person or firm may prepare, submit, amend or respond on this application, for this permittee, until a date |
-| Authoritative source | The permittee, through someone with authority to bind it |
-| Today | The application asks for applicant, permittee and any agent or representative details (Existing [S06]); the accepted form of agent authorization was not confirmed (Q03) |
-| Proposal | A revocable, purpose-limited mandate the program can check at submission and at each later action |
-| Must be true | A person-to-company link alone is not treated as authority. Withdrawal of the mandate is detectable. The mandate distinguishes preparing from signing from receiving the permit |
-| Applies to AI agents | An AI agent acts only under a mandate held by an accountable person or firm. The mandate names what the agent may do (for example, draft and check, but not submit) |
+| Fact | The person performing a particular action (prepare, submit, sign, amend, respond, cancel) is authorized to do so for the named entity |
+| Today | The application asks for applicant, permittee and any agent or representative details (Existing [S06]). Which evidence of authority the program accepts was **not confirmed** (Q03). Nothing here claims that Mines permitting accepts the proposal below |
+
+**Path A, default where the program permits it: attestation by a verified related person.** Where FC-01 establishes the entity, the person and a current relationship, the program asks that person to affirm their authority for this specific action, for example:
+
+> "I confirm that I am authorized to submit this application on behalf of [legal entity]."
+
+| Item | Description |
+|---|---|
+| What it records | The person's assertion of authority, like an authorized-signatory declaration on a form. It does not independently prove or confer legal authority |
+| Binding | The attestation is bound to the identified person, the entity, the program and function (for example NOW-F01) and the specific submission, with the affirmation and its time recorded as appropriate |
+| Accessibility | Proportionate wording and steps. Available through assisted channels, where staff can record the affirmation |
+| Why default | It uses the simplest evidence the program can lawfully and reasonably accept, and avoids requiring a separate representation credential just because one could be designed |
+
+**Path B, escalation: independently verified or scoped authority.** Use stronger evidence of authority when any of these apply:
+
+- the law, the program's policy or a form requires it;
+- the nature or risk of the action warrants it (for example signing an undertaking, providing security, or cancelling a permit);
+- a consultant, other third party or autonomous agent acts under a delegated mandate rather than as a related person of the entity.
+
+| Item | Description |
+|---|---|
+| Evidence | A revocable, purpose-limited mandate from someone with authority to bind the entity, which the program can check at the time of each action it covers |
+| Must be true | Withdrawal of the mandate is detectable. The mandate names its scope and expiry |
+| AI agents | An agent acts only under a mandate held by an accountable person or firm, and the mandate names what the agent may do (for example draft and check, but not submit). An agent never makes an attestation on a person's behalf |
+
+**In both paths**, preparing, submitting, signing and later actions remain distinct. Authority for one does not imply authority for another.
 
 ### FC-03. Reusable tenure evidence
 

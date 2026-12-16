@@ -123,6 +123,25 @@ A profile does **not** document internal adjudication workflows, staffing, syste
 
 **Why.** "Get to Everyone". An assistant should be able to route a person to a human channel as readily as to a form.
 
+### D14. Authority to act is attestation-first, with stronger evidence when warranted
+
+**Status.** Direction from the project owner, 16 December 2026. Applies to all profiles and companions. A proposed design option, not a claim about what any program accepts today.
+
+**Decision.** Profiles and companions distinguish a verified **relationship** between a person and an entity from **authority** for a particular interaction.
+
+- Where a Digital Business Card or equivalent authoritative evidence establishes the legal entity, a well-identified natural person and a current, appropriately assured relationship between them, and the receiving program permits it, the default is to ask that person to **attest** to their authority for the specific action. For example: "I confirm that I am authorized to submit this application on behalf of [legal entity]."
+- The attestation records the person's assertion, like an authorized-signatory declaration. It does not prove or confer legal authority.
+- It is bound to the person, the entity, the program and function, and the specific transaction, with the affirmation and its time recorded as appropriate. It stays proportionate and accessible, including through assisted channels.
+- **Escalate** to independently verified or scoped authority where law or policy requires it, where the nature or risk of the action warrants it, or where a consultant, other third party or autonomous agent acts under a delegated mandate.
+- Preparing, submitting, signing and later actions remain distinct.
+- Do not require a separate representation or delegation credential merely because one could be designed. Use the simplest evidence the receiving program can lawfully and reasonably accept.
+
+**How profiles express it.** A profile's inputs table states what evidence of authority the program actually accepts today, or records it as unknown (for example Q03). The attestation-first model belongs in the future-capabilities companion until a program adopts it.
+
+**Why.** Most actions by a company's own officers do not need a separate credential; a signatory declaration already serves that purpose on paper. Defaulting to a heavier mechanism would raise the cost for applicants and programs without a demonstrated need. Delegation to outsiders and agents is where independent evidence adds real assurance.
+
+**Applied in.** FC-01 and FC-02 in the Notice of Work companion; evaluation questions B4, B5 and D1.
+
 ## Not decided
 
 - A universal schema for profiles. Deliberately deferred until more profiles exist.
