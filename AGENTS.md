@@ -14,6 +14,7 @@ Independent research and demonstration of **Governed Program Profiles**, a propo
 - Do not add confidential information, private research documents, or nonpublic government material.
 - Do not use government logos, branding, or anything that implies endorsement.
 - Each program keeps its own legal authority and decisions. Do not describe an AI assistant or profile as making or approving a program decision.
+- Content is licensed CC BY 4.0 (see `LICENSE`). Only add third-party material that is compatible with that licence and properly attributed.
 - Use Markdown, branches, and pull requests for substantive changes. Do not merge without the owner's approval.
 
 ## Not yet in scope
@@ -24,4 +25,3 @@ Do not create, without explicit direction:
 - application code
 - deployment infrastructure or CI/CD
 - cryptographic implementations
-- a license file (the owner will decide licensing)
