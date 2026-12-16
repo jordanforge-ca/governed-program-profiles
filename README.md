@@ -67,7 +67,7 @@ The profile is unofficial. There is no application code or cryptographic impleme
 
 ## Website
 
-The profiles are published as a static website at <https://jordanforge-ca.github.io/governed-program-profiles/>, with an executive introduction to the demonstration, a profile catalogue and a copyable demonstration prompt for ChatGPT, Microsoft Copilot or a similar assistant. Every page is generated from the Markdown in this repository; see [`site/README.md`](site/README.md).
+The profiles are published as a static website at <https://profiles.jordanforge.ca/>, with an executive introduction to the demonstration, a profile catalogue and a copyable demonstration prompt for ChatGPT, Microsoft Copilot or a similar assistant. Every page is generated from the Markdown in this repository; see [`site/README.md`](site/README.md).
 
 ## License
 

@@ -34,7 +34,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT / "site"
-DEFAULT_SITE_URL = "https://jordanforge-ca.github.io/governed-program-profiles/"
+DEFAULT_SITE_URL = "https://profiles.jordanforge.ca/"
 REPO_URL = "https://github.com/jordanforge-ca/governed-program-profiles"
 REPO_BRANCH = "main"
 
