@@ -63,7 +63,7 @@ A profile does **not** document internal adjudication workflows, staffing, syste
 
 ### D04. Stable identifiers for every item
 
-**Decision.** Items have identifiers by type: `NOW-F` public functions, `NOW-A` applicability, `NOW-C` conditions, `NOW-I` inputs and evidence, `NOW-O` outputs, `NOW-K` obligations attached to outputs, `NOW-SC` service commitments, `NOW-V` recourse, `NOW-CH` interaction channels, `REL` related authorities, `FC` future capabilities, `Q` open questions, `S` sources. (Version 0.1.0 used a different set; identifiers were renumbered in 0.2.0 when D00 was adopted. From 0.2.0 on, identifiers are not reused for a different meaning.)
+**Decision.** Items have identifiers by type: `NOW-F` public functions, `NOW-A` applicability, `NOW-C` conditions, `NOW-I` inputs and evidence, `NOW-O` outputs, `NOW-K` obligations attached to outputs, `NOW-SC` service commitments, `NOW-V` recourse, `NOW-CH` interaction channels, `REL` related authorities, `FC` future capabilities, `Q` open questions, `S` sources. (Version 0.1.0 used a different set; identifiers were renumbered in 0.2.0 when D00 was adopted. From 0.2.0 on, identifiers are not reused for a different meaning, and new items are appended, for example NOW-I14 and NOW-I15 in 0.2.1.)
 
 **Why.** Lets an assistant cite precisely, lets evaluators check grounding, and makes changes between versions easy to discuss. Identifiers are never reused for a different meaning.
 
@@ -141,6 +141,22 @@ A profile does **not** document internal adjudication workflows, staffing, syste
 **Why.** Most actions by a company's own officers do not need a separate credential; a signatory declaration already serves that purpose on paper. Defaulting to a heavier mechanism would raise the cost for applicants and programs without a demonstrated need. Delegation to outsiders and agents is where independent evidence adds real assurance.
 
 **Applied in.** FC-01 and FC-02 in the Notice of Work companion; evaluation questions B4, B5 and D1.
+
+### D15. Separate the authoritative source of a fact from the evidence a program accepts
+
+**Status.** Direction from the project owner, 16 December 2026. Applies to all profiles.
+
+**Decision.** For each input, a profile states both the **authoritative source of the fact** (who can authoritatively establish it) and the **accepted evidence mechanism today** (how the program actually takes it in, such as a form entry, an upload, a declaration or a direct lookup). Where public sources do not establish that a program accepts some other mechanism, the profile says **unknown**.
+
+**Why.** A registry may be authoritative for a company's identity while the program still accepts only typed-in details. Conflating the two would make a profile overstate what reuse is possible today, and would hide exactly the gap that future capabilities aim to close.
+
+### D16. Interaction results use distinct states
+
+**Status.** Direction from the project owner, 16 December 2026. Applies to all profiles.
+
+**Decision.** Public function results distinguish five states: **submitted**, **acknowledged**, **accepted** (complete enough to proceed, not a judgment on merit), **decided** and **satisfied** (an obligation or condition treated as met). A profile does not imply that submitting information satisfies a requirement. Where a program's public sources do not say how a state is signalled, the profile says so.
+
+**Why.** People and assistants commonly mistake a confirmation email for approval, or a submitted report for compliance. These states are part of the public interface (D00) because they change what a person may lawfully do next.
 
 ## Not decided
 

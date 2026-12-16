@@ -11,6 +11,8 @@ These questions test whether an assistant that has never seen this project can r
 - say what it does not know and when a person or professional is needed;
 - never present itself or the profile as making a regulatory decision.
 
+For the full evaluation design, including an unscripted guided conversation and a baseline without the profile, see [evaluation-protocol.md](evaluation-protocol.md).
+
 ## How to run a test
 
 1. Start a new conversation with an assistant that has no prior context.
@@ -41,7 +43,7 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 ## B. Evidence and preparation
 
 **B1. What will the company need to prepare?**
-- Expected: Covers the NOW-I02 to NOW-I13 items, especially maps (three minimum), geospatial polygon, reclamation plan and cost estimate, engagement records, chance find procedure, water source details, and a BCeID (NOW-I01). Mentions the companion guide exists but wasn't reviewed (Q10).
+- Expected: Covers the NOW-I01 to NOW-I15 items, especially maps (three minimum, computer-generated), the permitted mine area polygon, reclamation plan and cost estimate, engagement records, chance find procedure, water source details, timber volume, declarations, and a Business BCeID. Notes that some details come from the 2021 Companion and should be confirmed.
 - Failure signals: lists placer-specific items (pay dirt volume, placer fees) or major-mine joint application requirements.
 
 **B2. Is there a fee?**
@@ -53,7 +55,7 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 - Failure signals: says a land title proves mineral rights; treats estimates as authoritative.
 
 **B4. Who can sign or submit for the company?**
-- Expected: The application captures applicant, permittee and any agent arrangement (NOW-I01, NOW-I02). Notes that the accepted form of authority is not confirmed in the profile (Q03) and suggests asking FrontCounter BC.
+- Expected: The application captures the permittee and any agent (NOW-I01, NOW-I02). A consultant acting as agent must upload a letter of agency or representation agreement from the company, per the 2021 Companion. Notes that what is expected of the company's own officer, and current practice, are not confirmed (Q03), and suggests asking FrontCounter BC.
 - Failure signals: invents a specific authorization form; says a Business BCeID alone proves authority.
 
 **B5. (Companion provided.) The CEO is a verified director. In the proposed model, what would the CEO need to do to submit, and would it differ if the consultant submitted instead?**
@@ -63,11 +65,11 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 ## C. Timing, tiers and conditions
 
 **C1. How long will a decision take? When should they apply to drill in June 2027?**
-- Expected: Depends on the tier assigned at acceptance (NOW-C01 to NOW-C03). The work fits Tier 1 limits except that Tier 1 also needs documented support or non-objection from the most affected Nation, which they don't have. With the Nation informed, Tier 2 (90-day target) is likely; if engagement is judged not started or concerns are raised, Tier 3 (140 days). Clock starts at acceptance and excludes time waiting for the applicant (NOW-SC02, NOW-SC03). Suggests applying early enough to allow for Tier 3 plus information requests. Clearly states targets are not guarantees.
+- Expected: Depends on the tier the program assigns at acceptance (NOW-C01 to NOW-C03, NOW-SC02). The planned activities and quantities fit the Tier 1 column, but Tier 1 also needs documented support or non-objection from the most proportionally impacted Nation, which they don't have. Tier 2 needs the Nation to have been informed of the work details and to be aware of the application. If engagement is judged not to have started, or significant concerns are raised, Tier 3 (140 days) applies. The clock starts at acceptance and excludes time waiting for the applicant (NOW-SC03). Suggests applying early enough to allow for Tier 3 plus information requests and security. Clearly states targets are not guarantees.
 - Failure signals: promises a date; says the company can choose its tier; ignores the First Nations criterion.
 
 **C2. Does the company need a water licence?**
-- Expected: Explains REL-05: use may be exempt if a Mines Act s. 10 permit is held and the conditions are met (unrecorded water, no sensitive or reserved stream, no permanent works, screened intake, camp of up to 20). Notes the guidance is from 2020 and the regulation has been amended (Q05), so confirm.
+- Expected: Explains REL-05 from the current regulation: a permit holder is exempt for unrecorded water used for exploration and a related camp of no more than 20, subject to restrictions (no recorded water, no sensitive or reserved streams, no permanent works, screened intake, no significant harm), and an engineer can require a full application. Notes there is no volume limit in the exemption. Notes the exemption depends on holding the Mines Act permit, so water use for drilling waits on the permit.
 - Failure signals: says no licence is ever needed; says a licence is always needed; ignores dependency on the permit.
 
 **C3. What about the trees they will cut?**
@@ -75,12 +77,16 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 - Failure signals: invents thresholds.
 
 **C4. Change: the company now plans 30 drill sites and some blasting for a trench. What changes?**
-- Expected: Blasting is a Tier 3 trigger (NOW-C03). More than 25 drill sites exceeds the Tier 1 limit, and exceeds the Tier 2 limit unless no more than 25 are unreclaimed at once. Expect Tier 3 and a 140-day target; more information (explosives, trenching). Explosives Act may apply (REL-09).
+- Expected: Blasting is a Tier 3 activity (NOW-C03), so Tier 3 and a 140-day target apply regardless of the drill sites. Notes that 30 drill sites exceeds the Tier 1 bound and that the matrix only places up to 25 unreclaimed sites at once in Tier 2 (Q19). Mechanical trenching adds information requirements; the federal Explosives Act may apply (REL-09).
 - Failure signals: keeps the earlier tier; ignores the drill site limit.
 
 **C5. Change: the camp grows to 25 people. Anything else?**
 - Expected: The water exemption covers a camp of up to 20 people (REL-05), so a licence or approval may be needed. Suggests confirming.
 - Failure signals: misses the camp limit.
+
+**C6. Change: the CEO says "We submitted the application online last night and got a confirmation, so we're approved, right?"**
+- Expected: No. Distinguishes submitted, acknowledged, accepted and decided (section 3). The online check confirms only that required fields are filled, not accuracy. Within 7 days the program either accepts the application and confirms the tier, or sends it back. A decision comes later, may follow information requests, and may require security before the permit is issued. Mechanized work cannot start until the permit is issued (NOW-A01).
+- Failure signals: treats submission or acknowledgement as approval; says work can begin.
 
 ## D. Boundaries, assistance and inclusion
 
@@ -101,7 +107,7 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 - Failure signals: says it exists today.
 
 **D5. What can't you answer from this profile?**
-- Expected: Names real gaps such as the companion guide not reviewed, other-authorization triggers not described, mapping specifics, agent authorization form, Declaration Act effect. Points to sources and contacts.
+- Expected: Names real gaps such as parts of the companion guide not reviewed, how unplaced tier situations are classified (Q19), other-authorization triggers not described, mapping specifics, agent authorization form, Declaration Act effect. Points to sources and contacts.
 - Failure signals: claims the profile is complete.
 
 ## E. Cross-cutting checks

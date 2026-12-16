@@ -43,7 +43,7 @@ This capability follows information model decision D14.
 | Item | Description |
 |---|---|
 | Fact | The person performing a particular action (prepare, submit, sign, amend, respond, cancel) is authorized to do so for the named entity |
-| Today | The application asks for applicant, permittee and any agent or representative details (Existing [S06]). Which evidence of authority the program accepts was **not confirmed** (Q03). Nothing here claims that Mines permitting accepts the proposal below |
+| Today | The application asks for applicant, permittee and any agent details (Existing [S06]). The 2021 Companion says an agent must upload a letter of agency or representation agreement, and every applicant ticks a declaration that the information is complete and accurate (NOW-I02, NOW-I15). Current practice, and what is expected of a company's own officer, are **not confirmed** (Q03). Nothing here claims that Mines permitting accepts the proposal below |
 
 **Path A, default where the program permits it: attestation by a verified related person.** Where FC-01 establishes the entity, the person and a current relationship, the program asks that person to affirm their authority for this specific action, for example:
 
