@@ -18,11 +18,16 @@ Independent research and demonstration of **Governed Program Profiles**, a propo
 - Content is licensed CC BY 4.0 (see `LICENSE`). Only add third-party material that is compatible with that licence and properly attributed.
 - Use Markdown, branches, and pull requests for substantive changes. Do not merge without the owner's approval.
 
+## Website
+
+- `site/build.py` generates the GitHub Pages site from the Markdown in `profiles/` and `docs/`. Edit the Markdown, never generated HTML; `_site/` is not committed.
+- The site must keep identifying itself as independent Jordan Forge research, not a government publication.
+
 ## Not yet in scope
 
 Do not create, without explicit direction:
 
 - substantive Governed Program Profiles beyond the authorized prototype in `profiles/bc-mineral-exploration-permitting/`
 - application code
-- deployment infrastructure or CI/CD
+- deployment infrastructure or CI/CD, beyond the static GitHub Pages website in `site/` and its workflow (authorized by the owner, December 2026)
 - cryptographic implementations

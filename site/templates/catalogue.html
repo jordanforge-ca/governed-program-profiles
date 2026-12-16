@@ -1,0 +1,30 @@
+<header class="page-head">
+  <p class="eyebrow">Catalogue</p>
+  <h1>Profile catalogue</h1>
+  <p class="lead">$count unofficial prototype profile$plural. Each profile describes one program, independently of any journey, so that assistants and applications can combine profiles around a person's or business's objective.</p>
+</header>
+
+<div class="callout callout-warn" role="note">
+  <p><strong>Unofficial prototypes.</strong> These profiles are written and published by Jordan Forge as independent research. No authority they describe has reviewed or endorsed them. They are not legal advice. Always confirm requirements with the program and the current law.</p>
+</div>
+
+<section class="section-tight" aria-labelledby="list-h">
+  <h2 id="list-h" class="visually-hidden">Profiles</h2>
+  <div class="card-grid">$cards</div>
+</section>
+
+<section class="section-tight" aria-labelledby="table-h">
+  <h2 id="table-h">Catalogue record</h2>
+  <div class="table-wrap" role="region" aria-label="Catalogue record (table)" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Program and identifier</th><th scope="col">Jurisdiction</th><th scope="col">Accountable authority</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Sources checked</th><th scope="col">Next review due</th></tr></thead>
+      <tbody>$rows</tbody>
+    </table>
+  </div>
+  <p class="small muted">A machine-readable version of this catalogue is at <a href="$catalogue_json">profiles/index.json</a>. Each profile's canonical Markdown is published beside its page.</p>
+</section>
+
+<section class="section-tight" aria-labelledby="next-h">
+  <h2 id="next-h">Adding programs</h2>
+  <p>New profiles are added as Markdown in the repository and appear here automatically when the site is rebuilt. Programs being considered for later profiles, to test how profiles compose along the same journey, include Mineral Titles, BC Registries and water authorizations. <span class="pill pill-proposed">Proposed</span> None of these has been written yet.</p>
+</section>

@@ -63,10 +63,14 @@ One prototype profile (version 0.2.1) is in review for prototype acceptance:
 - [Mineral and Coal Exploration Permitting (Mines Act Notice of Work)](profiles/bc-mineral-exploration-permitting/profile.md), with its [sources](profiles/bc-mineral-exploration-permitting/sources.md), [future-capabilities companion](profiles/bc-mineral-exploration-permitting/future-capabilities.md), [AI evaluation questions](profiles/bc-mineral-exploration-permitting/evaluation-questions.md) and [protocol](profiles/bc-mineral-exploration-permitting/evaluation-protocol.md) and [open questions](profiles/bc-mineral-exploration-permitting/open-questions.md).
 - [Information model decisions](docs/information-model-decisions.md) records how the profile is structured and why.
 
-The profile is unofficial. There is no application code, deployment infrastructure or cryptographic implementation.
+The profile is unofficial. There is no application code or cryptographic implementation.
+
+## Website
+
+The profiles are published as a static website at <https://jordanforge-ca.github.io/governed-program-profiles/>, with an executive introduction to the demonstration, a profile catalogue and a copyable demonstration prompt for ChatGPT, Microsoft Copilot or a similar assistant. Every page is generated from the Markdown in this repository; see [`site/README.md`](site/README.md).
 
 ## License
 
 The contents of this repository are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [`LICENSE`](LICENSE).
 
-If code is added later, its licence will be stated separately.
+The website generator in [`site/`](site/) and the workflow in [`.github/`](.github/) are code; their licence has not yet been chosen and will be stated separately.

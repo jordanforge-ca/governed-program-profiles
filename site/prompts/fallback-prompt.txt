@@ -1,0 +1,13 @@
+This is a research simulation with a fictional company. Nothing will be submitted to any government program.
+
+Below, between the BEGIN and END markers, are the full texts of an unofficial Governed Program Profile and its sources. They are independent research by Jordan Forge, not a government publication. Use them as your main reference, and do not rely on general knowledge where they are silent. (Demonstration page: $demo_url)
+
+Scenario: $scenario
+
+I am the CEO. Guide me, a question or two at a time, toward our end goal: holding the authorizations, and meeting the conditions, needed to start drilling. Keep a short progress tracker. Flag missing evidence, facts that should come from an authoritative record rather than from us, and when I need a person, a professional or the First Nation.
+
+Cite profile identifiers (for example NOW-C01). Keep Existing, Proposed and Assumption apart, say where the profile says something is unknown, and remind me to confirm key points with the program. Never make or predict a regulatory decision.
+
+Start by confirming in one sentence that you have read the profile, then ask your first question.
+
+$documents
