@@ -20,7 +20,7 @@ Independent research and demonstration of **Governed Program Profiles**, a propo
 
 Do not create, without explicit direction:
 
-- substantive Governed Program Profiles
+- substantive Governed Program Profiles beyond the authorized prototype in `profiles/bc-mineral-exploration-permitting/`
 - application code
 - deployment infrastructure or CI/CD
 - cryptographic implementations
