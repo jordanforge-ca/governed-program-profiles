@@ -1,0 +1,65 @@
+# Governed Program Profiles
+
+An independent research and demonstration project exploring **Governed Program Profiles** as a way to enable AI-assisted service journeys that cross several government programs.
+
+> **Independent work.** This project is not affiliated with, endorsed by, or published on behalf of the Government of British Columbia or any other government. It uses only public sources and contains no confidential information or government branding.
+
+## The idea
+
+People and businesses often need to work with several independently accountable programs to reach one real-world goal. Each program has its own legal authority, eligibility rules, evidence requirements, and processes.
+
+A **Governed Program Profile** is a *proposed* concept: a published, machine-readable description of a program that its accountable authority maintains. A profile might describe:
+
+- what the program is for and the legal authority behind it
+- what a person or business needs to provide, and why
+- what evidence the program accepts, and from whom
+- what decisions the program makes, and who is accountable for them
+- how the program relates to other programs in a larger journey
+
+The research question is whether such profiles could let AI assistants help people navigate across programs accurately and accountably, while each program keeps its own authority and decisions.
+
+Governed Program Profiles are a proposed concept for exploration. They are not an existing government capability, standard, or policy.
+
+## Initial use case
+
+A **junior copper exploration company** wants authorization to start exploratory drilling in British Columbia.
+
+The journey crosses several areas, including mineral tenure, mines permitting, health and safety, reclamation, and engagement with Indigenous peoples. The project will map this journey from public sources before proposing anything.
+
+## Existing versus proposed
+
+Every document in this repository keeps these separate:
+
+| Label | Meaning |
+|-------|---------|
+| **Existing** | A capability, law, program, or system that exists today, cited to a public authoritative source with the date it was checked |
+| **Proposed** | A future capability this project is exploring, including Governed Program Profiles themselves |
+| **Assumption** | Something believed but not yet verified |
+
+Never describe a proposed capability as if it already exists.
+
+## Starting public sources
+
+These are starting points only. They have not yet been reviewed for this project.
+
+- [Mineral exploration and mining](https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining), Province of British Columbia
+- [Mining life cycle and permitting](https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/permitting), Province of British Columbia
+- [Mineral Tenure Act](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96292_01), BC Laws
+- [Mines Act](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96293_01), BC Laws
+- [Health, Safety and Reclamation Code for Mines in British Columbia](https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/health-safety/health-safety-and-reclamation-code-for-mines-in-british-columbia), Province of British Columbia
+- [Declaration on the Rights of Indigenous Peoples Act](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/19044), BC Laws
+- [Mineral Titles Online](https://www.mtonline.gov.bc.ca/), Province of British Columbia
+
+## Working approach
+
+- Markdown is the working format.
+- Git keeps the history; substantive changes go through branches and pull requests.
+- Claims cite public, authoritative sources, with the date each was checked.
+
+## Current status
+
+Initial setup only. There are no substantive profiles, application code, deployment infrastructure, or cryptographic implementations yet.
+
+## License
+
+Not yet chosen. The owner will decide on licensing.

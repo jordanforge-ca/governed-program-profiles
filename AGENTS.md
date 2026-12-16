@@ -1,0 +1,27 @@
+# Agent instructions
+
+Guidance for AI assistants working in this repository.
+
+## Project
+
+Independent research and demonstration of **Governed Program Profiles**, a proposed concept for enabling AI-assisted service journeys across government programs. The first use case is a junior copper exploration company seeking authorization to start exploratory drilling in British Columbia. See `README.md`.
+
+## Rules
+
+- Use public, authoritative sources only. Cite each one with its URL and the date it was checked.
+- Label every claim as **existing**, **proposed**, or **assumption**. Never describe a proposed capability as if it exists today.
+- Never invent laws, programs, requirements, timelines, statistics, or citations. If something is unknown, say so.
+- Do not add confidential information, private research documents, or nonpublic government material.
+- Do not use government logos, branding, or anything that implies endorsement.
+- Each program keeps its own legal authority and decisions. Do not describe an AI assistant or profile as making or approving a program decision.
+- Use Markdown, branches, and pull requests for substantive changes. Do not merge without the owner's approval.
+
+## Not yet in scope
+
+Do not create, without explicit direction:
+
+- substantive Governed Program Profiles
+- application code
+- deployment infrastructure or CI/CD
+- cryptographic implementations
+- a license file (the owner will decide licensing)
