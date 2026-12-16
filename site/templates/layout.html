@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$canonical">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:type" content="website">
+<meta property="og:url" content="$canonical">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${root}assets/site.css">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+<script src="${root}assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<aside class="notice-bar" aria-label="Independent research notice">
+  <div class="container"><strong>Independent research.</strong> This site is a Jordan Forge research demonstration. It is not an official Government of British Columbia publication and has not been reviewed or endorsed by any government.</div>
+</aside>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="$root"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Governed Program Profiles<span class="brand-sub">Jordan Forge research</span></span></a>
+    <nav class="site-nav" aria-label="Main"><ul>$nav</ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="container$wide">
+$breadcrumbs
+$body
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p><strong>Governed Program Profiles</strong> is independent research and demonstration by Jordan Forge. It is not affiliated with, endorsed by or published on behalf of the Government of British Columbia or any other government. Profiles are unofficial prototypes and are not legal advice. Scenarios are fictional and no application is made to any program.</p>
+      <p>Content is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the site code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Every page is generated from the Markdown in the <a href="$repo">public repository</a>, where the full change history is kept. Report a correction by <a href="$repo/issues">opening an issue</a>.</p>
+    </div>
+    <p class="footer-meta">Site generated $build_date.</p>
+  </div>
+</footer>
+</body>
+</html>
