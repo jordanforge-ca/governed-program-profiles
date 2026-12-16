@@ -58,7 +58,12 @@ These are starting points only. They have not yet been reviewed for this project
 
 ## Current status
 
-Initial setup only. There are no substantive profiles, application code, deployment infrastructure, or cryptographic implementations yet.
+One prototype profile (version 0.2.1) is in review for prototype acceptance:
+
+- [Mineral and Coal Exploration Permitting (Mines Act Notice of Work)](profiles/bc-mineral-exploration-permitting/profile.md), with its [sources](profiles/bc-mineral-exploration-permitting/sources.md), [future-capabilities companion](profiles/bc-mineral-exploration-permitting/future-capabilities.md), [AI evaluation questions](profiles/bc-mineral-exploration-permitting/evaluation-questions.md) and [protocol](profiles/bc-mineral-exploration-permitting/evaluation-protocol.md) and [open questions](profiles/bc-mineral-exploration-permitting/open-questions.md).
+- [Information model decisions](docs/information-model-decisions.md) records how the profile is structured and why.
+
+The profile is unofficial. There is no application code, deployment infrastructure or cryptographic implementation.
 
 ## License
 

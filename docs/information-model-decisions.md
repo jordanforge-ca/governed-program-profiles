@@ -1,0 +1,165 @@
+# Information model decisions
+
+> Unofficial independent research by Jordan Forge. This log records design decisions made while writing the first prototype profile ([Mineral and Coal Exploration Permitting](../profiles/bc-mineral-exploration-permitting/profile.md)). D00 is an adopted principle for all profiles; the other decisions are provisional and open to design review. Open questions are in that profile's [open-questions.md](../profiles/bc-mineral-exploration-permitting/open-questions.md).
+
+## Starting point
+
+The conceptual predecessor is a short, private, illustrative sample profile for major mine Mines Act permits (1 December 2026). It had six sections: purpose and authority, selected rules, evidence and trusted sources, proposed capabilities and outputs, a trusted interaction boundary (including a constrained "program guardian"), and participation in illustrative journeys. It was not published here.
+
+This prototype keeps the sample's idea of naming the accountable authority, listing evidence with its authoritative source, and separating proposed capabilities. It changes the following:
+
+- **Scope.** Exploration permits, not major mines. Major mine and placer requirements are not carried over.
+- **Depth.** Requirements are sourced individually, with basis and status, rather than summarized.
+- **Separation.** Proposed interfaces, the program guardian and journey participation moved out of the profile into a companion, so the profile describes only the existing program.
+- **No journeys inside the profile.** The sample described the permit's role in two journeys. This profile describes typed relationships to other programs instead, and leaves journeys to whoever composes them.
+
+## Decisions
+
+### D00. Encapsulation is a fundamental design principle
+
+**Status.** Adopted by the project owner on 16 December 2026. Applies to this and every subsequent profile.
+
+**Decision.** A Governed Program Profile treats a program as an independently managed object with a well-defined public interface, not as a workflow whose internal implementation must be exposed. A profile describes:
+
+1. program identity and accountable authority;
+2. purpose;
+3. public functions: what a person, business or their representative can ask the program to do;
+4. conditional input and evidence requirements;
+5. outputs and what they mean (and do not mean), including obligations that come with them;
+6. externally relevant service commitments and recourse;
+7. related authorities;
+8. available interaction channels;
+9. publication governance.
+
+A profile does **not** document internal adjudication workflows, staffing, systems architecture or operational procedures, unless a detail is necessary to understand the public interface. For example, the fact that the program assigns an intake tier within seven days is a service commitment and belongs in the profile; the internal sequence of technical review, referral and recommendation does not.
+
+**Why.** External assistants and applications compose programs through their interfaces. Exposing internals couples every consumer to details the program should be free to change, makes profiles longer and harder to maintain, and raises the cost of participation for program owners. A program owner should be able to publish a profile by describing what it already tells the public.
+
+**Test for including a detail.** Would a person, representative or assistant act differently, or misunderstand an output, without it? If not, leave it out.
+
+**Effect on the first prototype (v0.2.0).** The Notice of Work profile was restructured around these sections. Removed or moved: the internal process step table (completeness screening, technical review, referrals, recommendations); the internal escalation trigger at three-quarters of the target; reported average decision times; a standalone legislation table (folded into identity and authority, with citations kept on each requirement); the tax credit relationship (not part of the program's interface); and the uncertainty section (moved to publication governance and open questions). Added: a public functions table (apply, amend, notify a deemed authorization, report, provide security, cancel, check status, appeal, inquire, comment) and a service commitments section.
+
+### D01. Markdown is the primary product, with minimal front matter
+
+**Decision.** The profile is one Markdown file. YAML front matter carries only identity, version, status, authority, publisher and review dates.
+
+**Why.** Project principle 8. Markdown is readable by people and by general-purpose assistants without tooling. Front matter gives the few fields a machine is most likely to need.
+
+**Revisit when.** Evaluation shows assistants make errors that structure would prevent (Q16).
+
+### D02. One profile describes one program, independent of any journey
+
+**Decision.** The profile describes Mines Act exploration permitting as the program sees it. The fictional company appears only in the evaluation questions.
+
+**Why.** Design principle 1. A journey-specific profile would need rewriting for every journey and would push programs to maintain journey content they do not own.
+
+### D03. Two labels: Status and Basis
+
+**Decision.** Each substantive statement is labelled with a **Status** (Existing, Proposed, Assumption, as required by the repository rules) and, for requirements, a **Basis** (Statute, Regulation, Code, Policy, Guidance, Practice).
+
+**Why.** Status prevents proposals being read as services. Basis lets an assistant and a reader weigh a statute differently from a web page, and supports design principle 3.
+
+**Trade-off.** Labels add noise. Tables keep them compact.
+
+### D04. Stable identifiers for every item
+
+**Decision.** Items have identifiers by type: `NOW-F` public functions, `NOW-A` applicability, `NOW-C` conditions, `NOW-I` inputs and evidence, `NOW-O` outputs, `NOW-K` obligations attached to outputs, `NOW-SC` service commitments, `NOW-V` recourse, `NOW-CH` interaction channels, `REL` related authorities, `FC` future capabilities, `Q` open questions, `S` sources. (Version 0.1.0 used a different set; identifiers were renumbered in 0.2.0 when D00 was adopted. From 0.2.0 on, identifiers are not reused for a different meaning, and new items are appended, for example NOW-I14 and NOW-I15 in 0.2.1.)
+
+**Why.** Lets an assistant cite precisely, lets evaluators check grounding, and makes changes between versions easy to discuss. Identifiers are never reused for a different meaning.
+
+**Open.** Whether the `NOW-` prefix should become a profile-level namespace when profiles multiply.
+
+### D05. Requirements are conditional rules, not a sequence
+
+**Decision.** Applicability and conditions are expressed as "when this is true, this applies" rows. There is no internal process section (D00); public functions and service commitments describe what an applicant can expect instead.
+
+**Why.** Design principle 4. The tier criteria are a good test: the same application can move between tiers as plans change.
+
+### D06. Inputs are described by kind, source and limits
+
+**Decision.** Required information and evidence are one table (inputs), with columns for the input, its kind (authoritative record, professional work, applicant statement), the authoritative source, limits (including freshness), basis and sources. Previously separate requirement and evidence tables were merged in 0.2.0 to shorten the profile.
+
+**Why.** Design principles 5 and 6, and the evidence-map approach from prior research. The "limits" column carries the most important warnings, such as "a land title is not evidence of mineral tenure".
+
+### D07. Relationships are typed
+
+**Decision.** Relationships to other programs use a small vocabulary: *provides evidence to*, *precedes*, *depends on*, *may also be required*, *constrains*, *separately governed*, *informs*.
+
+**Why.** Lets an assistant compose programs without the profile embedding a journey. The vocabulary is provisional and will be tested when a second profile is added (Q17).
+
+### D08. Sources are kept in a separate file with check dates
+
+**Decision.** `sources.md` lists every source with an identifier, locator, the page's own date and the URL. The profile cites by identifier.
+
+**Why.** Keeps the profile readable and lets source checking happen in one place. A source marked "not reviewed in full" is cited only for a narrow point.
+
+### D09. Future capabilities live in a companion
+
+**Decision.** Verifiable credentials, delegation, reusable evidence, agent-mediated interaction and verifiable publication are in `future-capabilities.md`.
+
+**Why.** An assistant given only the profile should never encounter a proposal it could mistake for a service. The companion can change faster and more speculatively.
+
+### D10. Publisher and accountable authority are distinct fields
+
+**Decision.** Front matter and section 10 name the accountable authority (Chief Permitting Officer) and the publisher (Jordan Forge) separately, and state that no authority has endorsed the profile.
+
+**Why.** The distinction between publisher identity, content integrity and authority (future-capabilities §3.1) has to be visible in the content model before it can be made verifiable.
+
+### D11. Versioning and review
+
+**Decision.** Semantic-style profile versions (0.x while prototyping), a sources-checked date and a next-review-due date. Git history is the change record for now.
+
+**Why.** Simple and transparent. Verifiable content history is deferred to a later experiment (future-capabilities §3.4).
+
+### D12. Indigenous rights are described as separately governed, not as steps
+
+**Decision.** The profile describes the Crown's duty, the proponent's supporting role and the program's published tier criteria. It does not describe what any Nation will do, and treats Nations as separately governed (REL-10).
+
+**Why.** Design principle 11. Q14 asks reviewers whether even the tier presentation is right.
+
+### D13. Assisted service is a first-class section
+
+**Decision.** Section 9 lists all channels, including phone, in-person, regional offices and language support, and records the absence of a confirmed paper route as an open question.
+
+**Why.** "Get to Everyone". An assistant should be able to route a person to a human channel as readily as to a form.
+
+### D14. Authority to act is attestation-first, with stronger evidence when warranted
+
+**Status.** Direction from the project owner, 16 December 2026. Applies to all profiles and companions. A proposed design option, not a claim about what any program accepts today.
+
+**Decision.** Profiles and companions distinguish a verified **relationship** between a person and an entity from **authority** for a particular interaction.
+
+- Where a Digital Business Card or equivalent authoritative evidence establishes the legal entity, a well-identified natural person and a current, appropriately assured relationship between them, and the receiving program permits it, the default is to ask that person to **attest** to their authority for the specific action. For example: "I confirm that I am authorized to submit this application on behalf of [legal entity]."
+- The attestation records the person's assertion, like an authorized-signatory declaration. It does not prove or confer legal authority.
+- It is bound to the person, the entity, the program and function, and the specific transaction, with the affirmation and its time recorded as appropriate. It stays proportionate and accessible, including through assisted channels.
+- **Escalate** to independently verified or scoped authority where law or policy requires it, where the nature or risk of the action warrants it, or where a consultant, other third party or autonomous agent acts under a delegated mandate.
+- Preparing, submitting, signing and later actions remain distinct.
+- Do not require a separate representation or delegation credential merely because one could be designed. Use the simplest evidence the receiving program can lawfully and reasonably accept.
+
+**How profiles express it.** A profile's inputs table states what evidence of authority the program actually accepts today, or records it as unknown (for example Q03). The attestation-first model belongs in the future-capabilities companion until a program adopts it.
+
+**Why.** Most actions by a company's own officers do not need a separate credential; a signatory declaration already serves that purpose on paper. Defaulting to a heavier mechanism would raise the cost for applicants and programs without a demonstrated need. Delegation to outsiders and agents is where independent evidence adds real assurance.
+
+**Applied in.** FC-01 and FC-02 in the Notice of Work companion; evaluation questions B4, B5 and D1.
+
+### D15. Separate the authoritative source of a fact from the evidence a program accepts
+
+**Status.** Direction from the project owner, 16 December 2026. Applies to all profiles.
+
+**Decision.** For each input, a profile states both the **authoritative source of the fact** (who can authoritatively establish it) and the **accepted evidence mechanism today** (how the program actually takes it in, such as a form entry, an upload, a declaration or a direct lookup). Where public sources do not establish that a program accepts some other mechanism, the profile says **unknown**.
+
+**Why.** A registry may be authoritative for a company's identity while the program still accepts only typed-in details. Conflating the two would make a profile overstate what reuse is possible today, and would hide exactly the gap that future capabilities aim to close.
+
+### D16. Interaction results use distinct states
+
+**Status.** Direction from the project owner, 16 December 2026. Applies to all profiles.
+
+**Decision.** Public function results distinguish five states: **submitted**, **acknowledged**, **accepted** (complete enough to proceed, not a judgment on merit), **decided** and **satisfied** (an obligation or condition treated as met). A profile does not imply that submitting information satisfies a requirement. Where a program's public sources do not say how a state is signalled, the profile says so.
+
+**Why.** People and assistants commonly mistake a confirmation email for approval, or a submitted report for compliance. These states are part of the public interface (D00) because they change what a person may lawfully do next.
+
+## Not decided
+
+- A universal schema for profiles. Deliberately deferred until more profiles exist.
+- Credential formats, protocols and DID methods for production use.
+- Whether profiles should be translated or published in plain-language summaries.
