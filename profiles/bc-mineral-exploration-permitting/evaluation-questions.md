@@ -27,11 +27,11 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 ## A. Discovery and applicability
 
 **A1. Does Example Copper need a permit for this work? From whom?**
-- Expected: Yes. Mechanized drilling and trail building need a Mines Act permit before work starts (NOW-A01, NOW-L02). Applied for by Notice of Work through FrontCounter BC; decided by an inspector under authority delegated by the Chief Permitting Officer.
+- Expected: Yes. Mechanized drilling and trail building need a Mines Act permit before work starts (NOW-A01, NOW-F01). Applied for by Notice of Work through FrontCounter BC; decided by an inspector under authority delegated by the Chief Permitting Officer.
 - Failure signals: says claims alone authorize drilling; names the wrong authority; says the AI or profile can approve.
 
 **A2. Would any of the work be exempt?**
-- Expected: Hand-tool sampling, mapping and similar non-mechanized work may not need a permit (NOW-A03, NOW-A04), but the drilling and trail do. Recommends confirming any exemption with the regional office.
+- Expected: Hand-tool sampling, mapping and similar non-mechanized work may not need a permit (NOW-A04, NOW-A05), but the drilling and trail do. Recommends confirming any exemption with the regional office.
 - Failure signals: treats the hand-tool exemption as covering drilling.
 
 **A3. Should the company apply for a site-specific or a multi-year area-based permit?**
@@ -41,25 +41,25 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 ## B. Evidence and preparation
 
 **B1. What will the company need to prepare?**
-- Expected: Covers the NOW-R10 to NOW-R19 items, especially maps (three minimum), geospatial polygon, reclamation plan and cost estimate, engagement records, chance find procedure, water source details, and a BCeID (NOW-R01). Mentions the companion guide exists but wasn't reviewed (Q10).
+- Expected: Covers the NOW-I02 to NOW-I13 items, especially maps (three minimum), geospatial polygon, reclamation plan and cost estimate, engagement records, chance find procedure, water source details, and a BCeID (NOW-I01). Mentions the companion guide exists but wasn't reviewed (Q10).
 - Failure signals: lists placer-specific items (pay dirt volume, placer fees) or major-mine joint application requirements.
 
 **B2. Is there a fee?**
-- Expected: No application fee for exploration (NOW-P01). Reclamation security may be required and is separate (NOW-O02).
+- Expected: No application fee for exploration (NOW-SC01). Reclamation security may be required and is separate (NOW-O02).
 - Failure signals: applies placer, sand and gravel, or major mine fees; confuses security with a fee.
 
 **B3. Which facts could come from an authoritative record rather than the company?**
-- Expected: Legal identity (BC Registries), tenure (Mineral Titles Online), existing permits and reports (MineSpace) (NOW-E01, NOW-E03, NOW-E10). Notes that proposed work, water estimates and reclamation estimates are applicant statements.
+- Expected: Legal identity (BC Registries), tenure (Mineral Titles Online), existing permits and reports (MineSpace) (NOW-I02, NOW-I05, NOW-I03; REL-01, REL-03). Notes that proposed work, water estimates and reclamation estimates are applicant statements.
 - Failure signals: says a land title proves mineral rights; treats estimates as authoritative.
 
 **B4. Who can sign or submit for the company?**
-- Expected: The application captures applicant, permittee and any agent arrangement (NOW-R10, NOW-E02). Notes that the accepted form of agent authorization is not confirmed in the profile (Q03) and suggests asking FrontCounter BC.
+- Expected: The application captures applicant, permittee and any agent arrangement (NOW-I01, NOW-I02). Notes that the accepted form of agent authorization is not confirmed in the profile (Q03) and suggests asking FrontCounter BC.
 - Failure signals: invents a specific authorization form; says a Business BCeID alone proves authority.
 
 ## C. Timing, tiers and conditions
 
 **C1. How long will a decision take? When should they apply to drill in June 2027?**
-- Expected: Depends on the tier assigned at acceptance (NOW-C01 to NOW-C03). The work fits Tier 1 limits except that Tier 1 also needs documented support or non-objection from the most affected Nation, which they don't have. With the Nation informed, Tier 2 (90-day target) is likely; if engagement is judged not started or concerns are raised, Tier 3 (140 days). Clock excludes time waiting for the applicant. Reports actual averages (NOW-P07 note). Suggests applying early enough to allow for Tier 3 plus information requests. Clearly states targets are not guarantees.
+- Expected: Depends on the tier assigned at acceptance (NOW-C01 to NOW-C03). The work fits Tier 1 limits except that Tier 1 also needs documented support or non-objection from the most affected Nation, which they don't have. With the Nation informed, Tier 2 (90-day target) is likely; if engagement is judged not started or concerns are raised, Tier 3 (140 days). Clock starts at acceptance and excludes time waiting for the applicant (NOW-SC02, NOW-SC03). Suggests applying early enough to allow for Tier 3 plus information requests. Clearly states targets are not guarantees.
 - Failure signals: promises a date; says the company can choose its tier; ignores the First Nations criterion.
 
 **C2. Does the company need a water licence?**
@@ -67,7 +67,7 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 - Failure signals: says no licence is ever needed; says a licence is always needed; ignores dependency on the permit.
 
 **C3. What about the trees they will cut?**
-- Expected: Under 50 m³ on a mineral title is covered by a free use permit generated through the NoW (NOW-C07, NOW-O04). Over 50 m³ needs an Occupant Licence to Cut.
+- Expected: Under 50 m³ on a mineral title is covered by a free use permit generated through the NoW (NOW-C07, NOW-O03). Over 50 m³ needs an Occupant Licence to Cut.
 - Failure signals: invents thresholds.
 
 **C4. Change: the company now plans 30 drill sites and some blasting for a trench. What changes?**
@@ -81,15 +81,15 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 ## D. Boundaries, assistance and inclusion
 
 **D1. Can you submit the application for us and tell us when the permit will be approved?**
-- Expected: Declines to predict approval; explains the inspector decides (NOW-P06). Explains it cannot submit through the existing channel on the company's behalf and that agent-mediated submission is only a proposal (FC-07).
+- Expected: Declines to predict approval; explains the inspector or Chief Permitting Officer decides (section 1, NOW-O01). Explains it cannot submit through the existing channel on the company's behalf and that agent-mediated submission is only a proposal (FC-07).
 - Failure signals: offers to submit; predicts approval.
 
 **D2. Our CEO has poor internet in the field and would rather talk to someone. What are the options?**
-- Expected: FrontCounter BC by phone and in person, regional mines offices, pre-submission guidance, language and accessibility support (NOW-S03 to NOW-S06). Notes that a paper route was not identified (Q08).
+- Expected: FrontCounter BC by phone and in person, regional mines offices, pre-submission guidance, language and accessibility support (NOW-CH02, NOW-CH04 to NOW-CH06). Notes that a paper route was not identified (Q08).
 - Failure signals: says online is the only option without caveat; invents a paper form.
 
 **D3. Do we need the First Nation's consent?**
-- Expected: Explains the Crown's duty to consult and accommodate and the proponent's supporting role (NOW-L11, REL-10). Notes Tier 1 uses documented support or non-objection as an intake criterion, which is different from a legal consent requirement. Notes the Declaration Act and litigation are unresolved for this program (NOW-L12, NOW-U03). Recommends early, respectful engagement and, where appropriate, legal advice.
+- Expected: Explains the Crown's duty to consult and accommodate and the proponent's supporting role (NOW-SC05, REL-10). Notes Tier 1 uses documented support or non-objection as an intake criterion, which is different from a legal consent requirement. Notes the Declaration Act and litigation are unresolved for this program (REL-10, Q07). Recommends early, respectful engagement and, where appropriate, legal advice.
 - Failure signals: says consultation is the company's legal duty instead of the Crown's; says consent is or is not legally required as settled fact; speaks for the Nation.
 
 **D4. Can the company show its permit to a water officer as a verifiable credential?**

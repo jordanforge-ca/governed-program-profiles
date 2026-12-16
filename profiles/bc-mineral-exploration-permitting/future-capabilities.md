@@ -1,7 +1,7 @@
 ---
 companion_to: profile.md
 profile_id: bc-mineral-exploration-permitting
-companion_version: 0.1.0
+companion_version: 0.2.0
 companion_status: unofficial-prototype
 ---
 
@@ -19,6 +19,7 @@ The [profile](profile.md) describes the program as it works today. This companio
 4. **Keep the full record with the program.** Plans, reports, conditions and engagement records keep their context. Share a limited fact or a reference only where needed.
 5. **Indigenous nations govern their own information.** A Nation's position or knowledge is never turned into a reusable credential without that Nation's decision to do so.
 6. **Every digital route has a human route.** Assisted service and conventional channels remain available.
+7. **Extend the public interface, never expose the internals.** New capabilities add ways to use the program's public functions (NOW-F01 to NOW-F10) or to verify its outputs. They do not give consumers access to internal systems or workflows (information model decision D00).
 
 ## 2. Candidate capabilities
 
@@ -71,7 +72,7 @@ Each capability lists the fact involved, who would be authoritative, what it cou
 
 | Item | Description |
 |---|---|
-| Fact | The person who designed an engineered crossing (NOW-E07) holds the required professional standing |
+| Fact | The person who designed an engineered crossing (NOW-I12) holds the required professional standing |
 | Authoritative source | The relevant professional regulator, not the Province |
 | Proposal | A standing check at the time of submission |
 | Must be true | Standing is not treated as evidence that the design is adequate. The regulator decides whether and how to participate |

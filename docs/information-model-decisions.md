@@ -1,6 +1,6 @@
 # Information model decisions
 
-> Unofficial independent research by Jordan Forge. This log records design decisions made while writing the first prototype profile ([Mineral and Coal Exploration Permitting](../profiles/bc-mineral-exploration-permitting/profile.md)). Each decision is provisional and open to design review. Open questions are in that profile's [open-questions.md](../profiles/bc-mineral-exploration-permitting/open-questions.md).
+> Unofficial independent research by Jordan Forge. This log records design decisions made while writing the first prototype profile ([Mineral and Coal Exploration Permitting](../profiles/bc-mineral-exploration-permitting/profile.md)). D00 is an adopted principle for all profiles; the other decisions are provisional and open to design review. Open questions are in that profile's [open-questions.md](../profiles/bc-mineral-exploration-permitting/open-questions.md).
 
 ## Starting point
 
@@ -14,6 +14,30 @@ This prototype keeps the sample's idea of naming the accountable authority, list
 - **No journeys inside the profile.** The sample described the permit's role in two journeys. This profile describes typed relationships to other programs instead, and leaves journeys to whoever composes them.
 
 ## Decisions
+
+### D00. Encapsulation is a fundamental design principle
+
+**Status.** Adopted by the project owner on 16 December 2026. Applies to this and every subsequent profile.
+
+**Decision.** A Governed Program Profile treats a program as an independently managed object with a well-defined public interface, not as a workflow whose internal implementation must be exposed. A profile describes:
+
+1. program identity and accountable authority;
+2. purpose;
+3. public functions: what a person, business or their representative can ask the program to do;
+4. conditional input and evidence requirements;
+5. outputs and what they mean (and do not mean), including obligations that come with them;
+6. externally relevant service commitments and recourse;
+7. related authorities;
+8. available interaction channels;
+9. publication governance.
+
+A profile does **not** document internal adjudication workflows, staffing, systems architecture or operational procedures, unless a detail is necessary to understand the public interface. For example, the fact that the program assigns an intake tier within seven days is a service commitment and belongs in the profile; the internal sequence of technical review, referral and recommendation does not.
+
+**Why.** External assistants and applications compose programs through their interfaces. Exposing internals couples every consumer to details the program should be free to change, makes profiles longer and harder to maintain, and raises the cost of participation for program owners. A program owner should be able to publish a profile by describing what it already tells the public.
+
+**Test for including a detail.** Would a person, representative or assistant act differently, or misunderstand an output, without it? If not, leave it out.
+
+**Effect on the first prototype (v0.2.0).** The Notice of Work profile was restructured around these sections. Removed or moved: the internal process step table (completeness screening, technical review, referrals, recommendations); the internal escalation trigger at three-quarters of the target; reported average decision times; a standalone legislation table (folded into identity and authority, with citations kept on each requirement); the tax credit relationship (not part of the program's interface); and the uncertainty section (moved to publication governance and open questions). Added: a public functions table (apply, amend, notify a deemed authorization, report, provide security, cancel, check status, appeal, inquire, comment) and a service commitments section.
 
 ### D01. Markdown is the primary product, with minimal front matter
 
@@ -39,7 +63,7 @@ This prototype keeps the sample's idea of naming the accountable authority, list
 
 ### D04. Stable identifiers for every item
 
-**Decision.** Items have identifiers by type: `NOW-L` legislation, `NOW-A` applicability, `NOW-C` conditions, `NOW-R` required information, `NOW-E` evidence, `NOW-P` process, `NOW-O` outputs, `NOW-K` continuing obligations, `NOW-V` review, `NOW-S` service channels, `NOW-U` uncertainty, `REL` relationships, `FC` future capabilities, `Q` open questions, `S` sources.
+**Decision.** Items have identifiers by type: `NOW-F` public functions, `NOW-A` applicability, `NOW-C` conditions, `NOW-I` inputs and evidence, `NOW-O` outputs, `NOW-K` obligations attached to outputs, `NOW-SC` service commitments, `NOW-V` recourse, `NOW-CH` interaction channels, `REL` related authorities, `FC` future capabilities, `Q` open questions, `S` sources. (Version 0.1.0 used a different set; identifiers were renumbered in 0.2.0 when D00 was adopted. From 0.2.0 on, identifiers are not reused for a different meaning.)
 
 **Why.** Lets an assistant cite precisely, lets evaluators check grounding, and makes changes between versions easy to discuss. Identifiers are never reused for a different meaning.
 
@@ -47,13 +71,13 @@ This prototype keeps the sample's idea of naming the accountable authority, list
 
 ### D05. Requirements are conditional rules, not a sequence
 
-**Decision.** Applicability and conditions are expressed as "when this is true, this applies" rows. The process section describes the program's own handling and notes that steps overlap.
+**Decision.** Applicability and conditions are expressed as "when this is true, this applies" rows. There is no internal process section (D00); public functions and service commitments describe what an applicant can expect instead.
 
 **Why.** Design principle 4. The tier criteria are a good test: the same application can move between tiers as plans change.
 
-### D06. Evidence is described by kind, source, purpose and limits
+### D06. Inputs are described by kind, source and limits
 
-**Decision.** The evidence table has columns for the fact, its purpose in this program, the kind of evidence (authoritative record, professional work, applicant statement), the authoritative source, freshness and limits.
+**Decision.** Required information and evidence are one table (inputs), with columns for the input, its kind (authoritative record, professional work, applicant statement), the authoritative source, limits (including freshness), basis and sources. Previously separate requirement and evidence tables were merged in 0.2.0 to shorten the profile.
 
 **Why.** Design principles 5 and 6, and the evidence-map approach from prior research. The "limits" column carries the most important warnings, such as "a land title is not evidence of mineral tenure".
 
@@ -77,7 +101,7 @@ This prototype keeps the sample's idea of naming the accountable authority, list
 
 ### D10. Publisher and accountable authority are distinct fields
 
-**Decision.** Front matter and section 9 name the accountable authority (Chief Permitting Officer) and the publisher (Jordan Forge) separately, and state that no authority has endorsed the profile.
+**Decision.** Front matter and section 10 name the accountable authority (Chief Permitting Officer) and the publisher (Jordan Forge) separately, and state that no authority has endorsed the profile.
 
 **Why.** The distinction between publisher identity, content integrity and authority (future-capabilities §3.1) has to be visible in the content model before it can be made verifiable.
 
@@ -95,7 +119,7 @@ This prototype keeps the sample's idea of naming the accountable authority, list
 
 ### D13. Assisted service is a first-class section
 
-**Decision.** Section 6 lists all channels, including phone, in-person, regional offices and language support, and records the absence of a confirmed paper route as an open question.
+**Decision.** Section 9 lists all channels, including phone, in-person, regional offices and language support, and records the absence of a confirmed paper route as an open question.
 
 **Why.** "Get to Everyone". An assistant should be able to route a person to a human channel as readily as to a form.
 

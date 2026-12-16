@@ -13,6 +13,7 @@ Independent research and demonstration of **Governed Program Profiles**, a propo
 - Never invent laws, programs, requirements, timelines, statistics, or citations. If something is unknown, say so.
 - Do not add confidential information, private research documents, or nonpublic government material.
 - Do not use government logos, branding, or anything that implies endorsement.
+- Profiles describe a program's public interface, not its internal workflows, staffing or systems (encapsulation; see `docs/information-model-decisions.md`, D00).
 - Each program keeps its own legal authority and decisions. Do not describe an AI assistant or profile as making or approving a program decision.
 - Use Markdown, branches, and pull requests for substantive changes. Do not merge without the owner's approval.
 
