@@ -1,3 +1,5 @@
+// Copyright 2026 Jordan Forge
+// SPDX-License-Identifier: Apache-2.0
 // Progressive enhancement only: copy buttons. All content is readable without JavaScript.
 (function () {
   function copyText(text) {

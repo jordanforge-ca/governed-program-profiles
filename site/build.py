@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 Jordan Forge
+# SPDX-License-Identifier: Apache-2.0
 """Build the Governed Program Profiles website from the canonical Markdown.
 
 The Markdown files in ``profiles/`` and ``docs/`` are the only source of

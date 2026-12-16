@@ -73,4 +73,4 @@ The profiles are published as a static website at <https://jordanforge-ca.github
 
 The contents of this repository are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [`LICENSE`](LICENSE).
 
-The website generator in [`site/`](site/) and the workflow in [`.github/`](.github/) are code; their licence has not yet been chosen and will be stated separately.
+The website generator in [`site/`](site/) and the workflow in [`.github/`](.github/) are code, licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). See [`LICENSE-CODE`](LICENSE-CODE). Profile content published on the website remains under CC BY 4.0.

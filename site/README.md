@@ -1,5 +1,7 @@
 # Website generator
 
+The code in this folder is licensed under the Apache License 2.0 ([`LICENSE-CODE`](../LICENSE-CODE)). The content it publishes is licensed CC BY 4.0 ([`LICENSE`](../LICENSE)).
+
 This folder builds the public website for Governed Program Profiles from the canonical Markdown in [`profiles/`](../profiles) and [`docs/`](../docs). The Markdown is the only source of profile content: the generator reads it and never changes it.
 
 Published at <https://jordanforge-ca.github.io/governed-program-profiles/> by the [Website workflow](../.github/workflows/pages.yml) on every push to `main`. Pull requests build the site as a check without publishing it.
