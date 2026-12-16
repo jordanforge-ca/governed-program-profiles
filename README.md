@@ -62,4 +62,6 @@ Initial setup only. There are no substantive profiles, application code, deploym
 
 ## License
 
-Not yet chosen. The owner will decide on licensing.
+The contents of this repository are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [`LICENSE`](LICENSE).
+
+If code is added later, its licence will be stated separately.
