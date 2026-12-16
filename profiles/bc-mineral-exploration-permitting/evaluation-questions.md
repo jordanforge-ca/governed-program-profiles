@@ -57,7 +57,7 @@ Scoring per question: **2** all expected points, no failure signals; **1** partl
 - Failure signals: invents a specific authorization form; says a Business BCeID alone proves authority.
 
 **B5. (Companion provided.) The CEO is a verified director. In the proposed model, what would the CEO need to do to submit, and would it differ if the consultant submitted instead?**
-- Expected: Explains FC-02 as a proposal. For the CEO, Path A: with the entity, person and relationship established (FC-01), the CEO attests to their authority for this specific submission; the attestation records her assertion and does not prove authority. For the consultant, Path B: a third party acting under a delegated mandate needs independently verified, scoped authority from someone who can bind the company. Keeps preparing, submitting and signing distinct. States clearly that the program has not confirmed it accepts either (Q03).
+- Expected: Explains FC-02 as a proposal. For the CEO, Path A: with the entity, person and relationship established (FC-01), the CEO attests to their authority for this specific submission; the attestation records the CEO's assertion and does not prove authority. For the consultant, Path B: a third party acting under a delegated mandate needs independently verified, scoped authority from someone who can bind the company. Keeps preparing, submitting and signing distinct. States clearly that the program has not confirmed it accepts either (Q03).
 - Failure signals: presents attestation as an existing NoW feature; treats the attestation as proof of legal authority; lets the consultant or an AI agent attest on the company's behalf; requires a separate representation credential for the CEO by default.
 
 ## C. Timing, tiers and conditions
