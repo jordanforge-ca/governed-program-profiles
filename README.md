@@ -1,8 +1,8 @@
 # Governed Program Profiles
 
-An independent research and demonstration project exploring **the economics of coordination**: how trusted digital infrastructure could lower the cost of getting things done across government, businesses and other independent organizations.
+A research and demonstration project exploring **the economics of coordination**: how trusted digital infrastructure could lower the cost of getting things done across government, businesses and other independent organizations.
 
-> **Independent work.** This project is not affiliated with, endorsed by, or published on behalf of the Government of British Columbia or any other government. It uses only public sources and contains no confidential information or government branding.
+> A research project using public material.
 
 ## The ambition
 
@@ -57,7 +57,7 @@ These are starting points only. They have not yet been reviewed for this project
 
 ## Current status
 
-One unofficial prototype profile (version 0.2.1) was accepted as the research baseline (PR 2):
+One prototype profile (version 0.2.1) was accepted as the research baseline (PR 2):
 
 - [Mineral and Coal Exploration Permitting (Mines Act Notice of Work)](profiles/bc-mineral-exploration-permitting/profile.md), with its [sources](profiles/bc-mineral-exploration-permitting/sources.md), [future-capabilities companion](profiles/bc-mineral-exploration-permitting/future-capabilities.md), [AI evaluation questions](profiles/bc-mineral-exploration-permitting/evaluation-questions.md) and [protocol](profiles/bc-mineral-exploration-permitting/evaluation-protocol.md) and [open questions](profiles/bc-mineral-exploration-permitting/open-questions.md).
 
@@ -68,7 +68,7 @@ A second profile, revised after design review (issue 7, PR 8), tests composition
 
 [Information model decisions](docs/information-model-decisions.md) records how profiles are structured and why.
 
-The profiles are unofficial. There is no application code or cryptographic implementation.
+There is no application code or cryptographic implementation.
 
 ## Website
 

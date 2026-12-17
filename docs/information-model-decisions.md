@@ -1,6 +1,6 @@
 # Information model decisions
 
-> Unofficial independent research by Jordan Forge. This log records design decisions made while writing the first prototype profile ([Mineral and Coal Exploration Permitting](../profiles/bc-mineral-exploration-permitting/profile.md)). D00 is an adopted principle for all profiles; the other decisions are provisional and open to design review. Open questions are in that profile's [open-questions.md](../profiles/bc-mineral-exploration-permitting/open-questions.md).
+> Research by Jordan Forge. This log records design decisions made while writing the first prototype profile ([Mineral and Coal Exploration Permitting](../profiles/bc-mineral-exploration-permitting/profile.md)). D00 is an adopted principle for all profiles; the other decisions are provisional and open to design review. Open questions are in that profile's [open-questions.md](../profiles/bc-mineral-exploration-permitting/open-questions.md).
 
 ## Starting point
 

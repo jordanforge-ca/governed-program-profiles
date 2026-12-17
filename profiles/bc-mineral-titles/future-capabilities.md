@@ -2,12 +2,12 @@
 companion_to: profile.md
 profile_id: bc-mineral-titles
 companion_version: 0.1.0
-companion_status: unofficial-prototype
+companion_status: prototype
 ---
 
 # Future trusted digital capabilities: Mineral Titles
 
-> **Everything in this document is Proposed.** None of these capabilities is a government service today. This is unofficial independent research by Jordan Forge and does not represent the views or plans of any authority. Source references point to [sources.md](sources.md).
+> **Everything in this document is Proposed.** None of these capabilities is a government service today. Source references point to [sources.md](sources.md).
 
 The [profile](profile.md) describes the program as it works today. This companion is kept separate so that an assistant reading the profile is never tempted to treat a proposal as a current service. It follows the principles in the Notice of Work companion: the program keeps its authority, the receiving program decides what evidence it accepts, the cheapest adequate mechanism is preferred, Indigenous Nations govern their own information, every digital route has a human route, and new capabilities extend the public interface without exposing internal systems (D00).
 

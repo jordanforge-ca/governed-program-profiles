@@ -2,10 +2,10 @@
 profile_id: bc-mineral-exploration-permitting
 title: Mineral and Coal Exploration Permitting (Mines Act Notice of Work)
 profile_version: 0.2.1
-profile_status: unofficial-prototype
+profile_status: prototype
 jurisdiction: CA-BC
 accountable_authority: Chief Permitting Officer under the Mines Act (British Columbia)
-publisher: Jordan Forge (independent research; not the accountable authority)
+publisher: Jordan Forge (research project)
 sources_checked: 2026-12-16
 next_review_due: 2027-03-16
 sources: sources.md
@@ -15,7 +15,7 @@ open_questions: open-questions.md
 
 # Mineral and Coal Exploration Permitting (Mines Act Notice of Work)
 
-> **Unofficial prototype.** This profile is independent research and demonstration material by Jordan Forge. It is not published, reviewed or endorsed by the Government of British Columbia or by any authority it describes. It is not legal advice and must not be relied on to plan or carry out work. Always confirm requirements with the program and the current law. Source references such as [S05] point to [sources.md](sources.md). Open questions such as Q03 are in [open-questions.md](open-questions.md).
+> **Research prototype** by Jordan Forge, built from public material. It is not legal advice and must not be relied on to plan or carry out work. Always confirm requirements with the program and the current law. Source references such as [S05] point to [sources.md](sources.md). Open questions such as Q03 are in [open-questions.md](open-questions.md).
 
 ## How to read this profile
 
@@ -210,7 +210,7 @@ A paper or fully assisted application route was not identified (Q08).
 
 | Item | Value |
 |---|---|
-| Publisher | Jordan Forge, independent research and demonstration |
+| Publisher | Jordan Forge, research project |
 | Accountable authority for the program | Chief Permitting Officer, Mines Act (not the publisher of this profile) |
 | Endorsement | None. No authority has reviewed or approved this profile |
 | Profile version | 0.2.1 (prototype for acceptance) |

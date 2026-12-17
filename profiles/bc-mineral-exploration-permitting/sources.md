@@ -1,6 +1,6 @@
 # Sources: Mineral and Coal Exploration Permitting profile
 
-> Unofficial independent research. Sources are public. Each was checked on **16 December 2026** unless noted. "Page updated" is the date the source itself shows. A source marked *not reviewed in full* is cited only for the narrow point stated.
+> Research by Jordan Forge. Sources are public. Each was checked on **16 December 2026** unless noted. "Page updated" is the date the source itself shows. A source marked *not reviewed in full* is cited only for the narrow point stated.
 
 ## Method notes
 

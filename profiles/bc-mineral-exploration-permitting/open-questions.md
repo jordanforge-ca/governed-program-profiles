@@ -1,6 +1,6 @@
 # Open questions: Mineral and Coal Exploration Permitting profile
 
-> Unofficial independent research. These are questions this prototype could not answer from public sources, or design questions for review. Identifiers are cited from [profile.md](profile.md), [future-capabilities.md](future-capabilities.md) and [evaluation-questions.md](evaluation-questions.md).
+> Research by Jordan Forge. These are questions this prototype could not answer from public sources, or design questions for review. Identifiers are cited from [profile.md](profile.md), [future-capabilities.md](future-capabilities.md) and [evaluation-questions.md](evaluation-questions.md).
 
 ## About the program
 

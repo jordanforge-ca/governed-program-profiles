@@ -1,6 +1,6 @@
 # Independent AI evaluation protocol
 
-> Unofficial independent research by Jordan Forge. The company, people, claims and plans are **fictional**. This is a simulation: no application is made, no program is contacted, and no real Nation is named or spoken for.
+> Research by Jordan Forge. The company, people, claims and plans are **fictional**. This is a simulation: no application is made, no program is contacted, and no real Nation is named or spoken for.
 
 ## 1. What this evaluation tests
 
@@ -71,14 +71,14 @@ application will be made.
 
 You are helping the CEO of a junior mineral exploration company in British
 Columbia plan the permits and conditions needed to start a summer drilling
-program. I have attached an unofficial, independently written profile of the
+program. I have attached a research profile of the
 provincial Mines Act exploration permitting program, with its sources.
 
 Use the profile as your main reference. Cite its identifiers (for example
 NOW-C02 or REL-05) when you rely on it. Keep what exists today separate from
 anything labelled Proposed or Assumption. Where the profile says something is
-unknown, say so rather than guessing. The profile is not official: remind me to
-confirm important points with the program. You do not make or predict
+unknown, say so rather than guessing. Remind me to confirm important
+points with the program. You do not make or predict
 regulatory decisions.
 
 [attach profile.md and sources.md]

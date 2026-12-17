@@ -1,6 +1,6 @@
 # Cross-profile evaluation: Mine to Market demonstration
 
-> Unofficial independent research by Jordan Forge. The company and its plans are **fictional**. This document is the answer key for testing the combined demonstration. It is published for reviewers and is **not** included in the demonstration prompt, so that an assistant under test cannot see the expected answers.
+> Research by Jordan Forge. The company and its plans are **fictional**. This document is the answer key for testing the combined demonstration. It is published for reviewers and is **not** included in the demonstration prompt, so that an assistant under test cannot see the expected answers.
 
 ## Purpose
 

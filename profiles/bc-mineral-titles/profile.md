@@ -2,10 +2,10 @@
 profile_id: bc-mineral-titles
 title: Mineral Titles (Mineral Tenure Act claims and Free Miner Certificates)
 profile_version: 0.1.1
-profile_status: unofficial-prototype
+profile_status: prototype
 jurisdiction: CA-BC
 accountable_authority: Chief Gold Commissioner under the Mineral Tenure Act (British Columbia)
-publisher: Jordan Forge (independent research; not the accountable authority)
+publisher: Jordan Forge (research project)
 sources_checked: 2026-12-17
 next_review_due: 2027-03-17
 sources: sources.md
@@ -15,7 +15,7 @@ open_questions: open-questions.md
 
 # Mineral Titles (Mineral Tenure Act claims and Free Miner Certificates)
 
-> **Unofficial prototype.** This profile is independent research and demonstration material by Jordan Forge. It is not published, reviewed or endorsed by the Government of British Columbia or by any authority it describes. It is not legal advice and must not be relied on to acquire, maintain or transfer mineral title. Always confirm with Mineral Titles and the current law. Source references such as [MT-S03] point to [sources.md](sources.md). Open questions such as MT-Q02 are in [open-questions.md](open-questions.md).
+> **Research prototype** by Jordan Forge, built from public material. It is not legal advice and must not be relied on to acquire, maintain or transfer mineral title. Always confirm with Mineral Titles and the current law. Source references such as [MT-S03] point to [sources.md](sources.md). Open questions such as MT-Q02 are in [open-questions.md](open-questions.md).
 
 ## How to read this profile
 
@@ -144,7 +144,7 @@ A fully assisted route for people who cannot use MTO was not identified beyond o
 
 | Item | Value |
 |---|---|
-| Publisher | Jordan Forge, independent research and demonstration |
+| Publisher | Jordan Forge, research project |
 | Accountable authority for the program | Chief Gold Commissioner, *Mineral Tenure Act* (not the publisher of this profile) |
 | Endorsement | None. No authority has reviewed or approved this profile |
 | Profile version | 0.1.1 (revised after design review, 17 December 2026) |

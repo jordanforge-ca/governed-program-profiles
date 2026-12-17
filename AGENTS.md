@@ -21,7 +21,7 @@ Independent research and demonstration of **Governed Program Profiles**, a propo
 ## Website
 
 - `site/build.py` generates the GitHub Pages site from the Markdown in `profiles/`, `journeys/` and `docs/`. Edit the Markdown, never generated HTML; `_site/` is not committed.
-- The site must keep identifying itself as independent Jordan Forge research, not a government publication.
+- Keep disclaimers very light: the site says only that it is a research project using public material. Do not add repeated "not official / not affiliated / not endorsed" declarations.
 
 - Keep Journeys and Program Profiles independent first-class learning paths. Journey records refer to profiles by stable identifier; never duplicate or embed canonical profile content in a hand-maintained journey. The mining demonstration explicitly selects the profiles it uses. Its scenario and suggested situations live in the journey record; evaluation answer keys stay out of the prompt.
 - Follow [the learning experience design](docs/learning-experience.md). Lead with economic value and the real-world objective, then the common pattern. Keep the prototype profile and self-contained demonstration easy to reach. Technical and evaluation details belong in supporting material.

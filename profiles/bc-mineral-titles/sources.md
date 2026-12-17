@@ -1,6 +1,6 @@
 # Sources: Mineral Titles profile
 
-> Unofficial independent research. Sources are public. Each was checked on **17 December 2026** unless noted. "Page updated" is the date the source itself shows. A source marked *not reviewed in full* is cited only for the narrow point stated. Identifiers begin with `MT-S` to keep them distinct from the sources of other profiles.
+> Research by Jordan Forge. Sources are public. Each was checked on **17 December 2026** unless noted. "Page updated" is the date the source itself shows. A source marked *not reviewed in full* is cited only for the narrow point stated. Identifiers begin with `MT-S` to keep them distinct from the sources of other profiles.
 
 ## Method notes
 
