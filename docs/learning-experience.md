@@ -26,7 +26,7 @@ Journey source records are in `journeys/`. Their explicit references to profile 
 
 The first profile, Notice of Work v0.2.1, is the accepted unofficial research prototype. An initial self-contained prompt test in Copilot began a guided conversation; this is not the formal evaluation. Direct retrieval from the published pages failed in initial ChatGPT and work Copilot tests. Expose the self-contained prompt as the main path and the shorter URL-based prompt as an experiment. Neither prompt performs a real transaction or independently verifies an official record.
 
-The Mineral Titles profile v0.1.0 (proposed for review) is the first test of composition: the demonstration prompt bundles both profiles, and the journey record holds the shared scenario. A [cross-profile evaluation](mine-to-market-evaluation.md) is kept separate from the prompt; external assistant results are pending. Live discovery, verifiable publication histories and trusted information exchange are future capabilities to test. The site should never imply that authority has approved its content or that a government service is live.
+The Mineral Titles profile v0.1.1 (composition pattern accepted in design review; final acceptance pending) is the first test of composition: the demonstration prompt bundles both profiles, and the journey record holds the shared scenario. A [cross-profile evaluation](mine-to-market-evaluation.md) is kept separate from the prompt; external assistant results are pending. Live discovery, verifiable publication histories and trusted information exchange are future capabilities to test. The site should never imply that authority has approved its content or that a government service is live.
 
 ## Acceptance lens
 

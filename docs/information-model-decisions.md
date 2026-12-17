@@ -160,16 +160,17 @@ A profile does **not** document internal adjudication workflows, staffing, syste
 
 ### D17. Composition lives in the journey; relationships live in each profile
 
-**Status.** Provisional, proposed with the Mineral Titles profile (issue 7, December 2026). Open to design review.
+**Status.** Accepted by the project owner as the working composition pattern in the design review of PR 8 (17 December 2026), with the refinements below. Not a universal schema.
 
 **Decision.** When profiles are composed:
 
-- Each profile states its own typed relationships to other programs from its own side (for example REL-01 in the Notice of Work profile and MT-REL01 in the Mineral Titles profile). Neither profile is edited to describe the other's interface.
-- A relationship names the specific output and input it connects (for example MT-O02 as the authoritative source for NOW-I05) and says what the receiving program accepts today, or that acceptance is unknown (D15). A relationship never implies shared authority or automatic acceptance.
-- The journey record selects the profiles and holds the shared fictional scenario and suggested situations. Cross-profile evaluation answer keys are kept in a separate document that is not bundled into the prompt.
-- New profiles prefix every identifier, including sources and questions (for example MT-S01, MT-Q01), so that identifiers stay unambiguous when profiles are read together.
+- A journey, which a person, an AI assistant or a human assistant might assemble, selects independent profiles. No central workflow is needed.
+- An authoritative output of one program can inform another program's input without transferring decision authority. A relationship names the specific output and input it connects (for example MT-O02 as the authoritative source for NOW-I05) and never implies shared authority or automatic acceptance.
+- Each publisher owns its own interface and its own statements of what it accepts (D15). A relationship may be discoverable from either side. Reciprocal declarations and synchronized releases are not required. A profile may refer to another profile's identifiers, but that reference is not an assertion on the other program's behalf.
+- In the demonstration, the journey record holds the shared fictional scenario and suggested situations. Cross-profile evaluation answer keys are kept in a separate document that is not bundled into the prompt.
+- Profiles published after the first use namespaced identifiers, including sources and questions (for example MT-S01, MT-Q01). Migrating the accepted Notice of Work identifiers is deferred to a separately reviewed patch that preserves existing references.
 
-**Why.** Composition should not require a central model of the journey or changes to an accepted profile. Stating the relationship from both sides duplicates a little content but lets each program maintain its own interface (D00, D02). Whether this is the right trade-off is open (MT-Q11).
+**Why.** Composition should not require a central model of the journey, coordinated releases or changes to an accepted profile. Each program can evolve independently (D00, D02), while assistants can still discover how outputs and inputs connect.
 
 ## Not decided
 

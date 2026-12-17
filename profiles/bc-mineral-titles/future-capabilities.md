@@ -23,14 +23,21 @@ The [profile](profile.md) describes the program as it works today. This companio
 | Proposal | The permitting program, with the applicant's knowledge, looks up the titles listed in an application and the date checked, instead of relying on a typed list. Because the record is already public, a lookup may be cheaper than a credential |
 | Would need | The permitting program to decide it accepts a lookup, for what purpose and how fresh; a stable way to cite a title and a check date |
 
-### MT-FC02. Tenure holder authorization as a verifiable statement
+### MT-FC02. Tenure holder authorization, attestation first
+
+Three different facts are involved, and they have different sources:
+
+| Fact | Authoritative source | Today |
+|---|---|---|
+| Who the **recorded holder** of a title is | The registry (MT-O02) | Existing, public |
+| Who the **person acting** for that holder is, and their relationship to the holder (for a company, its officer or employee) | The person's identity provider and, for a company, BC Registries or the company itself | The registry identifies the holder, not the individual who signs for it |
+| That the person **authorizes** a named permittee to apply for and carry out permitted work on the title (NOW-I14) | The recorded holder, acting through that person | A tenure owner authorization uploaded to the permitting program (described in the Notice of Work profile) |
 
 | Item | Description |
 |---|---|
-| Fact | The recorded holder authorizes a named permittee to apply for and carry out permitted work on its title (NOW-I14) |
-| Authoritative source | The recorded holder, whose identity the registry establishes |
-| Proposal | The holder issues a signed, scoped authorization that the permitting program can check against the registry's record of who holds the title, replacing an uploaded letter |
-| Would need | The permitting program's acceptance; a decision on co-holders (MT-Q05); revocation when title changes hands |
+| Proposal | Apply decision D14: the receiving program checks the recorded holder against the public registry (MT-FC01) and accepts an action-specific attestation from a person with a verified relationship to that holder. Move to a signed, scoped authorization only where the receiving program actually needs one, for example when an agent or third party acts, or when law, policy or risk calls for it |
+| Existing example | The corporate FMC form already relies on a certification by a named person who states their position in the company (MT-I02). This shows attestation is a familiar mechanism; it is not offered here as the proposed digital solution |
+| Would need | The permitting program's decision on what it accepts; answers on co-holders (MT-Q05); handling a change of holder |
 
 ### MT-FC03. Attestation-first authority to act in MTO
 
@@ -44,7 +51,7 @@ The [profile](profile.md) describes the program as it works today. This companio
 
 | Item | Description |
 |---|---|
-| Fact | A claim's good-to date (MT-O02). Today no notice is sent before forfeiture (Existing, MT-SC05) |
+| Fact | A claim's good-to date (MT-O02). Today no notice is sent before forfeiture (Existing, MT-SC04) |
 | Proposal | The holder, or an assistant of its choice, subscribes to changes and upcoming expiry for its titles from the public record. The program's rule does not change |
 | Would need | A feed or notification from the registry; no change in authority |
 

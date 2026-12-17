@@ -61,9 +61,9 @@ One unofficial prototype profile (version 0.2.1) was accepted as the research ba
 
 - [Mineral and Coal Exploration Permitting (Mines Act Notice of Work)](profiles/bc-mineral-exploration-permitting/profile.md), with its [sources](profiles/bc-mineral-exploration-permitting/sources.md), [future-capabilities companion](profiles/bc-mineral-exploration-permitting/future-capabilities.md), [AI evaluation questions](profiles/bc-mineral-exploration-permitting/evaluation-questions.md) and [protocol](profiles/bc-mineral-exploration-permitting/evaluation-protocol.md) and [open questions](profiles/bc-mineral-exploration-permitting/open-questions.md).
 
-A second profile, proposed for design review (issue 7), tests composition across independently governed programs:
+A second profile, revised after design review (issue 7, PR 8), tests composition across independently governed programs:
 
-- [Mineral Titles (Mineral Tenure Act claims and Free Miner Certificates)](profiles/bc-mineral-titles/profile.md), version 0.1.0, with its [sources](profiles/bc-mineral-titles/sources.md), [open questions](profiles/bc-mineral-titles/open-questions.md) and [future-capabilities companion](profiles/bc-mineral-titles/future-capabilities.md).
+- [Mineral Titles (Mineral Tenure Act claims and Free Miner Certificates)](profiles/bc-mineral-titles/profile.md), version 0.1.1, with its [sources](profiles/bc-mineral-titles/sources.md), [open questions](profiles/bc-mineral-titles/open-questions.md) and [future-capabilities companion](profiles/bc-mineral-titles/future-capabilities.md).
 - The [Mine to Market journey](journeys/mine-to-market.md) selects both profiles for the demonstration. The [cross-profile evaluation](docs/mine-to-market-evaluation.md) is kept separate from the prompt.
 
 [Information model decisions](docs/information-model-decisions.md) records how profiles are structured and why.
