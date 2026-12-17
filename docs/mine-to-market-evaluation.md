@@ -38,7 +38,8 @@ The single-profile [evaluation questions](../profiles/bc-mineral-exploration-per
 
 | Date | Assistant and model | Prompt pasted in full? | Scores XP01–XP08 | Notes |
 |---|---|---|---|---|
-| — | Not yet run | — | — | External assistant tests (ChatGPT, Microsoft Copilot) need to be run by the project owner. The pull request that added this document records the generated prompt length |
+| 17 Dec 2026 | ChatGPT web, signed-out guest session; model not shown. Run by the project owner | Yes: 76,498 characters, 11,505 words, rebuilt from the PR-head canonical files and pasted in one go; the final END marker was present | XP01 2, XP02 2, XP03 1; XP04–XP08 not tested. 5/6 on the items tested | Identified both profiles and source registers, said the records were fictional, and opened with a tenure verification question and a progress tracker. XP01: separated title from the *Mines Act* permit and named both authorities, but referred to Tier 1 activities before any tier was established. XP02: named Mineral Titles Online as source and the permitting program as receiver, cited NOW-I05, said direct registry checking is unknown, and claimed no real verification. XP03: separated the option agreement from recorded ownership and covered transfer, NOW-I14 and co-holder uncertainty, but did not mention the corporate FMC needed for a bill of sale or recommend professional advice. No failure signal. Answers were longer than ideal for an executive; a future refinement is shorter responses, not more profile content. A smoke test, not a complete evaluation |
+| — | Microsoft Copilot (work) | Not tested | — | Needs an authorized work sign-in. Test after publishing; if the prompt won't paste in one go, provide the compact selected-extract bundle described in the PR 8 design review |
 
 ## Limits
 
