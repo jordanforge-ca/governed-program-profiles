@@ -4,7 +4,7 @@ Guidance for AI assistants working in this repository.
 
 ## Project
 
-Independent research and demonstration of **Governed Program Profiles**, a proposed concept for enabling AI-assisted service journeys across government programs. The first use case is a junior copper exploration company seeking authorization to start exploratory drilling in British Columbia. See `README.md`.
+Independent research and demonstration of **Governed Program Profiles**, a proposed common design for reducing coordination costs across government, businesses and other independent organizations, using program profiles and trusted information exchange. Start with the objective and the assistance of the person’s or business’s choice; government is a participant, not the owner of the journey. The first use case is a junior copper exploration company seeking authorization to start exploratory drilling in British Columbia. See `README.md`.
 
 ## Rules
 
@@ -20,8 +20,12 @@ Independent research and demonstration of **Governed Program Profiles**, a propo
 
 ## Website
 
-- `site/build.py` generates the GitHub Pages site from the Markdown in `profiles/` and `docs/`. Edit the Markdown, never generated HTML; `_site/` is not committed.
+- `site/build.py` generates the GitHub Pages site from the Markdown in `profiles/`, `journeys/` and `docs/`. Edit the Markdown, never generated HTML; `_site/` is not committed.
 - The site must keep identifying itself as independent Jordan Forge research, not a government publication.
+
+- Keep Journeys and Program Profiles independent first-class learning paths. Journey records refer to profiles by stable identifier; never duplicate or embed canonical profile content in a hand-maintained journey. The mining demonstration explicitly selects the profiles it uses.
+- Follow [the learning experience design](docs/learning-experience.md). Lead with economic value and the real-world objective, then the common pattern. Keep the prototype profile and self-contained demonstration easy to reach. Technical and evaluation details belong in supporting material.
+- Future journey illustrations may describe their objectives, but do not imply substantive profiles or working demonstrations have been built.
 
 ## Not yet in scope
 

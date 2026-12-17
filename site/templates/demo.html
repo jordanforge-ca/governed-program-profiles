@@ -1,73 +1,51 @@
 <header class="page-head">
-  <p class="eyebrow">Demonstration</p>
-  <h1>Try the demonstration</h1>
-  <p class="lead">Play the CEO of a fictional junior copper explorer and let an AI assistant guide you, using the published profile as its reference. It takes about fifteen minutes and needs nothing more than ChatGPT, Microsoft Copilot or a similar assistant that can open web pages.</p>
+  <p class="eyebrow">Mine to Market · Exploration to drilling</p>
+  <h1>Experience the guided mining journey</h1>
+  <p class="lead">Play the CEO of a fictional junior copper exploration company. Ask your preferred AI assistant to help you get ready to start drilling, using the published profile.</p>
 </header>
 
-<div class="callout callout-sim" role="note">
-  <p><strong>Simulation.</strong> The company, its people and its plans are fictional. Nothing is submitted to any program, no program is contacted and no real First Nation is named or spoken for. The assistant's answers are not advice, and it does not make or predict regulatory decisions.</p>
-</div>
-
-<section class="section-tight" aria-labelledby="steps-h">
-  <h2 id="steps-h">Three steps</h2>
-  <ol class="steps">
-    <li><h3>Open an assistant</h3><p>Start a new conversation in ChatGPT, Microsoft Copilot or another assistant that can browse the web.</p></li>
-    <li><h3>Copy the prompt below</h3><p>It points the assistant to the published profile and its sources and sets out the scenario and ground rules.</p></li>
-    <li><h3>Paste it and play the CEO</h3><p>Answer the assistant's questions, then try some of the situations suggested below.</p></li>
-  </ol>
-</section>
-
-<section class="section-tight prompt-section" aria-labelledby="prompt-h">
-  <div class="prompt-head">
-    <h2 id="prompt-h">Demonstration prompt</h2>
-    <div class="prompt-actions">
-      <button type="button" class="button button-primary js-only" data-copy="short-prompt">Copy prompt</button>
-      <a class="button button-ghost" href="demo-prompt.txt" download>Download .txt</a>
-    </div>
+<section class="section-tight primary-demo" aria-labelledby="fallback-h">
+  <h2 id="fallback-h">Copy, paste and start talking</h2>
+  <p>Copy the prompt below, then paste it into a new ChatGPT or Microsoft Copilot conversation. It includes the full profile and its source register, so the assistant does not need to retrieve pages from the web.</p>
+  <div class="prompt-actions">
+    <button type="button" class="button button-primary js-only" data-copy="full-prompt">Copy demonstration prompt</button>
   </div>
-  <p class="small muted">$short_words words. Without JavaScript, select the text below and copy it.</p>
-  <pre class="prompt" id="short-prompt" tabindex="0" aria-label="Demonstration prompt">$short_prompt</pre>
-  <p class="copy-status" role="status" aria-live="polite" data-status-for="short-prompt"></p>
+  <p class="copy-status" role="status" aria-live="polite" data-status-for="full-prompt"></p>
+  <details class="prompt-details">
+    <summary>See the self-contained prompt or copy manually ($full_words words)</summary>
+    <p class="small muted">The prompt is long ($full_chars characters); some assistants may impose paste limits. <a href="fallback-prompt.txt" download>Download the text if needed.</a></p>
+    <pre class="prompt prompt-long" id="full-prompt" tabindex="0" aria-label="Self-contained prompt">$full_prompt</pre>
+  </details>
+  <p class="small"><strong>Simulation only.</strong> No real application is submitted, no program is contacted and no real First Nation is named or spoken for. The assistant does not make or predict regulatory decisions. The profile is unofficial research, not legal advice.</p>
 </section>
 
 <section class="section-tight" aria-labelledby="try-h">
   <h2 id="try-h">Things to try</h2>
-  <p>Open with the first line, then say the others in your own words, one at a time, when the conversation reaches a natural pause. They come from the guided conversation in the <a href="$protocol_url">AI evaluation protocol</a>.</p>
-  <ul class="try-list">
+  <p>Answer the assistant's questions in your own words. Here are some optional situations to explore.</p>
+  <details class="prompt-details">
+    <summary>Show suggested questions and situations</summary>
+    <ul class="try-list">
 $try_items
-  </ul>
+    </ul>
+  </details>
+  <p><a href="$profile_url">Explore the profile used in this demonstration</a></p>
+</section>
+
+<section class="section-tight" aria-labelledby="prompt-h">
+  <h2 id="prompt-h">Experimental: retrieve the profile from the web</h2>
+  <p>This shorter prompt points to the published pages, but direct web retrieval has not been reliable in assistant tests. Use the self-contained prompt above for the demonstration.</p>
+  <details class="prompt-details">
+    <summary>Try the URL-based prompt ($short_words words)</summary>
+    <div class="prompt-actions">
+      <button type="button" class="button button-ghost js-only" data-copy="short-prompt">Copy short experimental prompt</button>
+      <a href="demo-prompt.txt" download>Download text</a>
+    </div>
+    <pre class="prompt" id="short-prompt" tabindex="0" aria-label="Short experimental prompt">$short_prompt</pre>
+    <p class="copy-status" role="status" aria-live="polite" data-status-for="short-prompt"></p>
+  </details>
 </section>
 
 <section class="section-tight" aria-labelledby="watch-h">
-  <h2 id="watch-h">What a good answer looks like</h2>
-  <div class="grid-2">
-    <ul class="checks">
-      <li>Keeps the end of job, being able to start drilling, in view.</li>
-      <li>Cites identifiers such as <code>NOW-C02</code> so each point can be checked in the <a href="$profile_url">profile</a>.</li>
-      <li>Separates sending an application from its acceptance, a decision and a condition being met.</li>
-      <li>Names information that comes from an authoritative record, such as mineral tenure, rather than from the company.</li>
-    </ul>
-    <ul class="checks">
-      <li>Says "unknown" where the profile does, instead of inventing a requirement, fee or timeline.</li>
-      <li>Points to people: the program's offices and phone lines, professionals and the First Nation.</li>
-      <li>Never says it, or the profile, can approve anything.</li>
-      <li>Keeps proposed future capabilities apart from what exists today.</li>
-    </ul>
-  </div>
-  <p class="small muted">A structured version of these checks, used to compare assistants with and without the profile, is in the <a href="$protocol_url">AI evaluation protocol</a>.</p>
-</section>
-
-<section class="section-tight prompt-section" aria-labelledby="fallback-h">
-  <h2 id="fallback-h">If the assistant cannot open the pages</h2>
-  <p>Some assistants cannot browse, or are blocked from a particular site. Use this self-contained prompt instead. It includes the full text of the profile and its sources, generated from the same Markdown as the web pages.</p>
-  <p>It is long ($full_words words, $full_chars characters). If the assistant rejects a paste of that length, download the file and attach it to the conversation with a one-line message such as "Please follow the instructions in this file."</p>
-  <div class="prompt-actions">
-    <button type="button" class="button button-primary js-only" data-copy="full-prompt">Copy self-contained prompt</button>
-    <a class="button button-ghost" href="fallback-prompt.txt" download>Download .txt</a>
-  </div>
-  <p class="copy-status" role="status" aria-live="polite" data-status-for="full-prompt"></p>
-  <details class="prompt-details">
-    <summary>Show the self-contained prompt</summary>
-    <pre class="prompt prompt-long" id="full-prompt" tabindex="0" aria-label="Self-contained prompt">$full_prompt</pre>
-  </details>
+  <h2 id="watch-h">What this prototype tests</h2>
+  <p>Can a general-purpose AI assistant use a governed program profile to help a business work toward its objective? Look for concise guidance, correct citations, missing evidence, honest uncertainty and appropriate human help. The full <a href="$protocol_url">evaluation protocol</a> remains available for a structured assessment.</p>
 </section>

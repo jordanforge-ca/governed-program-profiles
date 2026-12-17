@@ -1,30 +1,29 @@
 # Governed Program Profiles
 
-An independent research and demonstration project exploring **Governed Program Profiles** as a way to enable AI-assisted service journeys that cross several government programs.
+An independent research and demonstration project exploring **the economics of coordination**: how trusted digital infrastructure could lower the cost of getting things done across government, businesses and other independent organizations.
 
 > **Independent work.** This project is not affiliated with, endorsed by, or published on behalf of the Government of British Columbia or any other government. It uses only public sources and contains no confidential information or government branding.
 
-## The idea
+## The ambition
 
-People and businesses often need to work with several independently accountable programs to reach one real-world goal. Each program has its own legal authority, eligibility rules, evidence requirements, and processes.
+What if British Columbia became the easiest place in the world to develop a mine responsibly? Reduce the cost of coordination, start with mining, and build for the whole economy.
 
-A **Governed Program Profile** is a *proposed* concept: a published, machine-readable description of a program that its accountable authority maintains. A profile might describe:
+People and businesses start with an objective, not an administrative process. They can work independently, get help from a person or an AI assistant, or ask a trusted representative to act for them. **Flatten government, not people's lives:** make government easier to interact with as one participant in a wider ecosystem, rather than build every end-to-end journey into a central one-stop shop.
 
-- what the program is for and the legal authority behind it
-- what a person or business needs to provide, and why
-- what evidence the program accepts, and from whom
-- what decisions the program makes, and who is accountable for them
-- how the program relates to other programs in a larger journey
+## The proposed common pattern
 
-The research question is whether such profiles could let AI assistants help people navigate across programs accurately and accountably, while each program keeps its own authority and decisions.
+- **Governed Program Profiles:** each accountable organization publishes a description of its public interface: what it does, what evidence it accepts, what it provides and how to interact with it.
+- **Trusted information exchange:** with permission, organizations could check facts at their source or verify evidence and reuse it wherever accepted.
 
-Governed Program Profiles are a proposed concept for exploration. They are not an existing government capability, standard, or policy.
+Organizations retain their own systems, authority and decisions. The research tests whether independent people, AI assistants and services can help compose journeys around individual circumstances without owning the underlying programs. The model is proposed, not an existing service, policy or standard.
 
-## Initial use case
+## Journeys and program profiles
 
-A **junior copper exploration company** wants authorization to start exploratory drilling in British Columbia.
+Journeys express a person's or business's objective; profiles are independent reusable building blocks. See the [journey source records](journeys/) and the [learning experience design](docs/learning-experience.md).
 
-The journey crosses several areas, including mineral tenure, mines permitting, health and safety, reclamation, and engagement with Indigenous peoples. The project will map this journey from public sources before proposing anything.
+- **Mine to Market — economic growth.** The initial fictional junior copper explorer wants to start exploratory drilling. The prototype covers the Notice of Work part of that much wider producer-to-market objective.
+- **Secondary Suite — housing supply.** A future illustration of legal rental-suite development; no demonstration built.
+- **Aging at Home — independent living.** A future illustration of helping people remain safely at home with support; no demonstration built.
 
 ## Existing versus proposed
 
@@ -58,7 +57,7 @@ These are starting points only. They have not yet been reviewed for this project
 
 ## Current status
 
-One prototype profile (version 0.2.1) is in review for prototype acceptance:
+One unofficial prototype profile (version 0.2.1) was accepted as the research baseline (PR 2):
 
 - [Mineral and Coal Exploration Permitting (Mines Act Notice of Work)](profiles/bc-mineral-exploration-permitting/profile.md), with its [sources](profiles/bc-mineral-exploration-permitting/sources.md), [future-capabilities companion](profiles/bc-mineral-exploration-permitting/future-capabilities.md), [AI evaluation questions](profiles/bc-mineral-exploration-permitting/evaluation-questions.md) and [protocol](profiles/bc-mineral-exploration-permitting/evaluation-protocol.md) and [open questions](profiles/bc-mineral-exploration-permitting/open-questions.md).
 - [Information model decisions](docs/information-model-decisions.md) records how the profile is structured and why.
@@ -67,7 +66,7 @@ The profile is unofficial. There is no application code or cryptographic impleme
 
 ## Website
 
-The profiles are published as a static website at <https://profiles.jordanforge.ca/>, with an executive introduction to the demonstration, a profile catalogue and a copyable demonstration prompt for ChatGPT, Microsoft Copilot or a similar assistant. Every page is generated from the Markdown in this repository; see [`site/README.md`](site/README.md).
+The profiles are published as a static website at <https://profiles.jordanforge.ca/>, with an executive learning experience, independent journey and program profile catalogues, and a self-contained copyable demonstration prompt for ChatGPT, Microsoft Copilot or a similar assistant. The short URL-based prompt is experimental because direct AI retrieval was unsuccessful in initial tests. Every page is generated from the Markdown in this repository; see [`site/README.md`](site/README.md).
 
 ## License
 
