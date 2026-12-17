@@ -353,3 +353,39 @@ td:first-child a.idref { font-weight: 700; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; word-break: break-all; }
   .prompt { background: none; color: #000; border: 1px solid #000; }
 }
+
+/* Executive mental model: semantic HTML, not a centralized workflow. */
+.hero-note { color: #e2eaec; font-size: .9rem; margin-top: 1rem; margin-bottom: 0; }
+.mental-section { max-width: 960px; margin-inline: auto; }
+.mental-model { display: grid; gap: 0; margin: 1.5rem 0; }
+.mental-model h3 { margin: 0 0 .35rem; }
+.mental-model p { margin: 0 0 .5rem; }
+.mental-goal, .mental-assistance, .mental-exchange {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1rem 1.35rem; box-shadow: var(--shadow);
+}
+.mental-goal, .mental-assistance { text-align: center; min-width: 0; width: min(100%, 640px); margin-inline: auto; }
+.mental-goal { border-left: 5px solid var(--copper); }
+.mental-assistance { border-left: 5px solid var(--teal); }
+.mental-connector { width: 2px; height: 1.4rem; margin-inline: auto; background: var(--teal); position: relative; }
+.mental-connector::after, .mental-connector.two-way::before {
+  content: ""; position: absolute; width: 8px; height: 8px; border-right: 2px solid var(--teal);
+  border-bottom: 2px solid var(--teal); left: -3px; bottom: 0; transform: rotate(45deg);
+}
+.mental-connector.two-way::before { bottom: auto; top: 0; transform: rotate(225deg); }
+.mental-exchange { border-top: 4px solid var(--teal); }
+.mental-pattern { gap: 1rem; margin: 1rem 0; }
+.mental-pattern > div { min-width: 0; background: var(--bg); border: 1px solid var(--line); padding: 1rem; border-radius: 8px; }
+.mental-organizations { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .5rem; }
+.mental-organizations li { border: 1px solid var(--line); border-radius: 6px; padding: .3rem .65rem; font-size: .9rem; }
+.mental-exchange > p:last-child { margin-bottom: 0; }
+.principle { border-left: 4px solid var(--copper); padding: .5rem 1.1rem; margin-top: 1.75rem; }
+.principle h3 { margin-top: 0; }
+.principle p { margin-bottom: 0; }
+.journey-card { min-width: 0; display: flex; flex-direction: column; }
+.journey-card h3 { margin-top: .25rem; }
+.journey-card .journey-status { color: var(--muted); font-size: .85rem; margin-top: auto; margin-bottom: 0; }
+.journey-card .journey-goal { font-size: 1.03rem; }
+.primary-demo { border: 1px solid var(--line); border-left: 4px solid var(--teal); background: var(--surface); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.75rem); }
+.primary-demo h2 { margin-top: 0; }
+.primary-demo > p:last-child { margin-bottom: 0; }
