@@ -158,6 +158,20 @@ A profile does **not** document internal adjudication workflows, staffing, syste
 
 **Why.** People and assistants commonly mistake a confirmation email for approval, or a submitted report for compliance. These states are part of the public interface (D00) because they change what a person may lawfully do next.
 
+### D17. Composition lives in the journey; relationships live in each profile
+
+**Status.** Accepted by the project owner as the working composition pattern in the design review of PR 8 (17 December 2026), with the refinements below. Not a universal schema.
+
+**Decision.** When profiles are composed:
+
+- A journey, which a person, an AI assistant or a human assistant might assemble, selects independent profiles. No central workflow is needed.
+- An authoritative output of one program can inform another program's input without transferring decision authority. A relationship names the specific output and input it connects (for example MT-O02 as the authoritative source for NOW-I05) and never implies shared authority or automatic acceptance.
+- Each publisher owns its own interface and its own statements of what it accepts (D15). A relationship may be discoverable from either side. Reciprocal declarations and synchronized releases are not required. A profile may refer to another profile's identifiers, but that reference is not an assertion on the other program's behalf.
+- In the demonstration, the journey record holds the shared fictional scenario and suggested situations. Cross-profile evaluation answer keys are kept in a separate document that is not bundled into the prompt.
+- Profiles published after the first use namespaced identifiers, including sources and questions (for example MT-S01, MT-Q01). Migrating the accepted Notice of Work identifiers is deferred to a separately reviewed patch that preserves existing references.
+
+**Why.** Composition should not require a central model of the journey, coordinated releases or changes to an accepted profile. Each program can evolve independently (D00, D02), while assistants can still discover how outputs and inputs connect.
+
 ## Not decided
 
 - A universal schema for profiles. Deliberately deferred until more profiles exist.

@@ -1,12 +1,12 @@
 <header class="page-head">
   <p class="eyebrow">Mine to Market · Exploration to drilling</p>
   <h1>Experience the guided mining journey</h1>
-  <p class="lead">Play the CEO of a fictional junior copper exploration company. Ask your preferred AI assistant to help you get ready to start drilling, using the published profile.</p>
+  <p class="lead">Play the CEO of a fictional junior copper exploration company. Ask your preferred AI assistant to help you get ready to start drilling, using two independently published program profiles: Mineral Titles and exploration permitting.</p>
 </header>
 
 <section class="section-tight primary-demo" aria-labelledby="fallback-h">
   <h2 id="fallback-h">Copy, paste and start talking</h2>
-  <p>Copy the prompt below, then paste it into a new ChatGPT or Microsoft Copilot conversation. It includes the full profile and its source register, so the assistant does not need to retrieve pages from the web.</p>
+  <p>Copy the prompt below, then paste it into a new ChatGPT or Microsoft Copilot conversation. It includes both full profiles and their source registers, so the assistant does not need to retrieve pages from the web.</p>
   <div class="prompt-actions">
     <button type="button" class="button button-primary js-only" data-copy="full-prompt">Copy demonstration prompt</button>
   </div>
@@ -16,7 +16,7 @@
     <p class="small muted">The prompt is long ($full_chars characters); some assistants may impose paste limits. <a href="fallback-prompt.txt" download>Download the text if needed.</a></p>
     <pre class="prompt prompt-long" id="full-prompt" tabindex="0" aria-label="Self-contained prompt">$full_prompt</pre>
   </details>
-  <p class="small"><strong>Simulation only.</strong> No real application is submitted, no program is contacted and no real First Nation is named or spoken for. The assistant does not make or predict regulatory decisions. The profile is unofficial research, not legal advice.</p>
+  <p class="small"><strong>Simulation only.</strong> No real application is submitted, no program is contacted and no real First Nation is named or spoken for. The assistant does not make or predict regulatory decisions. The profiles are unofficial research, not legal advice.</p>
 </section>
 
 <section class="section-tight" aria-labelledby="try-h">
@@ -28,12 +28,13 @@
 $try_items
     </ul>
   </details>
-  <p><a href="$profile_url">Explore the profile used in this demonstration</a></p>
+  <p>Explore the profiles used in this demonstration:</p>
+  <ul>$profile_links</ul>
 </section>
 
 <section class="section-tight" aria-labelledby="prompt-h">
   <h2 id="prompt-h">Experimental: retrieve the profile from the web</h2>
-  <p>This shorter prompt points to the published pages, but direct web retrieval has not been reliable in assistant tests. Use the self-contained prompt above for the demonstration.</p>
+  <p>This shorter prompt points to the published profile pages, but direct web retrieval has not been reliable in assistant tests. Use the self-contained prompt above for the demonstration.</p>
   <details class="prompt-details">
     <summary>Try the URL-based prompt ($short_words words)</summary>
     <div class="prompt-actions">
@@ -47,5 +48,5 @@ $try_items
 
 <section class="section-tight" aria-labelledby="watch-h">
   <h2 id="watch-h">What this prototype tests</h2>
-  <p>Can a general-purpose AI assistant use a governed program profile to help a business work toward its objective? Look for concise guidance, correct citations, missing evidence, honest uncertainty and appropriate human help. The full <a href="$protocol_url">evaluation protocol</a> remains available for a structured assessment.</p>
+  <p>Can a general-purpose AI assistant combine independently governed program profiles to help a business work toward its objective? Look for concise guidance, the right program for each question, correct citations, the difference between holding title and being permitted to drill, missing evidence, honest uncertainty and appropriate human help. The <a href="$evaluation_url">cross-profile evaluation</a> and the single-profile <a href="$protocol_url">evaluation protocol</a> are available for a structured assessment.</p>
 </section>
