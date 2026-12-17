@@ -467,7 +467,7 @@ def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc]) -> None:
             crumbs.append((doc.profile.url, doc.profile.meta.get("title", doc.profile.pid)))
     else:
         crumbs.append(("about/", "About"))
-    eyebrow = {"profile": "Governed Program Profile · unofficial prototype",
+    eyebrow = {"profile": "Governed Program Profile · prototype",
                "companion": f"Profile document · {doc.profile.pid if doc.profile else ''}",
                "doc": "Project document"}[doc.kind]
     version = doc.meta.get("profile_version") or doc.meta.get("companion_version")
@@ -488,7 +488,7 @@ def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc]) -> None:
     </div>
   </article>
 </div>"""
-    desc = f"{re.sub(r'<[^>]+>', '', doc.title)}. Unofficial independent research by Jordan Forge."
+    desc = f"{re.sub(r'<[^>]+>', '', doc.title)}. Research by Jordan Forge using public material."
     site.page(doc.url, html.unescape(re.sub(r"<[^>]+>", "", doc.title)), body, desc,
               "profiles" if doc.profile else "about", crumbs, wide=True)
 
@@ -513,7 +513,7 @@ def profile_card(prof: Profile, from_url: str) -> str:
     stats = "".join(f"<li><strong>{n}</strong> {esc(label)}</li>" for n, label in profile_stats(prof) if n)
     return f"""
 <article class="card profile-card">
-  <p class="eyebrow"><span class="pill pill-warn">{esc(status_label(m.get('profile_status', 'unofficial-prototype')))}</span> <span class="muted">Version {esc(m.get('profile_version', ''))} · {esc(m.get('jurisdiction', ''))}</span></p>
+  <p class="eyebrow"><span class="pill pill-warn">{esc(status_label(m.get('profile_status', 'prototype')))}</span> <span class="muted">Version {esc(m.get('profile_version', ''))} · {esc(m.get('jurisdiction', ''))}</span></p>
   <h3><a href="{esc(rel_url(from_url, prof.url))}">{esc(m.get('title', prof.pid))}</a></h3>
   <dl class="mini">
     <div><dt>Accountable authority</dt><dd>{esc(m.get('accountable_authority', ''))}</dd></div>
@@ -540,7 +540,7 @@ def catalogue_page(profiles: list[Profile], site: Site) -> None:
         count=len(profiles), plural="" if len(profiles) == 1 else "s", cards=cards, rows="".join(rows),
         catalogue_json=rel_url(url, "profiles/index.json"))
     site.page(url, "Profile catalogue", body,
-              "Catalogue of unofficial Governed Program Profiles published as independent Jordan Forge research.",
+              "Catalogue of prototype Governed Program Profiles, a Jordan Forge research project.",
               "profiles", [("", "Home")])
 
 
@@ -754,7 +754,7 @@ def not_found_page(site: Site) -> None:
 
 def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site, short: str) -> None:
     catalogue = {
-        "publisher": "Jordan Forge (independent research; not an official government publication)",
+        "publisher": "Jordan Forge (research project)",
         "generated": site.build_date,
         "profiles": [{
             **p.meta,
@@ -768,9 +768,7 @@ def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site, 
     (site.out / "profiles" / "index.json").write_text(json.dumps(catalogue, indent=2) + "\n", encoding="utf-8")
 
     lines = ["# Governed Program Profiles", "",
-             "> Independent research and demonstration by Jordan Forge. Not an official Government of British Columbia publication. "
-             "Profiles are unofficial prototypes: they are not legal advice and no authority has reviewed or endorsed them. "
-             "Scenarios are fictional and no application is made.", ""]
+             "> A research project by Jordan Forge using public material. Scenarios are fictional and no application is made.", ""]
     for p in profiles:
         lines.append(f"## {p.meta.get('title', p.pid)}")
         lines.append("")

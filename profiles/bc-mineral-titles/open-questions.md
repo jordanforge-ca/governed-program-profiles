@@ -1,6 +1,6 @@
 # Open questions: Mineral Titles profile
 
-> Unofficial independent research. Questions this prototype could not answer from public sources, and design questions raised by composing it with the [Notice of Work profile](../bc-mineral-exploration-permitting/profile.md). Identifiers are cited from [profile.md](profile.md) and [future-capabilities.md](future-capabilities.md).
+> Research by Jordan Forge. Questions this prototype could not answer from public sources, and design questions raised by composing it with the [Notice of Work profile](../bc-mineral-exploration-permitting/profile.md). Identifiers are cited from [profile.md](profile.md) and [future-capabilities.md](future-capabilities.md).
 
 ## About the program
 

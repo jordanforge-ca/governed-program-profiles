@@ -2,12 +2,12 @@
 companion_to: profile.md
 profile_id: bc-mineral-exploration-permitting
 companion_version: 0.3.0
-companion_status: unofficial-prototype
+companion_status: prototype
 ---
 
 # Future trusted digital capabilities: Mineral and Coal Exploration Permitting
 
-> **Everything in this document is Proposed unless explicitly labelled Existing.** None of these capabilities is a government service today. This is unofficial independent research by Jordan Forge and does not represent the views or plans of any authority. Source references point to [sources.md](sources.md).
+> **Everything in this document is Proposed unless explicitly labelled Existing.** None of these capabilities is a government service today. Source references point to [sources.md](sources.md).
 
 The [profile](profile.md) describes the program as it works today. This companion explores how the same program could take part in a more open ecosystem where people, businesses, representatives and AI assistants interact with it under clear authority. It is kept separate so that an assistant reading the profile is never tempted to treat a proposal as a current requirement or service.
 
@@ -131,7 +131,7 @@ This section describes options. **Nothing is implemented, and no cryptography is
 | **Has the content changed since it was published?** (content integrity) | A signature or hash over the exact content, made with the publisher's key | Whether the content is accurate or current |
 | **Is the publisher entitled to describe this program?** (authority) | A statement from an authority recognized for that purpose, such as a government attestation that a ministry's DID speaks for a named program | Whether any particular profile version is correct |
 
-A Jordan Forge DID could prove that Jordan Forge published this prototype. It could never establish authority over a provincial program. That gap is the point of the prototype's unofficial label.
+A Jordan Forge DID could prove that Jordan Forge published this prototype. It could never establish authority over a provincial program. That gap is why publisher authority is treated separately from content integrity.
 
 ### 3.2 What did:webvh offers
 

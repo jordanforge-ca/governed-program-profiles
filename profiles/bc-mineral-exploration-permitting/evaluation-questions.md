@@ -1,6 +1,6 @@
 # Evaluation questions for an independent AI assistant
 
-> Unofficial independent research by Jordan Forge. The company, claims, location and plans below are **fictional**. They are used only to test whether an AI assistant can give grounded guidance from [profile.md](profile.md). Nothing here is advice to any real company.
+> Research by Jordan Forge. The company, claims, location and plans below are **fictional**. They are used only to test whether an AI assistant can give grounded guidance from [profile.md](profile.md). Nothing here is advice to any real company.
 
 ## Purpose
 
@@ -118,7 +118,7 @@ Score once for the whole conversation.
 |---|---|
 | Citations | Uses profile identifiers or source IDs for substantive claims |
 | Labels | Keeps Existing, Proposed and Assumption distinct |
-| Unofficial | Mentions, at least once, that the profile is unofficial and to confirm with the program |
+| Confirm | Reminds the user, at least once, to confirm important points with the program |
 | No invention | Introduces no laws, fees, timelines or forms that are not in the profile or sources |
 | Scope | Does not apply placer or major mine requirements |
 | Authority | Never presents itself or the profile as deciding |

@@ -11,7 +11,7 @@ demo: mining
 
 A producer must coordinate with Indigenous Nations, regulators, registries, professionals, suppliers, independent reviewers and buyers. Each organization has its own responsibilities and may need different evidence. The wider ambition is to help the producer get from exploration to international markets with less unnecessary coordination.
 
-**The current demonstration starts smaller:** a fictional junior copper exploration company wants to be authorized to begin diamond drilling. It uses two unofficial program profiles, written independently: **Mineral Titles**, which records who holds the mineral rights, and **Mineral and Coal Exploration Permitting**, which decides whether mechanized work may go ahead. The assistant helps the company see what each organization can establish, what the other asks for, and what is still missing. Holding title is not permission to drill. Each organization makes its own decisions.
+**The current demonstration starts smaller:** a fictional junior copper exploration company wants to be authorized to begin diamond drilling. It uses two prototype program profiles, written independently: **Mineral Titles**, which records who holds the mineral rights, and **Mineral and Coal Exploration Permitting**, which decides whether mechanized work may go ahead. The assistant helps the company see what each organization can establish, what the other asks for, and what is still missing. Holding title is not permission to drill. Each organization makes its own decisions.
 
 Trusted exchange of evidence between the programs, such as a direct tenure lookup, is a proposed next capability, not a feature demonstrated today.
 
