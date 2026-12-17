@@ -722,6 +722,9 @@ def home_page(profiles: list[Profile], site: Site, journeys: list[Journey], demo
     lead = demo.profiles[0]
     body = load_template("home.html").substitute(
         profile_url=rel_url("", lead.url),
+        now_url=rel_url("", next(p for p in demo.profiles if p.pid == "bc-mineral-exploration-permitting").url),
+        titles_url=rel_url("", next(p for p in demo.profiles if p.pid == "bc-mineral-titles").url),
+        mine_url=rel_url("", demo.url),
         journey_cards="".join(journey_card(j, "") for j in journeys),
         cards="".join(profile_card(p, "") for p in profiles),
     )

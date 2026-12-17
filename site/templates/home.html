@@ -13,34 +13,90 @@
 
 <section class="section mental-section" aria-labelledby="mental-h">
   <h2 id="mental-h">Help people and businesses get the job done</h2>
-  <p class="lead">Start with what someone wants to accomplish. Let them choose how to get help, and adapt the journey to their circumstances.</p>
-  <div class="mental-model">
-    <div class="mental-goal">
-      <h3>A real-world objective</h3>
-      <p>“I want to start drilling for copper.”</p>
-    </div>
-    <div class="mental-connector" aria-hidden="true"></div>
-    <div class="mental-assistance">
-      <h3>Assistance of my choice</h3>
+  <p class="lead">Start with what someone wants to accomplish. Let them choose how to get help, and adapt as circumstances change.</p>
+  <ol class="loop" aria-label="How the approach works, as a repeating loop">
+    <li class="loop-step loop-goal">
+      <h3><span class="loop-n" aria-hidden="true">1</span>A real-world objective</h3>
+      <p>&ldquo;I want to start drilling for copper.&rdquo;</p>
+    </li>
+    <li class="loop-step loop-help">
+      <h3><span class="loop-n" aria-hidden="true">2</span>Assistance of my choice</h3>
       <p>Work independently, with a person, with AI, or with a trusted representative.</p>
-    </div>
-    <div class="mental-connector two-way" aria-hidden="true"></div>
-    <div class="mental-exchange">
-      <h3>A common pattern connects independent organizations</h3>
-      <div class="grid-2 mental-pattern">
-        <div><strong>Governed Program Profiles</strong><p>Each organization describes what it does, what evidence it accepts and what it provides.</p><a href="$profile_url">See the exploration permitting profile</a></div>
-        <div><strong>Trusted information exchange</strong><p>With permission, a fact could be checked at its source or evidence reused where accepted.</p><a href="about/">Learn about the approach</a></div>
-      </div>
-      <ul class="mental-organizations" aria-label="Illustrative participating organizations">
-        <li>Registries</li><li>Regulators</li><li>Professionals</li><li>Suppliers and buyers</li><li>Other service providers</li>
-      </ul>
-      <p class="small muted">Proposed operating model. Organizations retain their own systems, authority and decisions. The prototype does not perform live evidence exchange or real regulatory transactions.</p>
-    </div>
-  </div>
+    </li>
+    <li class="loop-step loop-orgs">
+      <h3><span class="loop-n" aria-hidden="true">3</span>Independent organizations decide</h3>
+      <p>Each publishes a <a href="$now_url">Governed Program Profile</a>: what it does, what it accepts and what it provides. Each keeps its own authority; assistance never makes the decision.</p>
+      <p><strong>Trusted information exchange</strong> <span class="tag-proposed">Proposed</span> would let a fact be checked at its source, or evidence reused where accepted, with permission. <a href="about/">Learn about the approach</a></p>
+      <p class="mental-organizations"><span class="visually-hidden">Illustrative participating organizations: </span>Registries &middot; Regulators &middot; Professionals &middot; Suppliers and buyers &middot; Other service providers</p>
+    </li>
+    <li class="loop-step loop-result">
+      <h3><span class="loop-n" aria-hidden="true">4</span>Results and changed circumstances</h3>
+      <p>Decisions, requests for more evidence, new facts: progress toward the objective.</p>
+    </li>
+  </ol>
+  <p class="loop-return"><span><strong>Learn and adapt.</strong> What comes back shapes the next step, back to steps 1&ndash;2 with the assistance the person chose, until the job is done.</span></p>
+  <p class="small muted loop-note">Proposed operating model. The prototype does not perform live evidence exchange or real regulatory transactions.</p>
   <div class="principle">
     <h3>Flatten government, not people's lives.</h3>
     <p>Make government easier to interact with, instead of trying to build every possible experience into a one-stop shop. Enable an ecosystem of public, private and other independent organizations rather than trying to own the journey.</p>
   </div>
+</section>
+
+<section class="section pathway-section" aria-labelledby="path-h">
+  <div class="section-head">
+    <div>
+      <h2 id="path-h">Mine to Market roadmap</h2>
+      <p class="lead">What you can try today, and where it could lead. The prototype covers the first steps; the rest shows the ambition.</p>
+    </div>
+    <a class="arrow-link" href="$mine_url">About the journey</a>
+  </div>
+  <ol class="pathway" aria-label="Mine to Market roadmap stages">
+    <li class="stage stage-foundation">
+      <p class="stage-status"><span class="shape shape-half" aria-hidden="true"></span> Existing BC foundation &middot; not integrated here</p>
+      <h3>Establish trusted business identity</h3>
+      <details><summary>What exists</summary>
+        <p><strong>Digital Services Card:</strong> legal natural-person identity (<a href="https://github.com/bcgov/aries-oca-bundles/blob/main/OCABundles/schema/bcgov-digital-trust/IAS/digital-services-card/OCABundle.json">schema</a>). <strong>Digital Business Card:</strong> an identified individual, a registered legal business and their affiliation or role (<a href="https://github.com/bcgov/aries-oca-bundles/blob/main/OCABundles/schema/bcgov-digital-trust/bc-registries/business-card/OCABundle.json">schema</a>).</p>
+        <p>An affiliation is not proof of authority for every action; programs decide what they accept (<a href="docs/information-model-decisions/#D14">D14</a>).</p>
+      </details>
+    </li>
+    <li class="stage-group">
+      <p class="group-label"><span class="shape shape-solid" aria-hidden="true"></span> In the prototype: one AI-guided exploration-to-drilling demonstration</p>
+      <ol>
+        <li class="stage stage-now">
+          <p class="stage-status"><span class="shape shape-solid" aria-hidden="true"></span> Available in research prototype</p>
+          <h3>Establish mineral rights</h3>
+          <details><summary>Profile and sources</summary>
+            <p>The <a href="$titles_url">Mineral Titles profile</a> describes who holds the claims and what that does and does not allow.</p>
+          </details>
+        </li>
+        <li class="stage stage-now">
+          <p class="stage-status"><span class="shape shape-solid" aria-hidden="true"></span> Available in research prototype</p>
+          <h3>Obtain exploration authorization</h3>
+          <details><summary>Profile and sources</summary>
+            <p>The <a href="$now_url">Notice of Work profile</a> describes what is needed before mechanized drilling can start.</p>
+          </details>
+        </li>
+      </ol>
+      <p class="group-cta"><a class="button button-primary" href="demo/">Try the AI-guided journey</a></p>
+      <p class="small muted">Published profiles, not live government services: no real transactions, record checks, credentials, decisions or evidence exchange.</p>
+    </li>
+    <li class="stage stage-future">
+      <p class="stage-status"><span class="shape shape-hollow" aria-hidden="true"></span> Future extension</p>
+      <h3>Develop and operate a mine</h3>
+      <details><summary>What it could cover</summary><p>Major mine permitting and other authorizations.</p></details>
+    </li>
+    <li class="stage stage-future">
+      <p class="stage-status"><span class="shape shape-hollow" aria-hidden="true"></span> Future extension</p>
+      <h3>Demonstrate responsible production</h3>
+      <details><summary>What it could cover</summary><p>Facility records, conformity evidence, production and traceability.</p></details>
+    </li>
+    <li class="stage stage-future">
+      <p class="stage-status"><span class="shape shape-hollow" aria-hidden="true"></span> Future extension</p>
+      <h3>Access international markets</h3>
+      <details><summary>What it could cover</summary><p>Buyers increasingly ask for trusted supply-chain evidence; the <a href="https://untp.unece.org/">UN Transparency Protocol</a> and Digital Product Passports are one candidate approach.</p></details>
+    </li>
+  </ol>
+  <p class="small muted">Future stages are illustrations, not release commitments. This is independent research and does not implement them.</p>
 </section>
 
 <section class="section section-tint" aria-labelledby="journeys-h">
