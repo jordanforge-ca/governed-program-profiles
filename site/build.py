@@ -339,7 +339,8 @@ class Site:
     def page(self, url: str, title: str, body: str, description: str, section: str,
              breadcrumbs: list[tuple[str, str]] | None = None, wide: bool = False) -> None:
         r = lambda dest: rel_url(url, dest)  # noqa: E731
-        nav_items = [("", "Home", "home"), ("profiles/", "Profiles", "profiles"),
+        nav_items = [("", "Home", "home"), ("journeys/", "Journeys", "journeys"),
+                     ("profiles/", "Program Profiles", "profiles"),
                      ("demo/", "Try the demonstration", "demo"), ("about/", "About", "about")]
         nav = "".join(
             f'<li><a href="{r(u)}"{" aria-current=\"page\"" if s == section else ""}>{esc(label)}</a></li>'
@@ -599,33 +600,116 @@ def demo_page(profiles: list[Profile], site: Site, scenario: str, short: str, fu
     (site.out / "demo" / "fallback-prompt.txt").write_text(full, encoding="utf-8")
     words = len(full.split())
     body = load_template("demo.html").substitute(
-        scenario=esc(scenario), try_items=extract_events(profiles), short_prompt=esc(short), full_prompt=esc(full),
+        try_items=extract_events(profiles), short_prompt=esc(short), full_prompt=esc(full),
         full_chars=f"{len(full):,}", full_words=f"{words:,}", short_words=f"{len(short.split()):,}",
         profile_url=rel_url(url, profiles[0].url) if profiles else rel_url(url, "profiles/"),
         protocol_url=next((rel_url(url, d.url) for p in profiles for d in p.docs if d.source.stem == "evaluation-protocol"), rel_url(url, "profiles/")),
     )
     site.page(url, "Try the demonstration", body,
-              "Copy a short prompt into ChatGPT or Microsoft Copilot and explore a fictional mineral exploration journey grounded in a published program profile.",
+              "Copy a self-contained prompt into ChatGPT or Microsoft Copilot and explore a fictional mineral exploration journey grounded in a published program profile.",
               "demo", [("", "Home")])
 
 
-def home_page(profiles: list[Profile], site: Site, scenario: str) -> None:
-    lead = profiles[0] if profiles else None
-    stats = ""
-    if lead:
-        stats = "".join(f'<li><span class="stat-n">{n}</span><span class="stat-l">{esc(label)}</span></li>'
-                        for n, label in profile_stats(lead) if n)
+@dataclass
+class Journey:
+    source: Path
+    meta: dict[str, str]
+    body: str
+    profiles: list[Profile]
+
+    @property
+    def url(self) -> str:
+        return f"journeys/{self.meta['journey_id']}/"
+
+    @property
+    def has_demo(self) -> bool:
+        return self.meta.get("demo") == "mining"
+
+    @property
+    def label(self) -> str:
+        return "Prototype: exploration to drilling" if self.has_demo else "Future illustration · no demonstration yet"
+
+
+def discover_journeys(profiles: list[Profile]) -> list[Journey]:
+    """Journey records refer to independent profiles by ID, not by ownership."""
+    by_id = {p.pid: p for p in profiles}
+    journeys = []
+    for path in sorted((ROOT / "journeys").glob("*.md")):
+        meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
+        if meta.get("journey_id") != path.stem or not re.fullmatch(r"[a-z0-9-]+", path.stem):
+            raise SystemExit(f"Invalid journey identifier: {path}")
+        for key in ("title", "outcome", "goal", "status", "order"):
+            if not meta.get(key):
+                raise SystemExit(f"Missing {key}: {path}")
+        if meta["status"] not in ("prototype", "proposed"):
+            raise SystemExit(f"Invalid journey status: {path}")
+        ids = [pid.strip() for pid in meta.get("profile_ids", "").split(",") if pid.strip()]
+        if any(pid not in by_id for pid in ids) or len(ids) != len(set(ids)):
+            raise SystemExit(f"Unknown or duplicate profile reference: {path}")
+        if meta.get("demo") not in (None, "", "mining"):
+            raise SystemExit(f"Unsupported demonstration: {path}")
+        if meta.get("demo") and (meta["status"] != "prototype" or not ids):
+            raise SystemExit(f"Demonstration requires a prototype and profiles: {path}")
+        journeys.append(Journey(path, meta, body, [by_id[pid] for pid in ids]))
+    return sorted(journeys, key=lambda j: (int(j.meta["order"]), j.meta["journey_id"]))
+
+
+def journey_card(j: Journey, from_url: str) -> str:
+    m = j.meta
+    return f"""
+<article class="card journey-card">
+  <p class="eyebrow">{esc(m['outcome'])}</p>
+  <h3><a href="{esc(rel_url(from_url, j.url))}">{esc(m['title'])}</a></h3>
+  <p class="journey-goal">“{esc(m['goal'])}”</p>
+  <p class="journey-status">{esc(j.label)}</p>
+</article>"""
+
+
+def journey_pages(journeys: list[Journey], site: Site) -> None:
+    url = "journeys/"
+    cards = "".join(journey_card(j, url) for j in journeys)
+    body = f"""
+<header class="page-head">
+  <h1>Journeys</h1>
+  <p class="lead">Different objectives and circumstances, one reusable pattern. Choose a journey to see how independent organizations and assistance could help people and businesses get the job done.</p>
+</header>
+<h2 class="visually-hidden">Illustrative journeys</h2>
+<div class="grid-3">{cards}</div>
+<p class="section-tight"><a href="../profiles/">Browse program profiles independently of any journey</a></p>"""
+    site.page(url, "Journeys", body, "Illustrative economic growth, housing supply and independent living journeys.", "journeys", [("", "Home")])
+    for j in journeys:
+        m = j.meta
+        cards = "".join(profile_card(p, j.url) for p in j.profiles)
+        demo = (f'<p><a class="button button-primary" href="{esc(rel_url(j.url, "demo/"))}">Experience the AI-guided mining journey</a></p>'
+                if j.has_demo else "")
+        profile_block = (f'<section class="section-tight"><h2>Profiles used in this prototype</h2><div class="card-grid">{cards}</div></section>'
+                         if cards else '<p class="small muted">No program profiles have been selected for this illustration.</p>')
+        body = f"""
+<header class="page-head">
+  <p class="eyebrow">{esc(m['outcome'])}</p>
+  <h1>{esc(m['title'])}</h1>
+  <p class="lead">“{esc(m['goal'])}”</p>
+  <p class="small muted">{esc(j.label)}</p>
+  {demo}
+</header>
+<div class="prose">{markdown.markdown(j.body)}</div>
+{profile_block}
+<p><a href="{esc(rel_url(j.url, "profiles/"))}">Browse all program profiles</a></p>"""
+        site.page(j.url, m["title"], body, m["goal"], "journeys", [("", "Home"), ("journeys/", "Journeys")])
+        # Publish the source record alongside the HTML; it is not a program profile.
+        raw = f"journeys/{m['journey_id']}.md"
+        site.write(raw, j.source.read_text(encoding="utf-8"))
+
+
+def home_page(profiles: list[Profile], site: Site, journeys: list[Journey], demo: Journey) -> None:
+    lead = demo.profiles[0]
     body = load_template("home.html").substitute(
-        scenario=esc(scenario),
-        profile_url=rel_url("", lead.url) if lead else "profiles/",
-        profile_title=esc(lead.meta.get("title", "")) if lead else "",
-        profile_version=esc(lead.meta.get("profile_version", "")) if lead else "",
-        sources_checked=esc(human_date(lead.meta.get("sources_checked", ""))) if lead else "",
-        stats=stats,
+        profile_url=rel_url("", lead.url),
+        journey_cards="".join(journey_card(j, "") for j in journeys),
         cards="".join(profile_card(p, "") for p in profiles),
     )
-    site.page("", "Governed Program Profiles: an independent research demonstration", body,
-              "Independent Jordan Forge research exploring how government programs could publish authoritative, machine-readable descriptions that AI assistants and people can use to coordinate across programs.",
+    site.page("", "The Economics of Coordination · Governed Program Profiles", body,
+              "Independent Jordan Forge research: start with mining, build reusable trusted digital infrastructure for the whole economy.",
               "home")
 
 
@@ -644,7 +728,8 @@ def not_found_page(site: Site) -> None:
     layout = site.layout.substitute(
         title="Page not found · Governed Program Profiles", description="Page not found.",
         canonical=site.site_url + "404.html", root=site.site_url,
-        nav=f'<li><a href="{site.site_url}">Home</a></li><li><a href="{site.site_url}profiles/">Profiles</a></li>'
+        nav=f'<li><a href="{site.site_url}">Home</a></li><li><a href="{site.site_url}journeys/">Journeys</a></li>'
+            f'<li><a href="{site.site_url}profiles/">Program Profiles</a></li>'
             f'<li><a href="{site.site_url}demo/">Try the demonstration</a></li><li><a href="{site.site_url}about/">About</a></li>',
         breadcrumbs="", body=body, wide="", build_date=human_date(site.build_date), repo=REPO_URL)
     (site.out / "404.html").write_text(layout, encoding="utf-8")
@@ -677,6 +762,7 @@ def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site, 
         lines.append("")
     lines += ["## Project", ""]
     lines += [f"- [{html.unescape(re.sub(r'<[^>]+>', '', d.title))}]({site.abs_url(d.url)})" for d in project_docs]
+    lines += [f"- [Journey catalogue]({site.abs_url('journeys/')})"]
     lines += [f"- [Demonstration and prompts]({site.abs_url('demo/')})", f"- [Machine-readable catalogue]({site.abs_url('profiles/index.json')})", ""]
     (site.out / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
 
@@ -728,11 +814,19 @@ def main() -> int:
         raw_dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(d.source, raw_dest)
 
-    scenario = extract_scenario(profiles)
-    short, full = build_prompts(profiles, site, scenario)
-    home_page(profiles, site, scenario)
+    journeys = discover_journeys(profiles)
+    demos = [j for j in journeys if j.has_demo]
+    if len(demos) != 1:
+        raise SystemExit("Expected exactly one active mining demonstration")
+    demo = demos[0]
+    # A journey explicitly selects its profiles. New unrelated profiles do not
+    # silently enter the mining scenario or inflate its self-contained prompt.
+    scenario = extract_scenario(demo.profiles)
+    short, full = build_prompts(demo.profiles, site, scenario)
+    home_page(profiles, site, journeys, demo)
+    journey_pages(journeys, site)
     catalogue_page(profiles, site)
-    demo_page(profiles, site, scenario, short, full)
+    demo_page(demo.profiles, site, scenario, short, full)
     about_page(project_docs, site)
     not_found_page(site)
     shutil.copytree(SITE_DIR / "assets", out / "assets")
