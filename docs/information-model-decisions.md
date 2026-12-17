@@ -158,6 +158,19 @@ A profile does **not** document internal adjudication workflows, staffing, syste
 
 **Why.** People and assistants commonly mistake a confirmation email for approval, or a submitted report for compliance. These states are part of the public interface (D00) because they change what a person may lawfully do next.
 
+### D17. Composition lives in the journey; relationships live in each profile
+
+**Status.** Provisional, proposed with the Mineral Titles profile (issue 7, December 2026). Open to design review.
+
+**Decision.** When profiles are composed:
+
+- Each profile states its own typed relationships to other programs from its own side (for example REL-01 in the Notice of Work profile and MT-REL01 in the Mineral Titles profile). Neither profile is edited to describe the other's interface.
+- A relationship names the specific output and input it connects (for example MT-O02 as the authoritative source for NOW-I05) and says what the receiving program accepts today, or that acceptance is unknown (D15). A relationship never implies shared authority or automatic acceptance.
+- The journey record selects the profiles and holds the shared fictional scenario and suggested situations. Cross-profile evaluation answer keys are kept in a separate document that is not bundled into the prompt.
+- New profiles prefix every identifier, including sources and questions (for example MT-S01, MT-Q01), so that identifiers stay unambiguous when profiles are read together.
+
+**Why.** Composition should not require a central model of the journey or changes to an accepted profile. Stating the relationship from both sides duplicates a little content but lets each program maintain its own interface (D00, D02). Whether this is the right trade-off is open (MT-Q11).
+
 ## Not decided
 
 - A universal schema for profiles. Deliberately deferred until more profiles exist.

@@ -4,7 +4,7 @@ Guidance for AI assistants working in this repository.
 
 ## Project
 
-Independent research and demonstration of **Governed Program Profiles**, a proposed common design for reducing coordination costs across government, businesses and other independent organizations, using program profiles and trusted information exchange. Start with the objective and the assistance of the person’s or business’s choice; government is a participant, not the owner of the journey. The first use case is a junior copper exploration company seeking authorization to start exploratory drilling in British Columbia. See `README.md`.
+Independent research and demonstration of **Governed Program Profiles**, a proposed common design for reducing coordination costs across government, businesses and other independent organizations, using program profiles and trusted information exchange. Start with the objective and the assistance of the person’s or business’s choice; government is a participant, not the owner of the journey. The first use case is a junior copper exploration company seeking authorization to start exploratory drilling in British Columbia, composed from independent Mineral Titles and exploration permitting profiles. See `README.md`.
 
 ## Rules
 
@@ -23,7 +23,7 @@ Independent research and demonstration of **Governed Program Profiles**, a propo
 - `site/build.py` generates the GitHub Pages site from the Markdown in `profiles/`, `journeys/` and `docs/`. Edit the Markdown, never generated HTML; `_site/` is not committed.
 - The site must keep identifying itself as independent Jordan Forge research, not a government publication.
 
-- Keep Journeys and Program Profiles independent first-class learning paths. Journey records refer to profiles by stable identifier; never duplicate or embed canonical profile content in a hand-maintained journey. The mining demonstration explicitly selects the profiles it uses.
+- Keep Journeys and Program Profiles independent first-class learning paths. Journey records refer to profiles by stable identifier; never duplicate or embed canonical profile content in a hand-maintained journey. The mining demonstration explicitly selects the profiles it uses. Its scenario and suggested situations live in the journey record; evaluation answer keys stay out of the prompt.
 - Follow [the learning experience design](docs/learning-experience.md). Lead with economic value and the real-world objective, then the common pattern. Keep the prototype profile and self-contained demonstration easy to reach. Technical and evaluation details belong in supporting material.
 - Future journey illustrations may describe their objectives, but do not imply substantive profiles or working demonstrations have been built.
 
@@ -31,7 +31,7 @@ Independent research and demonstration of **Governed Program Profiles**, a propo
 
 Do not create, without explicit direction:
 
-- substantive Governed Program Profiles beyond the authorized prototype in `profiles/bc-mineral-exploration-permitting/`
+- substantive Governed Program Profiles beyond the authorized prototypes in `profiles/bc-mineral-exploration-permitting/` and `profiles/bc-mineral-titles/` (authorized by the owner in issue 7, December 2026)
 - application code
 - deployment infrastructure or CI/CD, beyond the static GitHub Pages website in `site/` and its workflow (authorized by the owner, December 2026)
 - cryptographic implementations

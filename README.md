@@ -21,7 +21,7 @@ Organizations retain their own systems, authority and decisions. The research te
 
 Journeys express a person's or business's objective; profiles are independent reusable building blocks. See the [journey source records](journeys/) and the [learning experience design](docs/learning-experience.md).
 
-- **Mine to Market — economic growth.** The initial fictional junior copper explorer wants to start exploratory drilling. The prototype covers the Notice of Work part of that much wider producer-to-market objective.
+- **Mine to Market — economic growth.** The initial fictional junior copper explorer wants to start exploratory drilling. The prototype composes two independent profiles, Mineral Titles and Notice of Work permitting, for the exploration-to-drilling part of that much wider producer-to-market objective.
 - **Secondary Suite — housing supply.** A future illustration of legal rental-suite development; no demonstration built.
 - **Aging at Home — independent living.** A future illustration of helping people remain safely at home with support; no demonstration built.
 
@@ -60,9 +60,15 @@ These are starting points only. They have not yet been reviewed for this project
 One unofficial prototype profile (version 0.2.1) was accepted as the research baseline (PR 2):
 
 - [Mineral and Coal Exploration Permitting (Mines Act Notice of Work)](profiles/bc-mineral-exploration-permitting/profile.md), with its [sources](profiles/bc-mineral-exploration-permitting/sources.md), [future-capabilities companion](profiles/bc-mineral-exploration-permitting/future-capabilities.md), [AI evaluation questions](profiles/bc-mineral-exploration-permitting/evaluation-questions.md) and [protocol](profiles/bc-mineral-exploration-permitting/evaluation-protocol.md) and [open questions](profiles/bc-mineral-exploration-permitting/open-questions.md).
-- [Information model decisions](docs/information-model-decisions.md) records how the profile is structured and why.
 
-The profile is unofficial. There is no application code or cryptographic implementation.
+A second profile, proposed for design review (issue 7), tests composition across independently governed programs:
+
+- [Mineral Titles (Mineral Tenure Act claims and Free Miner Certificates)](profiles/bc-mineral-titles/profile.md), version 0.1.0, with its [sources](profiles/bc-mineral-titles/sources.md), [open questions](profiles/bc-mineral-titles/open-questions.md) and [future-capabilities companion](profiles/bc-mineral-titles/future-capabilities.md).
+- The [Mine to Market journey](journeys/mine-to-market.md) selects both profiles for the demonstration. The [cross-profile evaluation](docs/mine-to-market-evaluation.md) is kept separate from the prompt.
+
+[Information model decisions](docs/information-model-decisions.md) records how profiles are structured and why.
+
+The profiles are unofficial. There is no application code or cryptographic implementation.
 
 ## Website
 
