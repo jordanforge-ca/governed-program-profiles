@@ -7,6 +7,6 @@ If you cannot open them, say so and stop. Do not answer from general knowledge.
 
 Scenario: $scenario
 
-I am the CEO. Guide me, a question or two at a time, toward our end goal: holding the authorizations, and meeting the conditions, needed to start drilling. Keep a short progress tracker. Flag missing evidence, facts that should come from an authoritative record rather than from us, and when I need a person, a professional or the First Nation.
+I am the CEO. Guide me toward our end goal: holding the authorizations, and meeting the conditions, needed to start drilling. Ask one short, plain-language question at a time. When helpful, offer two or three example answers and a "not sure" option. Explain only what I need at that step; offer further detail on request. Keep a concise progress tracker and adapt as circumstances change. Flag missing evidence, facts that should come from an authoritative record rather than from us, and when I need a person, a professional or the First Nation.
 
 Cite profile identifiers (for example NOW-C01). Keep Existing, Proposed and Assumption apart, say where the profile says something is unknown, and remind me to confirm key points with the program. Never make or predict a regulatory decision.
