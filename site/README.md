@@ -21,7 +21,10 @@ Published at <https://profiles.jordanforge.ca/> by the [Website workflow](../.gi
 | `/profiles/index.json` | Machine-readable catalogue |
 | `/demo/` | Self-contained demonstration prompt and experimental short retrieval prompt (also as `.txt`) |
 | `/docs/<document>/` | Project documents, such as the information model decisions |
-| `/llms.txt`, `/sitemap.xml` | Discovery aids for assistants and search engines |
+| `/demo/profiles.txt` | Plain-text bundle of the profiles and sources the demonstration uses; the short prompt points here so an assistant needs one fetch |
+| `/llms-full.txt` | Plain-text bundle of every profile and companion document |
+| `/llms.txt`, `/sitemap.xml`, `/robots.txt` | Discovery aids for assistants and search engines (robots.txt allows all crawlers) |
+| `/<key>.txt` | IndexNow key from [`indexnow-key.txt`](indexnow-key.txt); after each deploy, [`indexnow.py`](indexnow.py) asks Bing and other IndexNow engines to recrawl |
 
 Every page contains its full text as static HTML. JavaScript is used only for the copy buttons.
 
@@ -57,6 +60,6 @@ The existing mining journey uses `demo: mining`. Future illustrations have no de
 | Journey catalogues and detail pages | `journeys/*.md` |
 | Scenario in both mining prompts | The *Scenario* section of `evaluation-questions.md` |
 | "Things to try" on the demonstration page | Sections 4.2 and 4.3 of `evaluation-protocol.md` |
-| Profile and sources text in the fallback prompt | `profile.md` and `sources.md`, verbatim |
+| Profile and sources text in the fallback prompt and `/demo/profiles.txt` | `profile.md` and `sources.md`, verbatim |
 | Prompt instructions | [`prompts/`](prompts) |
 | Landing, about and demonstration page copy | [`templates/`](templates) |

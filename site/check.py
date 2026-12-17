@@ -68,6 +68,15 @@ def check(root):
         assert f"===== BEGIN {d.repo_path} " in bundle
         assert d.source.read_text(encoding="utf-8").strip() in bundle
         assert d.url in short
+    demo_text = (root / "demo/profiles.txt").read_text(encoding="utf-8")
+    full_text = (root / "llms-full.txt").read_text(encoding="utf-8")
+    assert "https://" in short and "demo/profiles.txt" in short, "The short prompt must point to the plain-text bundle"
+    assert demo_text.count("===== BEGIN ") == len(expected)
+    for d in expected:
+        assert d.source.read_text(encoding="utf-8").strip() in demo_text
+    for p in profiles:
+        for d in p.docs:
+            assert d.source.read_text(encoding="utf-8").strip() in full_text, f"Missing from llms-full.txt: {d.repo_path}"
     for p in profiles:
         for d in p.docs:
             assert (root / d.raw_url).read_bytes() == d.source.read_bytes(), f"Changed published Markdown: {d.repo_path}"

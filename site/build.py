@@ -555,6 +555,23 @@ def extract_scenario(profiles: list[Profile]) -> str:
     raise SystemExit("Could not find the scenario in evaluation-questions.md")
 
 
+def document_blocks(profiles: list[Profile], site: Site, stems: tuple[str, ...] | None = None) -> str:
+    """Canonical Markdown, verbatim, between BEGIN and END markers.
+
+    Shared by the self-contained prompt and the plain-text bundles, so an
+    assistant gets the same text whether it is pasted in or fetched."""
+    included = []
+    for p in profiles:
+        for d in p.docs:
+            if stems is None or d.source.stem in stems:
+                raw = d.source.read_text(encoding="utf-8").strip()
+                included.append(f"===== BEGIN {d.repo_path} (published at {site.abs_url(d.url)}) =====\n{raw}\n===== END {d.repo_path} =====")
+    return "\n\n".join(included)
+
+
+BUNDLE_URL = "demo/profiles.txt"  # one plain-text file holding everything the short prompt needs
+
+
 def build_prompts(profiles: list[Profile], site: Site, scenario: str) -> tuple[str, str]:
     links = []
     for p in profiles:
@@ -563,15 +580,11 @@ def build_prompts(profiles: list[Profile], site: Site, scenario: str) -> tuple[s
             if d.source.stem == "sources":
                 links.append(f"- Its sources: {site.abs_url(d.url)}")
     short = Template((SITE_DIR / "prompts" / "demo-prompt.txt").read_text(encoding="utf-8")).substitute(
-        profile_links="\n".join(links), scenario=scenario, demo_url=site.abs_url("demo/")).strip() + "\n"
-    included = []
-    for p in profiles:
-        for d in p.docs:
-            if d.source.stem in ("profile", "sources"):
-                raw = d.source.read_text(encoding="utf-8").strip()
-                included.append(f"===== BEGIN {d.repo_path} (published at {site.abs_url(d.url)}) =====\n{raw}\n===== END {d.repo_path} =====")
+        profile_links="\n".join(links), bundle_url=site.abs_url(BUNDLE_URL), scenario=scenario,
+        demo_url=site.abs_url("demo/")).strip() + "\n"
     full = Template((SITE_DIR / "prompts" / "fallback-prompt.txt").read_text(encoding="utf-8")).substitute(
-        scenario=scenario, documents="\n\n".join(included), demo_url=site.abs_url("demo/")).strip() + "\n"
+        scenario=scenario, documents=document_blocks(profiles, site, ("profile", "sources")),
+        demo_url=site.abs_url("demo/")).strip() + "\n"
     return short, full
 
 
@@ -735,6 +748,32 @@ def not_found_page(site: Site) -> None:
     (site.out / "404.html").write_text(layout, encoding="utf-8")
 
 
+BUNDLE_NOTICE = (
+    "Independent research and demonstration by Jordan Forge. Not an official Government of British Columbia "
+    "publication. These Governed Program Profiles are unofficial prototypes: they are not legal advice and no "
+    "authority has reviewed or endorsed them. Any scenario is fictional and no application is made.")
+
+
+def text_bundles(profiles: list[Profile], demo_profiles: list[Profile], site: Site) -> None:
+    """Plain-text bundles of the canonical Markdown, for assistants that fetch a URL.
+
+    One request returns complete text with no navigation, scripts or markup to
+    strip, which is where web retrieval by assistants most often goes wrong."""
+    def write(rel: str, title: str, scope: str, profs: list[Profile], stems: tuple[str, ...] | None) -> None:
+        listing = "\n".join(f"- {d.repo_path}" for p in profs for d in p.docs if stems is None or d.source.stem in stems)
+        text = (f"# {title}\n\n{BUNDLE_NOTICE}\n\n{scope}\n\nGenerated {site.build_date} from {REPO_URL}. "
+                f"Each document appears in full, unchanged, between BEGIN and END markers:\n{listing}\n\n"
+                f"{document_blocks(profs, site, stems)}\n\n===== END OF FILE =====\n")
+        (site.out / rel).parent.mkdir(parents=True, exist_ok=True)
+        (site.out / rel).write_text(text, encoding="utf-8")
+
+    write(BUNDLE_URL, "Governed Program Profiles: demonstration bundle",
+          "The profiles and source registers used by the demonstration prompt at " + site.abs_url("demo/") + ".",
+          demo_profiles, ("profile", "sources"))
+    write("llms-full.txt", "Governed Program Profiles: full text",
+          "Every published profile with all of its companion documents.", profiles, None)
+
+
 def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site, short: str) -> None:
     catalogue = {
         "publisher": "Jordan Forge (independent research; not an official government publication)",
@@ -760,6 +799,9 @@ def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site, 
         for d in p.docs:
             lines.append(f"- [{html.unescape(re.sub(r'<[^>]+>', '', d.title))}]({site.abs_url(d.url)}): Markdown at {site.abs_url(d.raw_url)}")
         lines.append("")
+    lines += ["## Plain text", "",
+              f"- [Full text of every profile and companion document]({site.abs_url('llms-full.txt')})",
+              f"- [Demonstration bundle: the profiles and sources the demonstration uses]({site.abs_url(BUNDLE_URL)})", ""]
     lines += ["## Project", ""]
     lines += [f"- [{html.unescape(re.sub(r'<[^>]+>', '', d.title))}]({site.abs_url(d.url)})" for d in project_docs]
     lines += [f"- [Journey catalogue]({site.abs_url('journeys/')})"]
@@ -772,6 +814,9 @@ def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site, 
         encoding="utf-8")
     (site.out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site.abs_url('sitemap.xml')}\n", encoding="utf-8")
     (site.out / ".nojekyll").write_text("", encoding="utf-8")
+    # IndexNow ownership proof: the key is served at /<key>.txt (see indexnow.py).
+    key = (SITE_DIR / "indexnow-key.txt").read_text(encoding="utf-8").strip()
+    (site.out / f"{key}.txt").write_text(key + "\n", encoding="utf-8")
 
 
 # --------------------------------------------------------------------------
@@ -830,6 +875,7 @@ def main() -> int:
     about_page(project_docs, site)
     not_found_page(site)
     shutil.copytree(SITE_DIR / "assets", out / "assets")
+    text_bundles(profiles, demo.profiles, site)
     machine_files(profiles, project_docs, site, short)
 
     print(f"Built {len(site.pages)} pages from {len(all_docs)} Markdown files into {out}")

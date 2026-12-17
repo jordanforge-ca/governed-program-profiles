@@ -54,3 +54,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Ask Bing and other IndexNow search engines to recrawl the published pages,
+  # so assistants that rely on search can find them. Failure never blocks a deploy.
+  indexnow:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Notify IndexNow
+        run: python site/indexnow.py https://profiles.jordanforge.ca/
