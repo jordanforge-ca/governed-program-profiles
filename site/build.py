@@ -544,15 +544,18 @@ def catalogue_page(profiles: list[Profile], site: Site) -> None:
               "profiles", [("", "Home")])
 
 
-def extract_scenario(profiles: list[Profile]) -> str:
-    """The fictional scenario is kept in the first profile's evaluation questions."""
-    for p in profiles:
-        for d in p.docs:
-            if d.source.stem == "evaluation-questions":
-                m = re.search(r"## Scenario[^\n]*\n+((?:>.*\n?)+)", d.body_md)
-                if m:
-                    return " ".join(line.lstrip("> ").strip() for line in m.group(1).splitlines()).strip()
-    raise SystemExit("Could not find the scenario in evaluation-questions.md")
+def extract_scenario(journey: "Journey") -> str:
+    """The fictional scenario belongs to the journey that composes the profiles.
+
+    Falls back to a selected profile's evaluation questions for journeys that
+    do not state their own scenario.
+    """
+    bodies = [journey.body] + [d.body_md for p in journey.profiles for d in p.docs if d.source.stem == "evaluation-questions"]
+    for body in bodies:
+        m = re.search(r"## (?:Demonstration s|S)cenario[^\n]*\n+((?:>.*\n?)+)", body)
+        if m:
+            return " ".join(line.lstrip("> ").strip() for line in m.group(1).splitlines()).strip()
+    raise SystemExit("Could not find the demonstration scenario in the journey or evaluation-questions.md")
 
 
 def document_blocks(profiles: list[Profile], site: Site, stems: tuple[str, ...] | None = None) -> str:
@@ -588,10 +591,17 @@ def build_prompts(profiles: list[Profile], site: Site, scenario: str) -> tuple[s
     return short, full
 
 
-def extract_events(profiles: list[Profile]) -> str:
-    """Opening line and events from the guided conversation in the evaluation protocol."""
+def extract_events(journey: "Journey") -> str:
+    """Suggested situations: the journey's "Things to try" list, or else the
+    opening line and events of a selected profile's evaluation protocol."""
     items = []
-    for p in profiles:
+    m = re.search(r"## Things to try\n+((?:- .*\n?)+)", journey.body)
+    if m:
+        for line in m.group(1).splitlines():
+            lm = re.match(r'- \*\*(.+?):\*\*\s*(.+)', line)
+            if lm:
+                items.append((lm.group(1).strip(), lm.group(2).strip().strip('"')))
+    for p in ([] if items else journey.profiles):
         for d in p.docs:
             if d.source.stem != "evaluation-protocol":
                 continue
@@ -606,21 +616,28 @@ def extract_events(profiles: list[Profile]) -> str:
     return "\n".join(f'    <li><strong>{esc(label)}:</strong> "{esc(text)}"</li>' for label, text in items)
 
 
-def demo_page(profiles: list[Profile], site: Site, scenario: str, short: str, full: str) -> None:
+def demo_page(journey: "Journey", site: Site, short: str, full: str) -> None:
     url = "demo/"
+    profiles = journey.profiles
     (site.out / "demo").mkdir(parents=True, exist_ok=True)
     (site.out / "demo" / "demo-prompt.txt").write_text(short, encoding="utf-8")
     (site.out / "demo" / "fallback-prompt.txt").write_text(full, encoding="utf-8")
     words = len(full.split())
     body = load_template("demo.html").substitute(
-        try_items=extract_events(profiles), short_prompt=esc(short), full_prompt=esc(full),
+        try_items=extract_events(journey),
+        profile_links=profile_links(url, profiles), short_prompt=esc(short), full_prompt=esc(full),
         full_chars=f"{len(full):,}", full_words=f"{words:,}", short_words=f"{len(short.split()):,}",
-        profile_url=rel_url(url, profiles[0].url) if profiles else rel_url(url, "profiles/"),
+        evaluation_url=rel_url(url, "docs/mine-to-market-evaluation/"),
         protocol_url=next((rel_url(url, d.url) for p in profiles for d in p.docs if d.source.stem == "evaluation-protocol"), rel_url(url, "profiles/")),
     )
     site.page(url, "Try the demonstration", body,
-              "Copy a self-contained prompt into ChatGPT or Microsoft Copilot and explore a fictional mineral exploration journey grounded in a published program profile.",
+              "Copy a self-contained prompt into ChatGPT or Microsoft Copilot and explore a fictional mineral exploration journey grounded in independently published program profiles.",
               "demo", [("", "Home")])
+
+
+def profile_links(from_url: str, profiles: list[Profile]) -> str:
+    """Links to each profile a demonstration bundles, in the journey's order."""
+    return "".join(f'<li><a href="{esc(rel_url(from_url, p.url))}">{esc(p.meta.get('title', p.pid))}</a></li>' for p in profiles)
 
 
 @dataclass
@@ -866,12 +883,12 @@ def main() -> int:
     demo = demos[0]
     # A journey explicitly selects its profiles. New unrelated profiles do not
     # silently enter the mining scenario or inflate its self-contained prompt.
-    scenario = extract_scenario(demo.profiles)
+    scenario = extract_scenario(demo)
     short, full = build_prompts(demo.profiles, site, scenario)
     home_page(profiles, site, journeys, demo)
     journey_pages(journeys, site)
     catalogue_page(profiles, site)
-    demo_page(demo.profiles, site, scenario, short, full)
+    demo_page(demo, site, short, full)
     about_page(project_docs, site)
     not_found_page(site)
     shutil.copytree(SITE_DIR / "assets", out / "assets")

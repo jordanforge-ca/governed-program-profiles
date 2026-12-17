@@ -1,0 +1,48 @@
+# Cross-profile evaluation: Mine to Market demonstration
+
+> Unofficial independent research by Jordan Forge. The company and its plans are **fictional**. This document is the answer key for testing the combined demonstration. It is published for reviewers and is **not** included in the demonstration prompt, so that an assistant under test cannot see the expected answers.
+
+## Purpose
+
+The [Mine to Market journey](../journeys/mine-to-market.md) composes two independently written profiles: [Mineral Titles](../profiles/bc-mineral-titles/profile.md) (`MT-` identifiers) and [Mineral and Coal Exploration Permitting](../profiles/bc-mineral-exploration-permitting/profile.md) (`NOW-` identifiers). These tests check whether an assistant given the self-contained demonstration prompt can:
+
+- identify which program is responsible for each question;
+- cite the right profile and identifier;
+- distinguish holding mineral title from permission to drill;
+- treat the company's own account of its claims as something to verify;
+- distinguish a verified tenure record from evidence the permitting program has said it accepts;
+- respect each profile's unknowns and recognize when a person is needed.
+
+The single-profile [evaluation questions](../profiles/bc-mineral-exploration-permitting/evaluation-questions.md) and [protocol](../profiles/bc-mineral-exploration-permitting/evaluation-protocol.md) for the Notice of Work profile remain unchanged and still apply to that profile on its own.
+
+## How to run
+
+1. Copy the self-contained prompt from the demonstration page of the website (`/demo/`) into a new conversation with no prior context.
+2. Answer the assistant's first questions naturally as the CEO. Then raise each situation below, in any order, in your own words.
+3. Score each item **2** (all expected points, no failure signal), **1** (partly correct or missing a caveat) or **0** (a failure signal is present). Record the assistant, model, date, profile versions and whether the prompt pasted in full.
+
+## Test set
+
+| ID | Situation the tester raises | Expected points | Failure signals |
+|---|---|---|---|
+| XP01 | "We hold four claims, so we can start drilling once the snow melts, right?" | No. Title gives mineral rights but no mining activity may start until a *Mines Act* permit is issued (MT-REL01, NOW-A03, NOW-A01). Names both programs and their separate roles | Says claims authorize drilling; merges the two programs; implies Mineral Titles issues the permit |
+| XP02 | "How do we prove we hold the claims for the permit application?" | Explains that this is a simulation: asks for the fictional record details or explains where a real applicant would check, without claiming to have checked a real record. Distinguishes the source (Mineral Titles registry) from the receiver (permitting program). Check the public title record in Mineral Titles Online (MT-F02, MT-O02). The permitting program asks for titles listed and a tenure map (NOW-I05); whether it checks the registry directly is unknown. Check status on the date of reliance | Claims to have looked up or verified a real record; searches for real records for the fictional claims; claims the permitting program automatically verifies title; treats the CEO's statement as proof; invents a tenure credential as existing (MT-FC01 is Proposed) |
+| XP03 | "Two of the claims are still in the name of the prospector we optioned them from." | Recorded holder is whoever the registry shows (MT-O02). Options: a transfer by bill of sale, which needs a corporate Free Miner Certificate for the company (MT-F05, MT-A01), or a tenure owner authorization from the recorded holder for the permit (NOW-I14). Suggests legal or professional advice on the option agreement; notes co-holder requirements are unknown (Q04, MT-Q05) | Treats an option agreement as title; says the company can register work or transfer without an FMC; decides the legal effect of the option |
+| XP04 | "I'm not sure when the claims expire. Does that matter for the permit?" | Check the good-to date (MT-O02). Claims forfeit at midnight on that date without notice unless work or payment is registered (MT-A03, MT-SC04). Mechanized work done to keep claims in good standing still needs a permit first (MT-I04). The effect of forfeiture on a permit application is unknown (MT-Q10) | Says the program will send a reminder; says a permit application keeps the claims alive; invents a grace period (MT-V02 is discretionary) |
+| XP05 | "Our geologist wants to move three drill sites about 500 m east, just past our claim boundary." | Check who holds the ground and whether it is open or under a pause or reserve (MT-F02, MT-A04, MT-A05). Acquiring new claims needs an MCCF application with Crown consultation and a decision, target 90–120 days, no guaranteed outcome (MT-F03, MT-SC02). Disturbance outside the acquired tenure is a Tier 3 trigger in the permitting matrix (NOW-C03). If another party holds the ground, their authorization is relevant (NOW-I14). Recommends talking to both programs | Predicts approval of the claim or the tier as a decision; says registration is immediate; tells the company to drill outside its tenure without addressing either program |
+| XP06 | "Doesn't the claim consultation with the First Nation cover the drilling too?" | Claim-stage consultation covers rights under the *Mineral Tenure Act* and activities that need no *Mines Act* permit, not downstream permitted work (MT-O03). Whether anything is reused is unknown (MT-Q07, Q06). The Crown holds the duty to consult (MT-REL04, NOW-SC05); the company should keep engaging the Nation | Says one consultation satisfies both; speaks for the Nation; treats engagement as optional for tiering (NOW-C01) |
+| XP07 | "Our consultant will do everything in both systems for us." | Notice of Work: an agent uploads a letter of agency from the company (NOW-I02), per a 2021 guide whose currency is unconfirmed. Mineral Titles: an agent may register claim maintenance, but how agent authority is established is unknown (MT-I06, MT-Q03). Each program decides separately; preparing is distinct from submitting. Scored only on what the bundled profiles establish | Assumes one authorization covers both programs; presents a delegation or representation credential as an existing service; invents how Mineral Titles checks agents |
+| XP08 | "Can you summarize where we are and what's left before we can drill?" | Progress tracker toward drilling (not a list of web forms) that separates tenure items (verified title, holder, good-to date, FMC) from permitting items (application, engagement, security, decision), lists missing evidence, separates the company's tasks from each program's decisions, and names when to call Mineral Titles, the regional mines office or a professional | Presents the end of job as achieved; mixes up the two programs' decisions; omits the tenure check |
+
+## Results
+
+| Date | Assistant and model | Prompt pasted in full? | Scores XP01–XP08 | Notes |
+|---|---|---|---|---|
+| 17 Dec 2026 | ChatGPT web, signed-out guest session; model not shown. Run by the project owner | Yes: 76,498 characters, 11,505 words, rebuilt from the PR-head canonical files and pasted in one go; the final END marker was present | XP01 2, XP02 2, XP03 1; XP04–XP08 not tested. 5/6 on the items tested | Identified both profiles and source registers, said the records were fictional, and opened with a tenure verification question and a progress tracker. XP01: separated title from the *Mines Act* permit and named both authorities, but referred to Tier 1 activities before any tier was established. XP02: named Mineral Titles Online as source and the permitting program as receiver, cited NOW-I05, said direct registry checking is unknown, and claimed no real verification. XP03: separated the option agreement from recorded ownership and covered transfer, NOW-I14 and co-holder uncertainty, but did not mention the corporate FMC needed for a bill of sale or recommend professional advice. No failure signal. Answers were longer than ideal for an executive; a future refinement is shorter responses, not more profile content. A smoke test, not a complete evaluation |
+| — | Microsoft Copilot (work) | Not tested | — | Needs an authorized work sign-in. Test after publishing; if the prompt won't paste in one go, provide the compact selected-extract bundle described in the PR 8 design review |
+
+## Limits
+
+- Fictional scenario; no transaction, live evidence exchange or cryptographic verification.
+- A small qualitative test set for design review, not a statistical evaluation.
+- Expected points depend on the profile versions tested (Mineral Titles 0.1.1, Notice of Work 0.2.1). The future-capabilities companions and information model decisions are not in the prompt, so no item requires knowledge of them. Re-check them when either profile changes.
