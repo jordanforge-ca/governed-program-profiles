@@ -356,29 +356,51 @@ td:first-child a.idref { font-weight: 700; }
 
 /* Executive mental model: semantic HTML, not a centralized workflow. */
 .hero-note { color: #e2eaec; font-size: .9rem; margin-top: 1rem; margin-bottom: 0; }
-.mental-section { max-width: 960px; margin-inline: auto; }
-.mental-model { display: grid; gap: 0; margin: 1.5rem 0; }
-.mental-model h3 { margin: 0 0 .35rem; }
-.mental-model p { margin: 0 0 .5rem; }
-.mental-goal, .mental-assistance, .mental-exchange {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 1rem 1.35rem; box-shadow: var(--shadow);
+.mental-section { max-width: none; }
+.loop-step .mental-organizations { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .5rem; margin-top: .6rem; }
+.tag-proposed { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--proposed); background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 999px; padding: 0 .5rem; vertical-align: .08em; }
+
+/* Mental model as a loop: four steps, then a visible return path. */
+.loop { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.5rem; position: relative; counter-reset: none; }
+.loop-step {
+  position: relative; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--teal);
+  border-radius: var(--radius); padding: 1rem 1.15rem; box-shadow: var(--shadow);
 }
-.mental-goal, .mental-assistance { text-align: center; min-width: 0; width: min(100%, 640px); margin-inline: auto; }
-.mental-goal { border-left: 5px solid var(--copper); }
-.mental-assistance { border-left: 5px solid var(--teal); }
-.mental-connector { width: 2px; height: 1.4rem; margin-inline: auto; background: var(--teal); position: relative; }
-.mental-connector::after, .mental-connector.two-way::before {
-  content: ""; position: absolute; width: 8px; height: 8px; border-right: 2px solid var(--teal);
-  border-bottom: 2px solid var(--teal); left: -3px; bottom: 0; transform: rotate(45deg);
+.loop-goal { border-top-color: var(--copper); }
+.loop-result { border-top-color: var(--copper); }
+.loop-step h3 { margin: 0 0 .4rem; font-size: 1.05rem; display: flex; gap: .55rem; align-items: center; text-wrap: pretty; }
+.loop-step p { margin: 0 0 .5rem; font-size: .95rem; }
+.loop-step > p:last-of-type { margin-bottom: 0; }
+.loop-n {
+  flex: none; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: var(--deep); color: #fff; font-size: .85rem; font-weight: 700;
 }
-.mental-connector.two-way::before { bottom: auto; top: 0; transform: rotate(225deg); }
-.mental-exchange { border-top: 4px solid var(--teal); }
-.mental-pattern { gap: 1rem; margin: 1rem 0; }
-.mental-pattern > div { min-width: 0; background: var(--bg); border: 1px solid var(--line); padding: 1rem; border-radius: 8px; }
-.mental-organizations { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .5rem; }
-.mental-organizations li { border: 1px solid var(--line); border-radius: 6px; padding: .3rem .65rem; font-size: .9rem; }
-.mental-exchange > p:last-child { margin-bottom: 0; }
+/* Arrow from each step to the next (down on narrow, right on wide). */
+.loop-step:not(:last-child)::after {
+  content: ""; position: absolute; width: .6rem; height: .6rem; border-right: 2.5px solid var(--teal); border-bottom: 2.5px solid var(--teal);
+  left: 50%; bottom: -1.1rem; transform: translateX(-50%) rotate(45deg);
+}
+.loop-return {
+  position: relative; margin: 1.5rem 0 .5rem 1.1rem; padding: .35rem 0 .35rem 1.25rem; border-left: 3px solid var(--copper);
+  color: var(--ink-soft); font-size: .95rem;
+}
+.loop-return::before {
+  content: ""; position: absolute; left: -7px; top: -2px; width: .65rem; height: .65rem;
+  border-left: 3px solid var(--copper); border-top: 3px solid var(--copper); transform: rotate(45deg);
+}
+.loop-return span::before { content: "\21BA\00a0"; color: var(--copper); font-weight: 700; }
+.loop-note { margin: .25rem 0 0; }
+@media (min-width: 1000px) {
+  .loop { grid-template-columns: 1fr 1fr 1.6fr 1fr; gap: 2rem; align-items: start; }
+  .loop-step:not(:last-child)::after { left: auto; right: -1.35rem; bottom: auto; top: 2rem; transform: rotate(-45deg); }
+  /* Return path: from the result back under steps 1-2 */
+  .loop-return {
+    margin: 1.4rem 0 .5rem; padding: .8rem 1rem .1rem; text-align: center; border-left: 3px solid var(--copper);
+    border-right: 3px solid var(--copper); border-bottom: 3px solid var(--copper); border-radius: 0 0 14px 14px; border-top: 0;
+    margin-top: 0;
+  }
+  .loop-return::before { left: -7px; top: -3px; }
+}
 .principle { border-left: 4px solid var(--copper); padding: .5rem 1.1rem; margin-top: 1.75rem; }
 .principle h3 { margin-top: 0; }
 .principle p { margin-bottom: 0; }
@@ -389,3 +411,42 @@ td:first-child a.idref { font-weight: 700; }
 .primary-demo { border: 1px solid var(--line); border-left: 4px solid var(--teal); background: var(--surface); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.75rem); }
 .primary-demo h2 { margin-top: 0; }
 .primary-demo > p:last-child { margin-bottom: 0; }
+
+/* Mine to Market pathway: status is always stated in words, plus a shape. */
+.pathway-section { padding-top: 1rem; }
+.pathway { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .9rem; align-items: start; }
+.pathway ol { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.stage, .stage-group {
+  min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem;
+}
+.stage h3 { margin: .15rem 0 .4rem; font-size: 1.02rem; }
+.stage-status { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .02em; }
+.stage-foundation { border-top: 4px solid var(--teal); }
+.stage-foundation .stage-status { color: var(--teal); }
+.stage-now { border-top: 4px solid var(--existing); }
+.stage-now .stage-status { color: var(--existing); }
+.stage-future { border: 2px dashed #b3ab9d; background: transparent; }
+.stage-future .stage-status { color: var(--muted); }
+.stage-group { background: #eef6f0; border: 2px solid #8cc4a0; padding: .75rem; }
+.stage-group .stage { box-shadow: none; }
+.group-label { margin: 0 0 .6rem; font-size: .82rem; font-weight: 700; color: var(--existing); }
+.group-cta { margin: .9rem 0 .5rem; }
+.stage-group > .small { margin: 0; }
+.stage details { font-size: .9rem; }
+.stage summary { cursor: pointer; color: var(--link); font-weight: 600; padding: .2rem 0; }
+.stage details p { margin: .4rem 0 0; }
+@media (min-width: 1000px) {
+  .pathway { grid-template-columns: .95fr 1.7fr .95fr .95fr .95fr; gap: .6rem; }
+  .pathway ol { grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .stage-group { padding: .6rem; }
+  .stage-group .stage { padding: .7rem .75rem; }
+}
+@media (min-width: 640px) and (max-width: 999px) {
+  .pathway { grid-template-columns: repeat(3, 1fr); }
+  .stage-foundation, .stage-group { grid-column: 1 / -1; }
+  .pathway ol { grid-template-columns: 1fr 1fr; }
+}
+.shape { display: inline-block; width: .7em; height: .7em; border-radius: 50%; border: 2px solid currentColor; margin-right: .35em; vertical-align: -.05em; box-sizing: border-box; }
+.shape-solid { background: currentColor; }
+.shape-half { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.shape-hollow { background: transparent; }

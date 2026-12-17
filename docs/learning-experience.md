@@ -10,6 +10,15 @@ Start with what someone wants to accomplish. Discover possibilities, understand 
 
 **Flatten government, not people's lives.** Government is an important participant in an open ecosystem that includes businesses, Indigenous Nations, professionals, independent reviewers, buyers and other organizations. The broader purpose is not just more efficient government delivery. In the proposed pattern, organizations publish their public interfaces as governed program profiles and exchange trusted information where appropriate, with permission and acceptance. Each organization retains its own decision-making authority. No single portal needs to own or prescribe every journey.
 
+## Home page: mental model and pathway
+
+The home page keeps the hero and economic proposition, then teaches in two compact steps.
+
+1. **A loop, not a workflow.** A real-world objective, assistance of the person's choice, independent organizations that decide (through program profiles and, as a proposed capability, trusted information exchange), and results or changed circumstances that return to the person to adapt the next step. Assistance never makes a program's decision.
+2. **A Mine to Market pathway.** Six stages show the ambition at a glance. Status is always stated in words with a distinct shape, never colour alone: existing BC foundation (not integrated here), available in the research prototype (Mineral Titles and Notice of Work, shown as one demonstration), and future extension (illustrative, not a commitment). Detail on profiles, credentials and sources sits behind native `details` elements, so it is keyboard operable and works without JavaScript.
+
+Secondary Suite and Aging at Home remain visible as future journey illustrations below the pathway.
+
 ## Information architecture
 
 | Experience | Purpose |
