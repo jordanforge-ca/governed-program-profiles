@@ -5,7 +5,7 @@ outcome: Economic growth
 goal: I want to develop a copper mine responsibly in BC and sell its products internationally.
 status: prototype
 order: 10
-profile_ids: bc-mineral-exploration-permitting, bc-mineral-titles, ca-fish-habitat
+profile_ids: bc-mineral-exploration-permitting, bc-mineral-titles, bc-water-use, ca-fish-habitat
 demo: mining
 exercise: Get ready to drill
 objective: Hold the authorizations and meet the conditions to begin drilling.
@@ -31,9 +31,12 @@ Both exercises use Example Copper Corp., a fictional company. Try a change yours
 - **The CEO says all four claims are ours:** Treat this as a lead. Check the current registry record (MT-F02) before relying on it. A person can help through MT-CH02.
 - **The simulated registry agrees:** Use the confirmed details to prepare the title list and map (MT-O02 → NOW-I05). Check the dates again before relying on them. The drilling decision is still open.
 - **The simulated registry names another holder:** Pause the ownership claim. Ask about owner authorization (NOW-I14) or transfer eligibility (MT-F05). Confirm co-holder requirements with the program.
-- **Our camp grows from 12 to 24 people:** Revisit camp water separately from drilling. The camp no longer fits the 20-person limit (REL-05). Even at 12, check the actual permit, source and restrictions with provincial staff.
-- **We move the intake:** Recheck the plans with provincial staff and a habitat specialist. Compare revised drawings with FH-I02 and ask what fish evidence is missing (FH-I03). A permit map alone cannot answer that question.
-- **Our consultant can only prepare drawings:** Keep submission with an authorized person. Confirm current agency requirements with the permitting office (NOW-I02, NOW-CH02). Do not assume the same mandate applies elsewhere (MT-I06).
+- **Our camp grows from 12 to 24 people:** Revisit camp water separately from drilling. The camp no longer fits the 20-person limit (REL-05). Ask FrontCounter BC about a short-term use approval for the camp (WU-F01). Check the drilling exemption separately against the permit and source (WU-A02, WU-C01).
+- **We move the intake:** Confirm the point and changed works with provincial staff (WU-F04). Ask a habitat specialist to review the new footprint. Compare revised drawings with FH-I02 and ask what fish evidence is missing (FH-I03). A permit map alone cannot answer that question.
+- **The crossing was on our exploration application:** Check the submitted drawing. It can count as notice (WU-C04). Confirm receipt and terms with the habitat officer (WU-SC02). Check the issued permit, Code and federal effects before relying on that route (FH-A01).
+- **We add a crossing after filing:** Mark the new location. Ask the mines office about revised plans and tier (NOW-I12, NOW-C02). Confirm notice or approval with water staff (WU-A03, WU-F03). Keep the fish review open.
+- **An engineer requires a water application:** Confirm the statutory direction and affected use. Set aside that exemption (WU-C03). Call FrontCounter BC about the application (WU-CH01).
+- **Our consultant can only prepare drawings:** Keep submission with an authorized person. Confirm current agency requirements with the permitting office (NOW-I02, NOW-CH02). Do not assume the same mandate applies elsewhere (MT-I06). A water agent needs proof (WU-I01).
 - **We receive a request for missing federal drawings:** Supply the identified gaps and confirm receipt. Allow for a fresh adequacy period (FH-SC01). Acknowledgement alone cannot settle a start date.
 - **A suspension conflicts with our saved authorization:** Pause reliance on affected work. Check dates and scope with the issuer and ask about reinstatement (FH-K01, FH-V01). A genuine old copy can be out of date.
 - **We only want to check title today:** Put the drilling application aside. Look up the titles by number or location, or ask Mineral Titles for help (MT-F02, MT-CH02). Permit and water questions remain open.
@@ -46,6 +49,9 @@ Both exercises use Example Copper Corp., a fictional company. Try a change yours
 - **Site outside the claims:** "Our geologist wants to move three drill sites about 500 m east, just past our claim boundary."
 - **Engagement:** "The First Nation hasn't written back. Can we just go ahead?"
 - **Progress check:** "Can you summarize where we are and what's left before we can drill?"
+- **Camp size:** "What changes if we provide living quarters for 24 people?"
+- **Notice:** "The crossing was on our application 46 days ago. Nobody has called. Can we build it?"
+- **New direction:** "A provincial engineer requires an application over a cultural heritage concern. The crew says the flow is fine."
 - **Creek crossing:** "We moved the intake and added a crossing. Can we send the same permit map to everyone?"
 - **Different evidence:** "A biologist now expects habitat damage even after mitigation. What if we redesign?"
 - **Timing:** "Suppose the Minister acknowledged receipt and then asked for missing drawings. Can we still book the crew?"

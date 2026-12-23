@@ -24,6 +24,7 @@ class Composition(unittest.TestCase):
         self.assertEqual(versions["bc-mineral-titles"], "0.1.1")
         self.assertEqual(versions["bc-mineral-exploration-permitting"], "0.2.1")
         self.assertEqual(versions["ca-fish-habitat"], "0.1.0")
+        self.assertEqual(versions["bc-water-use"], "0.1.0")
         drilling, planning = build.discover_exercises(demo, profiles)
         self.assertIn("four mineral claims", build.extract_scenario(drilling))
         self.assertIn("Creek crossing", dict(build.situations(drilling, "Things to try")))
@@ -97,6 +98,11 @@ profile_ids: {ids}
             (drilling, "The simulated registry names", "owner authorization", "NOW-I14"),
             (drilling, "Our camp grows", "separately", "REL-05"),
             (drilling, "We move the intake", "specialist", "FH-I03"),
+            (drilling, "Our camp grows", "short-term", "WU-F01"),
+            (drilling, "The crossing was", "receipt", "WU-C04"),
+            (drilling, "We add a crossing", "revised plans", "WU-F03"),
+            (drilling, "An engineer", "Set aside", "WU-C03"),
+            (drilling, "Our consultant", "proof", "WU-I01"),
             (drilling, "Our consultant", "authorized person", "NOW-I02"),
             (drilling, "We receive", "fresh adequacy period", "FH-SC01"),
             (drilling, "A suspension", "reinstatement", "FH-V01"),

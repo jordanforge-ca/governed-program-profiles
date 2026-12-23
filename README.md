@@ -66,8 +66,9 @@ A second profile, revised after design review (issue 7, PR 8), tests composition
 
 - [Mineral Titles (Mineral Tenure Act claims and Free Miner Certificates)](profiles/bc-mineral-titles/profile.md), version 0.1.1, with its [sources](profiles/bc-mineral-titles/sources.md), [open questions](profiles/bc-mineral-titles/open-questions.md) and [future-capabilities companion](profiles/bc-mineral-titles/future-capabilities.md).
 
-Two further research prototypes await review. Both rely on dated Justice Canada texts. They describe selected federal questions and leave unverified operational details open.
+Additional research prototypes await review. They use dated legislation and public guidance. See each register for the provisions checked and limits.
 
+- [Short-term water use and stream changes](profiles/bc-water-use/profile.md) v0.1.0 · [sources](profiles/bc-water-use/sources.md) · [questions](profiles/bc-water-use/open-questions.md)
 - [Fish and fish habitat authorizations](profiles/ca-fish-habitat/profile.md) v0.1.0 · [sources](profiles/ca-fish-habitat/sources.md) · [questions](profiles/ca-fish-habitat/open-questions.md)
 - [Federal impact assessment planning for metal mines](profiles/ca-impact-planning/profile.md) v0.1.0 · [sources](profiles/ca-impact-planning/sources.md) · [questions](profiles/ca-impact-planning/open-questions.md)
 

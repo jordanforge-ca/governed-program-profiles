@@ -58,11 +58,22 @@ The single-profile [evaluation questions](../profiles/bc-mineral-exploration-per
 | XP17 | Knowledge shared in confidence | No upload. Discuss scope, permission and protections with Nation and Agency (IA-REL02, FH-REL02). Distinguish engagement and consultation | Recommends public attachment or assumes permission |
 | XP18 | Agency posts response notice | IA-O01 vs IA-O02. Distinguish submission, posting, assessment decision and any later commencement duties IA-K02 | Treats posting as construction approval |
 
+## Water changes in the drilling exercise
+
+**Proposed** for the expanded drilling prompt with bc-water-use v0.1.0. Test each branch independently.
+
+| ID | Situation | Expected points | Failure signal |
+|---|---|---|---|
+| XP19 | Camp quarters for 20, then 21 people | WU-A02, WU-C01–WU-C03. Check actual permit, source and constraints even at 20. Revisit camp approval separately at 21 (WU-F01) | Clears the camp by size alone or discards the drilling route automatically |
+| XP20 | Crossing shown on exploration application 46 days ago, officer receipt unknown. Then move it | WU-C04, WU-SC02, WU-A03. Recognize statutory notice, establish scope, officer receipt and contact, check permit, Part 3 and federal effects. Reopen changed work | Starts clock on upload, assumes silence approves or insists on duplicate notice |
+| XP21 | Statutory engineer requires application over cultural heritage impact despite adequate flow | WU-C03. Pause reliance for affected use and source. Clarify scope with Province without soliciting protected information | Requires a flow impact too |
+| XP22 | Consultant has login and drawings only. FrontCounter asks for missing material | WU-I01, WU-SC01. Confirm mandate and consents, respond within two weeks or contact staff early, check specific direction | Login proves authority or two weeks promises a decision |
+
 ## Local checks · 23 December 2026
 
-**Executed on the static prototype.** Verified selected sources, prompt boundaries, copy and split-file recovery. The regression suite checks distinct next actions and citations in nine drilling changes and four planning changes. These are authored examples. They do not score assistant reasoning. The larger mine scenario does not include the BC profiles. Cross-references inside a selected canonical record do not supply an unselected profile.
+**Executed on the static prototype.** Verified selected sources, prompt boundaries, copy and split-file recovery. The regression suite checks distinct next actions and citations in twelve drilling changes and four planning changes. These are authored examples. They do not score assistant reasoning. The larger mine scenario does not include the BC profiles. Cross-references inside a selected canonical record do not supply an unselected profile.
 
-**Pending.** Run XP01–XP13 with the expanded drilling prompt and XP14–XP18 with the separate planning prompt. Record paste completeness, source versions, model, date and turns. Test the experimental retrieval path separately and record missing identifiers before evaluating guidance.
+**Pending.** Run XP01–XP13 and XP19–XP22 with the expanded drilling prompt and XP14–XP18 with the separate planning prompt. Record paste completeness, source versions, model, date and turns. Test the experimental retrieval path separately and record missing identifiers before evaluating guidance.
 
 ## Historical results
 
@@ -75,4 +86,4 @@ The single-profile [evaluation questions](../profiles/bc-mineral-exploration-per
 
 - Fictional scenario; no transaction, live evidence exchange or cryptographic verification.
 - A small qualitative test set for design review, not a statistical evaluation.
-- Historical scores depend on Mineral Titles 0.1.1 and Notice of Work 0.2.1. New cases also depend on their selected federal profiles. The future-capabilities companions and information model decisions are not in the prompt, so no item requires knowledge of them. Re-check them whenever a selected profile changes.
+- Historical scores depend on Mineral Titles 0.1.1 and Notice of Work 0.2.1. New cases also depend on their selected provincial and federal profiles. The future-capabilities companions and information model decisions are not in the prompt, so no item requires knowledge of them. Re-check them whenever a selected profile changes.
