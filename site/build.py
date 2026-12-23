@@ -467,7 +467,7 @@ def mobile_toc(doc: Doc) -> str:
     return f'<details class="mobile-toc"><summary>On this page</summary><ol>{toc}</ol></details>'
 
 
-def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc]) -> None:
+def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc], exercises: list[Exercise]) -> None:
     crumbs: list[tuple[str, str]] = [("", "Home")]
     if doc.profile:
         crumbs.append(("profiles/", "Profiles"))
@@ -481,12 +481,24 @@ def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc]) -> None:
     version = doc.meta.get("profile_version") or doc.meta.get("companion_version")
     version_html = f'<p class="doc-version">Version <strong>{esc(version)}</strong></p>' if version else ""
     text = f'<div class="prose">{doc.html}</div>'
-    overview = ""
-    if doc.kind == "profile" and doc.profile and doc.profile.overview:
-        overview = doc.profile.overview
-        text = f'<details class="full-record"><summary>Full profile · authority, evidence and obligations</summary>{text}</details>'
     raw = esc(rel_url(doc.url, doc.raw_url))
-    body = f"""
+    markdown_link = f'<p class="small"><a href="{raw}">Read canonical Markdown</a></p>'
+    record = meta_panel(doc, site, md_index)
+    guided = doc.kind == "profile" and bool(doc.profile and doc.profile.overview)
+    if guided and doc.profile:
+        # A guide stays independent of the journeys that happen to use the profile.
+        examples = "".join(
+            f'<a class="arrow-link" href="{rel_url(doc.url, e.url)}">{esc(e.meta["exercise"])}</a>'
+            for e in exercises if doc.profile in e.profiles)
+        related = "".join(f'<li><a href="{rel_url(doc.url, d.url)}">{esc(doc_label(d))}</a></li>'
+                          for d in doc.profile.docs if d is not doc)
+        body = load_template("profile.html").substitute(
+            name=doc.title, jurisdiction=esc(doc.meta.get("jurisdiction", "")), guide=doc.profile.overview,
+            examples=examples, record=markdown_link + record, related=related,
+            menu=side_nav(doc), contents=mobile_toc(doc), text=text,
+            root=rel_url(doc.url, ""))
+    else:
+        body = f"""
 <div class="doc-layout">
   {side_nav(doc)}
   <article class="doc" id="content-article">
@@ -495,16 +507,15 @@ def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc]) -> None:
       <h1>{doc.title}</h1>
       {version_html}
     </header>
-    {overview}
-    <p class="small"><a href="{raw}">Read canonical Markdown</a></p>
-    <details><summary>Publication record and sources</summary>{meta_panel(doc, site, md_index)}</details>
+    {markdown_link}
+    <details><summary>Publication record and sources</summary>{record}</details>
     {mobile_toc(doc)}
     {text}
   </article>
 </div>"""
     desc = f"{re.sub(r'<[^>]+>', '', doc.title)}. Research by Jordan Forge using public material."
     site.page(doc.url, html.unescape(re.sub(r"<[^>]+>", "", doc.title)), body, desc,
-              "profiles" if doc.profile else "about", crumbs, wide=True)
+              "profiles" if doc.profile else "about", crumbs, wide=not guided)
 
 
 def prepare_overview(prof: Profile) -> None:
@@ -516,6 +527,7 @@ def prepare_overview(prof: Profile) -> None:
     if meta.get("profile_version") != prof.meta["profile_version"]:
         raise SystemExit(f"Review outdated overview: {path}")
     rows = []
+    citations = []
     for line in body.strip().splitlines():
         match = re.fullmatch(r"- \*\*(.+?)\*\* (.+?) ((?:" + ID_RE + r" *)+)", line)
         if not match:
@@ -528,9 +540,11 @@ def prepare_overview(prof: Profile) -> None:
             if ident not in prof.main.ids:
                 raise SystemExit(f"Review missing reference {ident}: {path}")
             links.append(f'<a class="idref" href="#{ident}">{ident}</a>')
-        rows.append(f'<div><dt>{esc(label)}</dt><dd>{esc(answer)} '
-                    f'<span class="refs">{" ".join(links)}</span></dd></div>')
-    prof.overview = f'<dl class="overview">{"".join(rows)}</dl>'
+        rows.append(f'<div><dt>{esc(label)}</dt><dd>{esc(answer)}</dd></div>')
+        citations.append(f'<li>{esc(label)} <span class="refs">{" ".join(links)}</span></li>')
+    prof.overview = (f'<dl class="overview">{"".join(rows)}</dl>'
+                     '<details><summary>Check the evidence behind each answer</summary>'
+                     f'<ul class="citations">{"".join(citations)}</ul></details>')
 
 
 def profile_card(prof: Profile, from_url: str) -> str:
@@ -538,7 +552,7 @@ def profile_card(prof: Profile, from_url: str) -> str:
     offer = f"<p>{esc(prof.offer)}</p>" if prof.offer else ""
     return f"""
 <article class="card profile-card">
-  <p class="eyebrow">{esc(m["jurisdiction"])} · {esc(status_label(m["profile_status"]))} {esc(m["profile_version"])}</p>
+  <p class="eyebrow">{esc(m["jurisdiction"])} · Research prototype</p>
   <h3><a href="{esc(rel_url(from_url, prof.url))}">{esc(m["title"])}</a></h3>
   {offer}
 </article>"""
@@ -740,14 +754,21 @@ def demo_page(exercise: Exercise, exercises: list[Exercise], site: Site, change:
     switches = "".join(
         f'<a href="{rel_url(url, other.url)}"{" aria-current=\"page\"" if other == exercise else ""}>'
         f'{esc(other.meta["exercise"])}</a>' for other in exercises)
+    if url in MAP_STATES:
+        scene = field_map(MAP_STATES[url], change)
+    elif url == "demo/mine-planning/with/we-have-a-survey-from-exploration/":
+        scene = (f'<img class="survey-plan" src="{rel_url(url, "assets/survey.svg")}" '
+                 'alt="The exploration survey covers only part of the new design." width="480" height="318">')
+    else:
+        scene = (f'<img src="{rel_url(url, "assets/exploration.webp")}" alt="Exploration camp beside a mountain creek." '
+                 'width="1536" height="1024">')
     body = load_template("demo.html").substitute(
         switches=switches, changes=choices, part_count=len(downloads), parts="".join(downloads),
         outcome=outcome or f'<p>{esc(m["progress"])}</p><p><strong>Next</strong> · {esc(m["next"])}</p>',
-        update=esc(change or "Starting brief"), reset=(f'<a href="{rel_url(url, exercise.url)}#outcome">Start fresh</a>' if change else ""),
+        update=esc(change or "Starting brief"),
+        reset=f'<a href="{rel_url(url, exercise.url)}#outcome">Start fresh</a>' if change else "",
         context="Your change" if change else "Starting point",
-        scene=(field_map(MAP_STATES[url], change) if url in MAP_STATES else
-               f'<img src="{rel_url(url, "assets/exploration.webp")}" alt="Exploration camp beside a mountain creek." '
-               'width="1536" height="1024">'),
+        scene=scene,
         documents=full.count("===== BEGIN "),
         title=esc(m["exercise"]), objective=esc(m["objective"]), scenario=esc(extract_scenario(exercise)),
         try_items="".join(f"<li><strong>{esc(label)}</strong> {esc(text)}</li>"
@@ -990,16 +1011,6 @@ def main() -> int:
     for prof in profiles:
         prepare_overview(prof)
 
-    # Pass 2: cross-link and write.
-    for d in all_docs:
-        body = rewrite_links(d, d.html, md_index)
-        body = linkify(body, d, registry)
-        d.html = wrap_tables(body)
-        doc_page(d, site, md_index)
-        raw_dest = out / d.raw_url
-        raw_dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(d.source, raw_dest)
-
     journeys = discover_journeys(profiles)
     demos = [j for j in journeys if j.has_demo]
     if len(demos) != 1:
@@ -1008,6 +1019,17 @@ def main() -> int:
     # A journey explicitly selects its profiles. New unrelated profiles do not
     # silently enter the mining scenario or inflate its self-contained prompt.
     exercises = discover_exercises(demo, profiles)
+
+    # Pass 2: cross-link and write.
+    for d in all_docs:
+        body = rewrite_links(d, d.html, md_index)
+        body = linkify(body, d, registry)
+        d.html = wrap_tables(body)
+        doc_page(d, site, md_index, exercises)
+        raw_dest = out / d.raw_url
+        raw_dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(d.source, raw_dest)
+
     home_page(site, demo)
     journey_pages(journeys, site, exercises)
     catalogue_page(profiles, site)

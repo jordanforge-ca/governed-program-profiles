@@ -39,6 +39,10 @@
         : 'Copied to the clipboard. Paste it into a new conversation with your assistant.';
       setTimeout(function () { button.textContent = label; button.classList.remove('is-copied'); }, 2500);
     }, function () {
+      if (!part && source.tagName === 'PRE') {
+        source.closest('details').open = true;
+        source.focus();
+      }
       if (status) status.textContent = part
         ? 'Download part ' + part + ' and copy the text manually.'
         : 'Copying did not work in this browser. Select the text and copy it instead.';

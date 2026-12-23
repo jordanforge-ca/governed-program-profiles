@@ -25,7 +25,7 @@ Published at <https://profiles.jordanforge.ca/> by the [Website workflow](../.gi
 | `/docs/<document>/` | Project documents, such as the information model decisions |
 | `/llms.txt`, `/sitemap.xml` | Discovery aids for assistants and search engines |
 
-Every page contains its full text as static HTML. JavaScript is used only for the copy buttons.
+Every page contains its full text as static HTML. The home comparison uses native radios and CSS. The inline SVG template is shared with the three matching drilling cases. The exploration and harbour landscapes were generated for this project with OpenAI image generation and encoded as WebP. The map and diagrams are original SVG. Scenes are illustrations, with no real locations or data. JavaScript is used only for the copy buttons.
 
 Identifiers in tables and headings (for example `NOW-F01`, `S22`, `Q19`, `FC-02`, `D14`) get stable fragment links, such as `/profiles/bc-mineral-exploration-permitting/#NOW-F01`, and mentions of them elsewhere link to their definitions.
 

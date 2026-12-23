@@ -73,6 +73,8 @@ Additional research prototypes await review. They use dated legislation and publ
 - [Fish and fish habitat authorizations](profiles/ca-fish-habitat/profile.md) v0.1.0 · [sources](profiles/ca-fish-habitat/sources.md) · [questions](profiles/ca-fish-habitat/open-questions.md)
 - [Federal impact assessment planning for metal mines](profiles/ca-impact-planning/profile.md) v0.1.0 · [sources](profiles/ca-impact-planning/sources.md) · [questions](profiles/ca-impact-planning/open-questions.md)
 
+The prototype compares a route built into a portal with help assembled around a changing plan. Switch a fictional creek crossing on the map or narrow the goal to checking title. Each of the 22 local changes opens a matching, resettable prompt. Only the changed fact or objective carries over from the comparison. The site supplies the original brief and the exercise’s complete selected records.
+
 Try the [drilling scenario](journeys/mine-to-market.md) or [mine planning scenario](journeys/cases/mine-planning.md). The [cross-profile rubric](docs/mine-to-market-evaluation.md) stays separate from the prompts. A historical partial run covers the original pair only. The expanded prompts have been checked locally, without external assistant evaluation.
 
 Read the [dependency map](docs/portfolio.md), [model decisions](docs/information-model-decisions.md), [evidence and market connections](docs/evidence.md) and [offline publication experiment](docs/publication.md). Issue 14 authorizes the optional experiment under site/experiment using existing libraries and ephemeral fictional keys. The site remains static. There is no live exchange, government verification, signing of public profiles, transaction or production service.

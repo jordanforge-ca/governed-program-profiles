@@ -30,7 +30,7 @@ Both exercises use Example Copper Corp., a fictional company. Try a change yours
 
 ### Who holds the claims?
 
-- **The CEO says all four claims are ours:** Treat this as a lead. Check the current registry record (MT-F02) before relying on it. A person can help through MT-CH02.
+- **The CEO says all four claims are ours:** Treat this as a lead. Check the current registry record (MT-F02) before relying on it. Ask Mineral Titles staff for help (MT-CH02).
 - **The simulated registry agrees:** Use the confirmed details to prepare the title list and map (MT-O02 → NOW-I05). Check the dates again before relying on them. The drilling decision is still open.
 - **The simulated registry names another holder:** Pause the ownership claim. Ask about owner authorization (NOW-I14) or transfer eligibility (MT-F05). Confirm co-holder requirements with the program.
 

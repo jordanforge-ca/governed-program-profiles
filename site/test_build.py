@@ -206,3 +206,19 @@ profile_ids: {ids}
         exercise = build.Exercise("demo/", {}, "## What changes?\n- **One:** A\n- **One!:** B", [])
         with self.assertRaisesRegex(SystemExit, "Duplicate change"):
             build.compare_changes(exercise)
+
+    def test_guides_keep_identifiers_in_linked_supporting_detail(self):
+        profiles, _ = build.discover()
+        for profile in profiles:
+            with self.subTest(profile=profile.pid):
+                doc = profile.main
+                body, toc, _ = build.render_markdown(doc.body_md)
+                _, doc.ids = build.add_anchors(body, toc)
+                build.prepare_overview(profile)
+                if not profile.overview:  # Optional for new profiles
+                    continue
+                answers, detail = profile.overview.split("<details>", 1)
+                self.assertEqual(answers.count("<dt>"), 4)
+                self.assertNotRegex(answers, build.ID_RE)
+                self.assertEqual(detail.count('class="refs"'), 4)
+                self.assertIn('href="#', detail)
