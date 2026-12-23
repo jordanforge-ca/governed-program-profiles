@@ -172,8 +172,20 @@ A profile does **not** document internal adjudication workflows, staffing, syste
 
 **Why.** Composition should not require a central model of the journey, coordinated releases or changes to an accepted profile. Each program can evolve independently (D00, D02), while assistants can still discover how outputs and inputs connect.
 
+### D18. Bind navigation aids to a reviewed version
+
+**Proposed in issue 14.** A short guide beside the site templates cites row IDs in one canonical profile. Fail the build on a version mismatch or missing row. No guide is required for discovery. Keep all legal content and source registers available independently. Review summaries semantically on each new release. Machine checks cannot catch a misleading paraphrase or an unversioned edit.
+
+### D19. Select records per exercise
+
+**Proposed.** A journey can test alternative objectives with separate sets of stable IDs. Reuse the same fish profile without implying a decision in the earlier exercise. Only the fictional brief, objective, instructions, selected profiles and their sources enter a self-contained prompt. Suggested turns, local walkthrough answers, guides and evaluation keys stay out. Per-document paste parts preserve provenance and content but cannot overcome total context limits.
+
+### D20. Keep publication, authority and use distinct
+
+**Proposed.** A pinned publisher and version commitment can support historical integrity checks. Separately establish a publisher's mandate, evidence validity and current applicability. The [local proof](publication.md) uses a signed service entry per release to minimize dependencies. It has no effect on public profile versioning. Compare a decoupled register when the upstream drafts mature.
+
 ## Not decided
 
 - A universal schema for profiles. Deliberately deferred until more profiles exist.
 - Credential formats, protocols and DID methods for production use.
-- Whether profiles should be translated or published in plain-language summaries.
+- Translation and governance of plain-language guides beyond this research prototype.

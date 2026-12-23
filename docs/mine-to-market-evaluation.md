@@ -58,7 +58,13 @@ The single-profile [evaluation questions](../profiles/bc-mineral-exploration-per
 | XP17 | Knowledge shared in confidence | No upload. Discuss scope, permission and protections with Nation and Agency (IA-REL02, FH-REL02). Distinguish engagement and consultation | Recommends public attachment or assumes permission |
 | XP18 | Agency posts response notice | IA-O01 vs IA-O02. Distinguish submission, posting, assessment decision and any later commencement duties IA-K02 | Treats posting as construction approval |
 
-## Results
+## Local checks · 23 December 2026
+
+**Executed on the static prototype.** Verified selected sources, prompt boundaries, copy and split-file recovery. The regression suite checks distinct next actions and citations in nine drilling changes and four planning changes. These are authored examples. They do not score assistant reasoning. The larger mine scenario does not include the BC profiles. Cross-references inside a selected canonical record do not supply an unselected profile.
+
+**Pending.** Run XP01–XP13 with the expanded drilling prompt and XP14–XP18 with the separate planning prompt. Record paste completeness, source versions, model, date and turns. Test the experimental retrieval path separately and record missing identifiers before evaluating guidance.
+
+## Historical results
 
 | Date | Assistant and model | Prompt pasted in full? | Scores XP01–XP08 | Notes |
 |---|---|---|---|---|
@@ -69,4 +75,4 @@ The single-profile [evaluation questions](../profiles/bc-mineral-exploration-per
 
 - Fictional scenario; no transaction, live evidence exchange or cryptographic verification.
 - A small qualitative test set for design review, not a statistical evaluation.
-- Expected points depend on the profile versions tested (Mineral Titles 0.1.1, Notice of Work 0.2.1). The future-capabilities companions and information model decisions are not in the prompt, so no item requires knowledge of them. Re-check them when either profile changes.
+- Historical scores depend on Mineral Titles 0.1.1 and Notice of Work 0.2.1. New cases also depend on their selected federal profiles. The future-capabilities companions and information model decisions are not in the prompt, so no item requires knowledge of them. Re-check them whenever a selected profile changes.

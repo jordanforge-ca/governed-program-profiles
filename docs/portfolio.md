@@ -20,3 +20,17 @@ These are **proposed** connections. For existing BC facts see the dated [titles]
 Existing main cd9b66e passed the documented localhost build and check (22 HTML files including 404, 75,978 characters in the self-contained prompt). Two profiles, one scenario, manual copy fallback and separate evaluation. The owner's earlier partial assistant test is recorded in the [evaluation](mine-to-market-evaluation.md). Preserve that scenario. Test changed facts locally, then offer the complete selected records to an assistant. Keep the prompt independent of PR 9's retrieval and indexing proposal and leave PR 13's image cleanup separate.
 
 For continuity, try the signed DID document option A in the [permitting companion](../profiles/bc-mineral-exploration-permitting/future-capabilities.md). This deliberately couples two synthetic releases to two log versions so we can test offline resolution and byte binding with an existing implementation. Keep the experiment separate from public profiles and revisit independent release cadence later.
+
+## Results for review
+
+**Existing prototype, 23 December 2026.** Four profiles, two selected sets. The unchanged [Mineral Titles](../profiles/bc-mineral-titles/profile.md) and [Notice of Work](../profiles/bc-mineral-exploration-permitting/profile.md) profiles now compose with [fish and habitat](../profiles/ca-fish-habitat/profile.md). In the alternative mine design the same fish profile composes with [federal impact planning](../profiles/ca-impact-planning/profile.md). No coordinated release of the BC records was needed.
+
+| Changed fact in a fictional exercise | What this tests | What still needs a decision |
+|---|---|---|
+| The current holder matches, then a new record contradicts it | A registry result can inform NOW-I05. A mismatch reopens NOW-I14. | Authority to submit and assessment of the work remain separate. |
+| Intake moves | The area affected may exceed the surveyed area. Compare FH-I02 and FH-I03. | The applicant needs site advice. Federal protections and BC water restrictions are separate. |
+| A receipt arrives, then a request for missing information | An authenticated receipt is still only a receipt. The federal clock may start over. | Confirm the correct notice and resolve gaps (FH-SC01). |
+| The design reaches 5,000 tonnes a day | The quantity could describe ore production or mill input. | Check scope and designation separately from the Agency's assessment decision (IA-A02, IA-O02). |
+| The buyer sees a signed permit copy | [Evidence design](evidence.md) and the [separate experiment](publication.md) expose a freshness problem. | Check current scope and any suspension with the issuer. No buyer or permit verification implemented. |
+
+**Research priorities.** First, validate both federal profiles with specialists, especially transitional provisions, DFO standards, current intake, authorized representation, accessible channels and recourse. Recheck BC water law at source and test the camp and crossing forks with provincial guidance. Second, run the external assistant rubric and test with people using assisted channels. Third, research BC major mine and assessment decisions, Indigenous governance with willing Nations on their own terms, and site-specific jurisdiction before modelling downstream permissions. Fourth, reconcile market pilot versions and test publication with a second independent verifier. No agreement or participation is presumed.

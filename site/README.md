@@ -2,7 +2,7 @@
 
 The code in this folder is licensed under the Apache License 2.0 ([`LICENSE-CODE`](../LICENSE-CODE)). The content it publishes is licensed CC BY 4.0 ([`LICENSE`](../LICENSE)).
 
-This folder builds the public website for Governed Program Profiles from the canonical Markdown in [`profiles/`](../profiles) [`journeys/`](../journeys) and [`docs/`](../docs). The Markdown is the only source of profile content: the generator reads it and never changes it.
+This folder builds the public website for Governed Program Profiles from the canonical Markdown in [`profiles/`](../profiles) [`journeys/`](../journeys) and [`docs/`](../docs). Canonical profiles are copied unchanged. Optional editorial guides are checked against the canonical version and row identifiers.
 
 Published at <https://profiles.jordanforge.ca/> by the [Website workflow](../.github/workflows/pages.yml) on every push to `main`. Pull requests build the site as a check without publishing it.
 
@@ -19,7 +19,8 @@ Published at <https://profiles.jordanforge.ca/> by the [Website workflow](../.gi
 | `/profiles/<profile_id>/<document>/` | Each companion document (sources, open questions and so on) |
 | `/profiles/<profile_id>/<file>.md` | The canonical Markdown, copied unchanged |
 | `/profiles/index.json` | Machine-readable catalogue |
-| `/demo/` | Self-contained demonstration prompt and experimental short retrieval prompt (also as `.txt`) |
+| `/demo/` | Drilling exercise, full and experimental prompts, numbered paste parts |
+| `/demo/mine-planning/` | Alternative exercise and separately selected prompts |
 | `/docs/<document>/` | Project documents, such as the information model decisions |
 | `/llms.txt`, `/sitemap.xml` | Discovery aids for assistants and search engines |
 
@@ -30,9 +31,10 @@ Identifiers in tables and headings (for example `NOW-F01`, `S22`, `Q19`, `FC-02`
 ## Build and preview locally
 
 ```sh
-pip install -r site/requirements.txt
+python -m pip install -r site/requirements.txt
 python site/build.py --out _site --site-url http://localhost:8000/
 python site/check.py _site
+python -m unittest discover -s site
 python -m http.server 8000 --directory _site
 ```
 
@@ -40,13 +42,21 @@ python -m http.server 8000 --directory _site
 
 ## Adding a profile
 
-Create `profiles/<profile_id>/profile.md` with front matter like the existing profile's (`profile_id`, `title`, `profile_version`, `profile_status`, `jurisdiction`, `accountable_authority`, `publisher`, `sources_checked`, `next_review_due`). Other `.md` files in the same folder are published as its companion documents. The catalogue, landing page and `llms.txt` pick it up automatically. A journey must explicitly reference its identifier to include it in that journey. The existing mining prompt includes only the profile IDs selected by the mining journey.
+Create `profiles/<profile_id>/profile.md` with front matter like the existing profile's (`profile_id`, `title`, `profile_version`, `profile_status`, `jurisdiction`, `accountable_authority`, `publisher`, `sources_checked`, `next_review_due`). Other `.md` files in the same folder are published as its companion documents. The catalogue and `llms.txt` pick it up automatically. A journey must explicitly reference its identifier to include it in that journey. Use a lowercase hyphenated identifier matching its directory. Prefix new row IDs with the profile namespace. Keep reviewed sources in sources.md.
+
+Add an optional plain-language guide in `site/overviews/<profile_id>.md` following the four questions in [this example](overviews/ca-fish-habitat.md). The first answer also introduces the catalogue card. Each answer ends with space-separated references to rows in that profile. A changed version or broken row reference fails the build. Review meaning manually before updating the version. These guides never enter prompts.
 
 ## Adding a journey
 
 Create a Markdown file under `journeys/` with a stable `journey_id` matching its filename, `title`, `outcome`, `goal`, `status` (prototype or proposed), `order`, and optional comma-separated `profile_ids` from the independent profile catalogue. Write the overview in the Markdown body. The generator creates catalogue cards and a detail page; references are validated and catalogues remain independent.
 
 The existing mining journey uses `demo: mining`. Future illustrations have no demo and must not claim that profiles have been created for them. Adding another working demonstration requires explicit scope approval and a scenario/prompt design, not a new application or copied profile content.
+
+## Adding an exercise to the active journey
+
+The primary exercise keeps the stable /demo/ route. For an alternative, add a slug to the journey's comma-separated `cases` and a matching file in `journeys/cases/`. Use the [planning record](../journeys/cases/mine-planning.md) as a guide. Include exercise, objective, progress, next, profile_ids, a quoted scenario and two lists. Each change answer may reference identifiers from selected records only. The application does not fetch referenced files at runtime. The shared prompt instructions assume a fictional CEO and require separate review before use in other domains.
+
+The source-preservation and selection checks run using Python 3.12 and the existing requirements. For the independent Node experiment see [verification instructions](../docs/publication.md). No Node dependency, keys or experiment code enter the static build.
 
 ## Where the content comes from
 
@@ -55,8 +65,8 @@ The existing mining journey uses `demo: mining`. Future illustrations have no de
 | Profiles and companions | `profiles/*/*.md` |
 | Catalogue entries | Front matter of each `profile.md` |
 | Journey catalogues and detail pages | `journeys/*.md` |
-| Scenario in both mining prompts | The *Scenario* section of `evaluation-questions.md` |
-| "Things to try" on the demonstration page | Sections 4.2 and 4.3 of `evaluation-protocol.md` |
+| Scenario and goal in each prompt | Selected exercise’s *Demonstration scenario* and objective |
+| Local changes and suggested inputs | *What changes?* and *Things to try* in that exercise only |
 | Profile and sources text in the fallback prompt | `profile.md` and `sources.md`, verbatim |
 | Prompt instructions | [`prompts/`](prompts) |
 | Landing, about and demonstration page copy | [`templates/`](templates) |
