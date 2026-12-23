@@ -35,3 +35,12 @@ Do not create, without explicit direction:
 - application code
 - deployment infrastructure or CI/CD, beyond the static GitHub Pages website in `site/` and its workflow (authorized by the owner, December 2026)
 - cryptographic implementations
+
+## Issue 14 scope exception (December 2026)
+
+The owner authorizes additional sourced Mine to Market profiles, journey and
+static site improvements, and a separable local publication experiment with
+upstream libraries, disposable test keys and minimal tests. Keep experiment code
+under site/ (Apache-2.0), outside the generated site. No custom cryptography,
+production services, secrets, real transactions, deployment or merge. Housing
+and care remain research plans. See docs/portfolio.md for scope and evidence.

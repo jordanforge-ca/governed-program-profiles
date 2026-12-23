@@ -14,6 +14,7 @@ People and businesses start with an objective, not an administrative process. Th
 
 - **Governed Program Profiles:** each accountable organization publishes a description of its public interface: what it does, what evidence it accepts, what it provides and how to interact with it.
 - **Trusted information exchange:** with permission, organizations could check facts at their source or verify evidence and reuse it wherever accepted.
+- **Verifiable history:** tie a release to its publisher and distinguish historical integrity from current validity.
 
 Organizations retain their own systems, authority and decisions. The research tests whether independent people, AI assistants and services can help compose journeys around individual circumstances without owning the underlying programs. The model is proposed, not an existing service, policy or standard.
 
@@ -21,7 +22,7 @@ Organizations retain their own systems, authority and decisions. The research te
 
 Journeys express a person's or business's objective; profiles are independent reusable building blocks. See the [journey source records](journeys/) and the [learning experience design](docs/learning-experience.md).
 
-- **Mine to Market — economic growth.** The initial fictional junior copper explorer wants to start exploratory drilling. The prototype composes two independent profiles, Mineral Titles and Notice of Work permitting, for the exploration-to-drilling part of that much wider producer-to-market objective.
+- **Mine to Market — economic growth.** The initial fictional junior copper explorer wants to start exploratory drilling. The drilling exercise combines Mineral Titles, Notice of Work permitting, BC water use and a conditional federal fish and habitat question. A separate design exercise compares BC and federal assessment entry and revisits the fish evidence. Construction, operation and international sales remain future work.
 - **Secondary Suite — housing supply.** A future illustration of legal rental-suite development; no demonstration built.
 - **Aging at Home — independent living.** A future illustration of helping people remain safely at home with support; no demonstration built.
 
@@ -39,7 +40,7 @@ Never describe a proposed capability as if it already exists.
 
 ## Starting public sources
 
-These are starting points only. They have not yet been reviewed for this project.
+For dated reviews and precise legal locators use the source registers under each profile. These general entry points are for further research.
 
 - [Mineral exploration and mining](https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining), Province of British Columbia
 - [Mining life cycle and permitting](https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/permitting), Province of British Columbia
@@ -64,15 +65,23 @@ One prototype profile (version 0.2.1) was accepted as the research baseline (PR 
 A second profile, revised after design review (issue 7, PR 8), tests composition across independently governed programs:
 
 - [Mineral Titles (Mineral Tenure Act claims and Free Miner Certificates)](profiles/bc-mineral-titles/profile.md), version 0.1.1, with its [sources](profiles/bc-mineral-titles/sources.md), [open questions](profiles/bc-mineral-titles/open-questions.md) and [future-capabilities companion](profiles/bc-mineral-titles/future-capabilities.md).
-- The [Mine to Market journey](journeys/mine-to-market.md) selects both profiles for the demonstration. The [cross-profile evaluation](docs/mine-to-market-evaluation.md) is kept separate from the prompt.
 
-[Information model decisions](docs/information-model-decisions.md) records how profiles are structured and why.
+Additional research prototypes await review. They use dated legislation and public guidance. See each register for the provisions checked and limits.
 
-There is no application code or cryptographic implementation.
+- [Short-term water use and stream changes](profiles/bc-water-use/profile.md) v0.1.0 · [sources](profiles/bc-water-use/sources.md) · [questions](profiles/bc-water-use/open-questions.md)
+- [BC environmental assessment entry for mineral mines](profiles/bc-mine-assessment/profile.md) v0.1.0 · [sources](profiles/bc-mine-assessment/sources.md) · [questions](profiles/bc-mine-assessment/open-questions.md)
+- [Fish and fish habitat authorizations](profiles/ca-fish-habitat/profile.md) v0.1.0 · [sources](profiles/ca-fish-habitat/sources.md) · [questions](profiles/ca-fish-habitat/open-questions.md)
+- [Federal impact assessment planning for metal mines](profiles/ca-impact-planning/profile.md) v0.1.0 · [sources](profiles/ca-impact-planning/sources.md) · [questions](profiles/ca-impact-planning/open-questions.md)
+
+The prototype compares a route built into a portal with help assembled around a changing plan. Switch a fictional creek crossing on the map or narrow the goal to checking title. Each of the 22 local changes opens a matching, resettable prompt. Only the changed fact or objective carries over from the comparison. The site supplies the original brief and the exercise’s complete selected records.
+
+Try the [drilling scenario](journeys/mine-to-market.md) or [mine planning scenario](journeys/cases/mine-planning.md). The [cross-profile rubric](docs/mine-to-market-evaluation.md) stays separate from the prompts. A historical partial run covers the original pair only. The expanded prompts have been checked locally, without external assistant evaluation.
+
+Read the [dependency map](docs/portfolio.md), [model decisions](docs/information-model-decisions.md), [evidence and market connections](docs/evidence.md) and [offline publication experiment](docs/publication.md). Issue 14 authorizes the optional experiment under site/experiment using existing libraries and ephemeral fictional keys. The site remains static. There is no live exchange, government verification, signing of public profiles, transaction or production service.
 
 ## Website
 
-The profiles are published as a static website at <https://profiles.jordanforge.ca/>, with an executive learning experience, independent journey and program profile catalogues, and a self-contained copyable demonstration prompt for ChatGPT, Microsoft Copilot or a similar assistant. The short URL-based prompt is experimental because direct AI retrieval was unsuccessful in initial tests. Every page is generated from the Markdown in this repository; see [`site/README.md`](site/README.md).
+The profiles are published as a static website at <https://profiles.jordanforge.ca/>, with an executive learning experience, independent journey and program profile catalogues, and self-contained copyable prompts for a general-purpose assistant. Short URL-based prompts are experimental because direct AI retrieval was unsuccessful in initial tests. Every page is generated from the Markdown in this repository; see [`site/README.md`](site/README.md).
 
 ## License
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" fill="none" stroke="#efbc98" stroke-width="1.4">
+  <defs>
+    <path id="ridge" d="M-60 -105 C14 -160 17 -59 85 -65 S152 3 95 38 S59 148 4 120 S-8 37 -80 25 S-136 -60 -60 -105 Z"/>
+    <g id="band">
+      <use href="#ridge"/>
+      <use href="#ridge" transform="scale(1.12)"/>
+      <use href="#ridge" transform="scale(1.24)"/>
+    </g>
+  </defs>
+  <g transform="translate(324 198) rotate(-20)">
+    <use href="#band" transform="scale(.64)"/>
+    <use href="#band"/>
+    <use href="#band" transform="scale(1.38)"/>
+    <use href="#band" transform="scale(1.92)"/>
+    <use href="#band" transform="scale(2.68)"/>
+  </g>
+</svg>

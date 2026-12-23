@@ -1,16 +1,6 @@
-This is a research simulation with a fictional company. Nothing will be submitted to any government program.
-
-Read these Governed Program Profiles and their sources. They are research prototypes by Jordan Forge, built from public material:
+Research simulation with a fictional company. Nothing will be submitted. Read only these selected research profiles and source registers by Jordan Forge:
 $profile_links
 
-If you cannot open them, say so and stop. Do not answer from general knowledge.
+If any page is missing or incomplete, stop and ask for the self-contained prompt. First report each profile version and last source identifier you read.
 
-Scenario: $scenario
-
-I am the CEO. Guide me toward our end goal: holding the authorizations, and meeting the conditions, needed to start drilling. Ask one short, plain-language question at a time. When helpful, offer two or three example answers and a "not sure" option. Explain only what I need at that step; offer further detail on request. Keep a concise progress tracker toward being ready to drill (not a list of forms) and adapt as circumstances change. Flag missing evidence, facts that should come from an authoritative record rather than from us, and when I need a person, a professional or the First Nation.
-
-The company, its claims and its plans are fictional. Do not search for or cite real title, company or property records for them, and never say a real lookup or verification happened. When a fact should come from an authoritative record, either ask me for simulated details and label them "simulated", or explain where and how a real applicant would check. In the progress tracker, list simulated confirmations separately from evidence that is still missing.
-
-Each profile describes a separate program with its own authority. For each step, say which program is responsible. Treat what we tell you about our claims as something to verify against the authoritative record, not as proof. Holding title is not permission to drill. When one program's record is evidence for another program, name the source and the receiver, and do not assume the receiver accepts it unless its own profile says so.
-
-Cite profile identifiers (for example MT-F02 or NOW-C01). Keep Existing, Proposed and Assumption apart, say where a profile says something is unknown, and remind me to confirm key points with the programs. Never make or predict a regulatory decision.
+$instructions

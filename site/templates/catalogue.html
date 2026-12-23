@@ -1,30 +1,20 @@
 <header class="page-head">
-  <p class="eyebrow">Catalogue</p>
-  <h1>Profile catalogue</h1>
-  <p class="lead">$count prototype profile$plural. Each profile describes one program, independently of any journey, so that assistants and applications can combine profiles around a person's or business's objective.</p>
+  <p class="eyebrow">Independent research · $count prototype profile$plural</p>
+  <h1>What do you need to do?</h1>
+  <p class="lead">Start with one program. See what to bring, what comes back and where another decision is needed. Confirm requirements with the program before relying on them.</p>
 </header>
 
-<div class="callout" role="note">
-  <p>Research prototypes built from public material. Confirm requirements with the program and the current law.</p>
-</div>
-
 <section class="section-tight" aria-labelledby="list-h">
-  <h2 id="list-h" class="visually-hidden">Profiles</h2>
+  <h2 id="list-h" class="visually-hidden">Program profiles</h2>
   <div class="card-grid">$cards</div>
 </section>
-
-<section class="section-tight" aria-labelledby="table-h">
-  <h2 id="table-h">Catalogue record</h2>
+<details>
+  <summary>Compare authorities, versions and review dates</summary>
   <div class="table-wrap" role="region" aria-label="Catalogue record (table)" tabindex="0">
     <table>
       <thead><tr><th scope="col">Program and identifier</th><th scope="col">Jurisdiction</th><th scope="col">Accountable authority</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Sources checked</th><th scope="col">Next review due</th></tr></thead>
       <tbody>$rows</tbody>
     </table>
   </div>
-  <p class="small muted">A machine-readable version of this catalogue is at <a href="$catalogue_json">profiles/index.json</a>. Each profile's canonical Markdown is published beside its page.</p>
-</section>
-
-<section class="section-tight" aria-labelledby="next-h">
-  <h2 id="next-h">Adding programs</h2>
-  <p>New profiles are added as Markdown in the repository and appear here automatically when the site is rebuilt. Programs being considered for later profiles along the same journey include BC Registries and water authorizations. <span class="pill pill-proposed">Proposed</span> Neither has been written yet.</p>
-</section>
+</details>
+<p class="small"><a href="$catalogue_json">Machine-readable catalogue</a> · <a href="../docs/portfolio/">Why these programs?</a></p>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 168">
+  <rect x="14" y="38" width="314" height="90" rx="15" fill="#ebe7de"/>
+  <path d="M46 83H280" stroke="#55676a" stroke-width="6"/>
+  <path d="M281 83H407" stroke="#ab5427" stroke-width="3" stroke-dasharray="6 6"/>
+  <g fill="#fff" stroke-width="5" stroke="#55676a">
+    <circle cx="54" cy="83" r="11"/><circle cx="162" cy="83" r="11"/><circle cx="276" cy="83" r="11"/>
+  </g>
+  <g fill="#253d41" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" font-size="18">
+    <text x="54" y="64">Plan</text><text x="162" y="64">Titles</text><text x="276" y="64">Permit</text>
+    <text x="170" y="117" font-size="16">Built into the portal</text>
+    <circle cx="402" cy="83" r="18" fill="#9a4319"/>
+    <text x="402" y="90" fill="white">?</text>
+    <text x="402" y="126" fill="#92411b">Crossing</text>
+  </g>
+</svg>

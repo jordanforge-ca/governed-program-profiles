@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 168">
+  <g fill="none" stroke="#16746a" stroke-width="3">
+    <path d="M109 80H147Q172 80 179 55T214 30H319M109 84H319"/>
+    <path d="M109 88H147Q172 88 179 113T214 138H319" stroke="#a74d1c"/>
+  </g>
+  <g fill="#163f40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" font-size="18">
+    <rect x="8" y="56" width="118" height="56" rx="28" fill="#105650"/>
+    <text x="67" y="90" fill="white">Drill site</text>
+    <text x="259" y="22">Title list</text>
+    <text x="259" y="76">Site plan</text>
+    <text x="259" y="130" fill="#934019">Crossing</text>
+    <circle cx="321" cy="30" r="9" fill="#16746a"/>
+    <circle cx="321" cy="84" r="9" fill="#16746a"/>
+    <circle cx="321" cy="138" r="9" fill="#a74d1c"/>
+    <g text-anchor="start">
+      <text x="341" y="36">Registry</text><text x="341" y="90">Mines</text>
+      <text x="341" y="144" fill="#934019">Water</text>
+    </g>
+  </g>
+</svg>

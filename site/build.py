@@ -179,6 +179,8 @@ class Profile:
     meta: dict[str, str]
     main: Doc
     docs: list[Doc] = field(default_factory=list)
+    overview: str = ""
+    offer: str = ""
 
     @property
     def url(self) -> str:
@@ -210,7 +212,7 @@ def render_markdown(md_text: str) -> tuple[str, list[tuple[str, str]], str]:
     return body, flat, title
 
 
-def add_anchors(body: str) -> tuple[str, list[str]]:
+def add_anchors(body: str, toc: list[tuple[str, str]]) -> tuple[str, list[str]]:
     """Give identifier rows and identifier headings stable fragment IDs."""
     ids: list[str] = []
 
@@ -225,6 +227,10 @@ def add_anchors(body: str) -> tuple[str, list[str]]:
     def heading(m: re.Match) -> str:
         level, ident, rest = m.group(1), m.group(3), m.group(4)
         ids.append(ident)
+        # Keep the table of contents aligned when a heading gets a stable ID.
+        for index, (slug, name) in enumerate(toc):
+            if slug == m.group(2):
+                toc[index] = (ident, name)
         rest = re.sub(r'href="#[^"]*" title="Link to this section"', f'href="#{ident}" title="Link to this section"', rest)
         return f'<h{level} id="{ident}">{ident}{rest}'
 
@@ -251,7 +257,7 @@ def wrap_tables(body: str) -> str:
                        f"<table>{m.group(2)}</table></div>")
         pos = m.end()
     out.append(body[pos:])
-    return "".join(out)
+    return "".join(out).replace("<th>", '<th scope="col">')
 
 
 def rewrite_links(doc: Doc, body: str, md_index: dict[str, Doc]) -> str:
@@ -340,8 +346,8 @@ class Site:
              breadcrumbs: list[tuple[str, str]] | None = None, wide: bool = False) -> None:
         r = lambda dest: rel_url(url, dest)  # noqa: E731
         nav_items = [("", "Home", "home"), ("journeys/", "Journeys", "journeys"),
-                     ("profiles/", "Program Profiles", "profiles"),
-                     ("demo/", "Try the demonstration", "demo"), ("about/", "About", "about")]
+                     ("profiles/", "Profiles", "profiles"),
+                     ("demo/", "Try it", "demo"), ("about/", "About", "about")]
         nav = "".join(
             f'<li><a href="{r(u)}"{" aria-current=\"page\"" if s == section else ""}>{esc(label)}</a></li>'
             for u, label, s in nav_items)
@@ -371,7 +377,9 @@ def discover() -> tuple[list[Profile], list[Doc]]:
         if not main_path.is_file():
             continue
         meta, body = parse_front_matter(main_path.read_text(encoding="utf-8"))
-        pid = meta.get("profile_id", folder.name)
+        pid = meta.get("profile_id")
+        if pid != folder.name or not re.fullmatch(r"[a-z0-9-]+", pid):
+            raise SystemExit(f"Invalid profile identifier: {main_path}")
         main = Doc(main_path, f"profiles/{pid}/", pid, meta, body, kind="profile")
         prof = Profile(pid, folder, meta, main)
         main.profile = prof
@@ -441,14 +449,14 @@ def meta_panel(doc: Doc, site: Site, md_index: dict[str, Doc]) -> str:
 
 def side_nav(doc: Doc) -> str:
     toc = "".join(f'<li><a href="#{esc(i)}">{n}</a></li>' for i, n in doc.toc)
-    toc_html = f'<div class="side-toc-block"><h2 class="side-h">On this page</h2><ol class="side-toc">{toc}</ol></div>' if toc else ""
+    toc_html = f'<div class="side-toc-block"><p class="side-h">On this page</p><ol class="side-toc">{toc}</ol></div>' if toc else ""
     docs_html = ""
     if doc.profile:
         items = []
         for d in doc.profile.docs:
             cur = ' aria-current="page"' if d is doc else ""
             items.append(f'<li><a href="{esc(rel_url(doc.url, d.url))}"{cur}>{esc(doc_label(d))}</a></li>')
-        docs_html = f'<h2 class="side-h">Profile documents</h2><ul class="side-docs">{"".join(items)}</ul>'
+        docs_html = f'<p class="side-h">Profile documents</p><ul class="side-docs">{"".join(items)}</ul>'
     return f'<nav class="side" aria-label="Document navigation">{docs_html}{toc_html}</nav>'
 
 
@@ -459,7 +467,7 @@ def mobile_toc(doc: Doc) -> str:
     return f'<details class="mobile-toc"><summary>On this page</summary><ol>{toc}</ol></details>'
 
 
-def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc]) -> None:
+def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc], exercises: list[Exercise]) -> None:
     crumbs: list[tuple[str, str]] = [("", "Home")]
     if doc.profile:
         crumbs.append(("profiles/", "Profiles"))
@@ -472,7 +480,25 @@ def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc]) -> None:
                "doc": "Project document"}[doc.kind]
     version = doc.meta.get("profile_version") or doc.meta.get("companion_version")
     version_html = f'<p class="doc-version">Version <strong>{esc(version)}</strong></p>' if version else ""
-    body = f"""
+    text = f'<div class="prose">{doc.html}</div>'
+    raw = esc(rel_url(doc.url, doc.raw_url))
+    markdown_link = f'<p class="small"><a href="{raw}">Read canonical Markdown</a></p>'
+    record = meta_panel(doc, site, md_index)
+    guided = doc.kind == "profile" and bool(doc.profile and doc.profile.overview)
+    if guided and doc.profile:
+        # A guide stays independent of the journeys that happen to use the profile.
+        examples = "".join(
+            f'<a class="arrow-link" href="{rel_url(doc.url, e.url)}">{esc(e.meta["exercise"])}</a>'
+            for e in exercises if doc.profile in e.profiles)
+        related = "".join(f'<li><a href="{rel_url(doc.url, d.url)}">{esc(doc_label(d))}</a></li>'
+                          for d in doc.profile.docs if d is not doc)
+        body = load_template("profile.html").substitute(
+            name=doc.title, jurisdiction=esc(doc.meta.get("jurisdiction", "")), guide=doc.profile.overview,
+            examples=examples, record=markdown_link + record, related=related,
+            menu=side_nav(doc), contents=mobile_toc(doc), text=text,
+            root=rel_url(doc.url, ""))
+    else:
+        body = f"""
 <div class="doc-layout">
   {side_nav(doc)}
   <article class="doc" id="content-article">
@@ -481,46 +507,54 @@ def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc]) -> None:
       <h1>{doc.title}</h1>
       {version_html}
     </header>
-    {meta_panel(doc, site, md_index)}
+    {markdown_link}
+    <details><summary>Publication record and sources</summary>{record}</details>
     {mobile_toc(doc)}
-    <div class="prose">
-{doc.html}
-    </div>
+    {text}
   </article>
 </div>"""
     desc = f"{re.sub(r'<[^>]+>', '', doc.title)}. Research by Jordan Forge using public material."
     site.page(doc.url, html.unescape(re.sub(r"<[^>]+>", "", doc.title)), body, desc,
-              "profiles" if doc.profile else "about", crumbs, wide=True)
+              "profiles" if doc.profile else "about", crumbs, wide=not guided)
 
 
-def count_ids(prof: Profile, pattern: str) -> int:
-    rx = re.compile(pattern)
-    return sum(1 for d in prof.docs for i in d.ids if rx.match(i))
-
-
-def profile_stats(prof: Profile) -> list[tuple[int, str]]:
-    return [
-        (count_ids(prof, r"^[A-Z]+-F\d\d$"), "public functions"),
-        (count_ids(prof, r"^[A-Z]+-I\d\d$"), "inputs and evidence"),
-        (count_ids(prof, r"^REL-\d\d$"), "related authorities"),
-        (count_ids(prof, r"^S\d\d$"), "cited public sources"),
-        (count_ids(prof, r"^Q\d\d$"), "open questions"),
-    ]
+def prepare_overview(prof: Profile) -> None:
+    """Optional plain-language guide, reviewed against one version and its row IDs."""
+    path = SITE_DIR / "overviews" / f"{prof.pid}.md"
+    if not path.exists():
+        return
+    meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
+    if meta.get("profile_version") != prof.meta["profile_version"]:
+        raise SystemExit(f"Review outdated overview: {path}")
+    rows = []
+    citations = []
+    for line in body.strip().splitlines():
+        match = re.fullmatch(r"- \*\*(.+?)\*\* (.+?) ((?:" + ID_RE + r" *)+)", line)
+        if not match:
+            raise SystemExit(f"Expected a question, answer and references: {path}: {line}")
+        label, answer, refs = match.groups()
+        if not rows:
+            prof.offer = answer
+        links = []
+        for ident in refs.split():
+            if ident not in prof.main.ids:
+                raise SystemExit(f"Review missing reference {ident}: {path}")
+            links.append(f'<a class="idref" href="#{ident}">{ident}</a>')
+        rows.append(f'<div><dt>{esc(label)}</dt><dd>{esc(answer)}</dd></div>')
+        citations.append(f'<li>{esc(label)} <span class="refs">{" ".join(links)}</span></li>')
+    prof.overview = (f'<dl class="overview">{"".join(rows)}</dl>'
+                     '<details><summary>Check the evidence behind each answer</summary>'
+                     f'<ul class="citations">{"".join(citations)}</ul></details>')
 
 
 def profile_card(prof: Profile, from_url: str) -> str:
     m = prof.meta
-    stats = "".join(f"<li><strong>{n}</strong> {esc(label)}</li>" for n, label in profile_stats(prof) if n)
+    offer = f"<p>{esc(prof.offer)}</p>" if prof.offer else ""
     return f"""
 <article class="card profile-card">
-  <p class="eyebrow"><span class="pill pill-warn">{esc(status_label(m.get('profile_status', 'prototype')))}</span> <span class="muted">Version {esc(m.get('profile_version', ''))} · {esc(m.get('jurisdiction', ''))}</span></p>
-  <h3><a href="{esc(rel_url(from_url, prof.url))}">{esc(m.get('title', prof.pid))}</a></h3>
-  <dl class="mini">
-    <div><dt>Accountable authority</dt><dd>{esc(m.get('accountable_authority', ''))}</dd></div>
-    <div><dt>Profile identifier</dt><dd><code>{esc(prof.pid)}</code></dd></div>
-    <div><dt>Sources checked</dt><dd>{esc(human_date(m.get('sources_checked', '')))}</dd></div>
-  </dl>
-  <ul class="stats">{stats}</ul>
+  <p class="eyebrow">{esc(m["jurisdiction"])} · Research prototype</p>
+  <h3><a href="{esc(rel_url(from_url, prof.url))}">{esc(m["title"])}</a></h3>
+  {offer}
 </article>"""
 
 
@@ -544,21 +578,29 @@ def catalogue_page(profiles: list[Profile], site: Site) -> None:
               "profiles", [("", "Home")])
 
 
-def extract_scenario(journey: "Journey") -> str:
-    """The fictional scenario belongs to the journey that composes the profiles.
-
-    Falls back to a selected profile's evaluation questions for journeys that
-    do not state their own scenario.
-    """
-    bodies = [journey.body] + [d.body_md for p in journey.profiles for d in p.docs if d.source.stem == "evaluation-questions"]
-    for body in bodies:
-        m = re.search(r"## (?:Demonstration s|S)cenario[^\n]*\n+((?:>.*\n?)+)", body)
-        if m:
-            return " ".join(line.lstrip("> ").strip() for line in m.group(1).splitlines()).strip()
-    raise SystemExit("Could not find the demonstration scenario in the journey or evaluation-questions.md")
+@dataclass
+class Exercise:
+    url: str
+    meta: dict[str, str]
+    body: str
+    profiles: list[Profile]
 
 
-def build_prompts(profiles: list[Profile], site: Site, scenario: str) -> tuple[str, str]:
+def extract_scenario(exercise: Exercise) -> str:
+    match = re.search(r"^## Demonstration scenario[^\n]*\n+((?:>.*\n?)+)", exercise.body, re.M)
+    if not match:
+        raise SystemExit(f"Missing scenario: {exercise.url}")
+    return " ".join(line.lstrip("> ").strip() for line in match.group(1).splitlines())
+
+
+def build_prompts(exercise: Exercise, site: Site, change: str = "") -> tuple[str, str]:
+    profiles = exercise.profiles
+    instructions = Template((SITE_DIR / "prompts/instructions.txt").read_text(encoding="utf-8")).substitute(
+        scenario=extract_scenario(exercise), objective=exercise.meta["objective"]).strip()
+    if change:
+        # Only the CEO's words cross this boundary. Never embed an authored handoff.
+        instructions += ("\n\nLatest update from me (supersedes earlier facts or goals where they differ): "
+                         + change + ". Start from this update.")
     links = []
     for p in profiles:
         links.append(f"- {p.meta.get('title', p.pid)} (version {p.meta.get('profile_version', '')}): {site.abs_url(p.url)}")
@@ -566,7 +608,7 @@ def build_prompts(profiles: list[Profile], site: Site, scenario: str) -> tuple[s
             if d.source.stem == "sources":
                 links.append(f"- Its sources: {site.abs_url(d.url)}")
     short = Template((SITE_DIR / "prompts" / "demo-prompt.txt").read_text(encoding="utf-8")).substitute(
-        profile_links="\n".join(links), scenario=scenario, demo_url=site.abs_url("demo/")).strip() + "\n"
+        profile_links="\n".join(links), instructions=instructions).strip() + "\n"
     included = []
     for p in profiles:
         for d in p.docs:
@@ -574,52 +616,169 @@ def build_prompts(profiles: list[Profile], site: Site, scenario: str) -> tuple[s
                 raw = d.source.read_text(encoding="utf-8").strip()
                 included.append(f"===== BEGIN {d.repo_path} (published at {site.abs_url(d.url)}) =====\n{raw}\n===== END {d.repo_path} =====")
     full = Template((SITE_DIR / "prompts" / "fallback-prompt.txt").read_text(encoding="utf-8")).substitute(
-        scenario=scenario, documents="\n\n".join(included), demo_url=site.abs_url("demo/")).strip() + "\n"
+        instructions=instructions, count=len(included), documents="\n\n".join(included), demo_url=site.abs_url(exercise.url)).strip() + "\n"
     return short, full
 
 
-def extract_events(journey: "Journey") -> str:
-    """Suggested situations: the journey's "Things to try" list, or else the
-    opening line and events of a selected profile's evaluation protocol."""
-    items = []
-    m = re.search(r"## Things to try\n+((?:- .*\n?)+)", journey.body)
-    if m:
-        for line in m.group(1).splitlines():
-            lm = re.match(r'- \*\*(.+?):\*\*\s*(.+)', line)
-            if lm:
-                items.append((lm.group(1).strip(), lm.group(2).strip().strip('"')))
-    for p in ([] if items else journey.profiles):
-        for d in p.docs:
-            if d.source.stem != "evaluation-protocol":
-                continue
-            m = re.search(r"### 4\.2 Opening.*?\n>\s*(.+?)\n", d.body_md, re.S)
-            if m:
-                items.append(("Start", m.group(1).strip().strip('"')))
-            for em in re.finditer(r"^\| E\d+\. ([^|]+?) \| (.+?) \|", d.body_md, re.M):
-                items.append((em.group(1).strip(), em.group(2).strip().strip('"')))
-            break
-        if items:
-            break
-    return "\n".join(f'    <li><strong>{esc(label)}:</strong> "{esc(text)}"</li>' for label, text in items)
+def situation_groups(exercise: Exercise, heading: str) -> list[tuple[str, list[tuple[str, str]]]]:
+    """Read a complete section. Never silently truncate choices after a blank line."""
+    section = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", exercise.body, re.M | re.S)
+    groups = []
+    for line in section[1].splitlines() if section else []:
+        if not line.strip():
+            continue
+        if line.startswith("### ") and line[4:].strip():
+            groups.append((line[4:].strip(), []))
+            continue
+        item = re.fullmatch(r"- \*\*(.+?):\*\* (.+)", line)
+        if not item:
+            raise SystemExit(f"Malformed {heading} in {exercise.url}: {line}")
+        if not groups:
+            groups.append(("", []))
+        groups[-1][1].append((item[1], item[2]))
+    if not groups or any(not items for _, items in groups):
+        raise SystemExit(f"Missing {heading} items in {exercise.url}")
+    return groups
 
 
-def demo_page(journey: "Journey", site: Site, short: str, full: str) -> None:
-    url = "demo/"
-    profiles = journey.profiles
-    (site.out / "demo").mkdir(parents=True, exist_ok=True)
-    (site.out / "demo" / "demo-prompt.txt").write_text(short, encoding="utf-8")
-    (site.out / "demo" / "fallback-prompt.txt").write_text(full, encoding="utf-8")
-    words = len(full.split())
+def situations(exercise: Exercise, heading: str) -> list[tuple[str, str]]:
+    return [item for _, items in situation_groups(exercise, heading) for item in items]
+
+
+def change_url(exercise: Exercise, label: str) -> str:
+    if not label:
+        return exercise.url
+    slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+    if not slug:
+        raise SystemExit(f"Missing change slug for {label}")
+    return f"{exercise.url}with/{slug}/"
+
+
+def compare_changes(exercise: Exercise, selected: str = "") -> tuple[str, str]:
+    """Return the choice list and one local handoff, independent of the prompts."""
+    references = {i: d.url + "#" + i for p in exercise.profiles for d in p.docs for i in d.ids}
+    here = change_url(exercise, selected)
+    groups = []
+    outcome = ""
+    seen = set()
+    for number, (heading, items) in enumerate(situation_groups(exercise, "What changes?")):
+        choices = []
+        expanded = not selected and number == 0
+        for label, answer in items:
+            url = change_url(exercise, label)
+            if url in seen:
+                raise SystemExit(f"Duplicate change in {exercise.url}: {label}")
+            seen.add(url)
+            refs = dict.fromkeys(re.findall(rf"\b{ID_RE}\b", answer))
+            for ident in refs:
+                if ident not in references:
+                    raise SystemExit(f"Unknown reference {ident} in {exercise.url}")
+            if selected == label:
+                expanded = True
+                # Leave the explanation readable and keep every citation one click away.
+                prose = re.sub(r" \([^()]*\b" + ID_RE + r"\b[^()]*\)", "", answer)
+                outcome = f"<p>{esc(prose)}</p>"
+                if refs:
+                    links = " ".join(f'<a class="idref" href="{rel_url(here, references[i])}">{i}</a>'
+                                     for i in refs)
+                    outcome += f'<details class="refs"><summary>Check the profile entries</summary>{links}</details>'
+            current = ' aria-current="page"' if selected == label else ""
+            choices.append(f'<li><a href="{rel_url(here, url + "#outcome")}"{current}>{esc(label)}</a></li>')
+        groups.append(f'<details{" open" if expanded else ""}><summary>{esc(heading or "Changes")}</summary>'
+                      f'<ul>{"".join(choices)}</ul></details>')
+    if selected and not outcome:
+        raise SystemExit(f"Unknown change in {exercise.url}: {selected}")
+    return "".join(groups), outcome
+
+
+PASTE_LIMIT = 12_000  # Editorial target per message. Total context must still fit.
+
+
+def paste_parts(prompt: str, limit: int = PASTE_LIMIT) -> list[tuple[str, str]]:
+    """Pack consecutive lines across records. Keep BEGIN with its first line when possible."""
+    if limit < 1:
+        raise ValueError('Paste limit must be positive')
+    parts = []
+    label = "Instructions and scenario"
+    while prompt:
+        end = min(limit, len(prompt))
+        if end < len(prompt):
+            end = prompt.rfind("\n", 0, end) + 1 or end
+            heading = prompt.rfind("\n## ", 0, end)
+            if heading >= 0 and prompt.count("\n", heading, end) <= 2:
+                end = heading + 1
+            marker = prompt.rfind("\n===== BEGIN ", 0, end)
+            if marker >= 0 and prompt.count("\n", marker, end) <= 2:
+                end = marker + 1
+        chunk, prompt = prompt[:end], prompt[end:]
+        starts = re.findall(r"^===== BEGIN (\S+)", chunk, re.M)
+        if starts and chunk.startswith("===== BEGIN "):
+            label = starts[0]
+        parts.append((label, chunk))
+        if starts:
+            label = starts[-1]
+    return parts
+
+
+# Reuse the illustrative map on the matching drilling exercises only.
+MAP_STATES = {
+    "demo/with/the-crossing-was-on-our-exploration-application/": "filed",
+    "demo/with/we-add-a-crossing-after-filing/": "added",
+    "demo/with/we-only-want-to-check-title-today/": "title-only",
+}
+
+
+def field_map(state: str, description: str) -> str:
+    return load_template("field-map.svg").substitute(state=state, description=esc(description))
+
+
+def demo_page(exercise: Exercise, exercises: list[Exercise], site: Site, change: str = "") -> None:
+    url, m = change_url(exercise, change), exercise.meta
+    choices, outcome = compare_changes(exercise, change)
+    short, full = build_prompts(exercise, site, change)
+    site.write(url + "demo-prompt.txt", short)
+    site.write(url + "fallback-prompt.txt", full)
+    # Copy ranges refer to the existing full prompt. No second copy or runtime fetch.
+    offset = 0
+    downloads = []
+    for index, (label, part) in enumerate(paste_parts(full), 1):
+        name = f"part-{index}.txt"
+        site.write(url + name, part)
+        downloads.append(
+            f'<li><div class="part"><span><a href="{name}" download>Part {index} · starts with {esc(label)}</a>'
+            f'<br>{len(part):,} characters</span>'
+            f'<button type="button" class="button button-ghost js-only" data-copy="full-prompt" '
+            f'data-part="{index}" data-start="{offset}" data-end="{offset + len(part)}">'
+            f'Copy part {index}</button></div></li>')
+        offset += len(part)
+    switches = "".join(
+        f'<a href="{rel_url(url, other.url)}"{" aria-current=\"page\"" if other == exercise else ""}>'
+        f'{esc(other.meta["exercise"])}</a>' for other in exercises)
+    if url in MAP_STATES:
+        scene = field_map(MAP_STATES[url], change)
+    elif url == "demo/mine-planning/with/we-have-a-survey-from-exploration/":
+        scene = (f'<img class="survey-plan" src="{rel_url(url, "assets/survey.svg")}" '
+                 'alt="The exploration survey covers only part of the new design." width="480" height="318">')
+    else:
+        scene = (f'<img src="{rel_url(url, "assets/exploration.webp")}" alt="Exploration camp beside a mountain creek." '
+                 'width="1536" height="1024">')
     body = load_template("demo.html").substitute(
-        try_items=extract_events(journey),
-        profile_links=profile_links(url, profiles), short_prompt=esc(short), full_prompt=esc(full),
-        full_chars=f"{len(full):,}", full_words=f"{words:,}", short_words=f"{len(short.split()):,}",
+        switches=switches, changes=choices, part_count=len(downloads), parts="".join(downloads),
+        outcome=outcome or f'<p>{esc(m["progress"])}</p><p><strong>Next</strong> · {esc(m["next"])}</p>',
+        update=esc(change or "Starting brief"),
+        reset=f'<a href="{rel_url(url, exercise.url)}#outcome">Start fresh</a>' if change else "",
+        context="Your change" if change else "Starting point",
+        scene=scene,
+        documents=full.count("===== BEGIN "),
+        title=esc(m["exercise"]), objective=esc(m["objective"]), scenario=esc(extract_scenario(exercise)),
+        try_items="".join(f"<li><strong>{esc(label)}</strong> {esc(text)}</li>"
+                          for label, text in situations(exercise, "Things to try")),
+        profile_links=profile_links(url, exercise.profiles), short_prompt=esc(short), full_prompt=esc(full),
+        full_chars=f"{len(full):,}", full_words=f"{len(full.split()):,}", short_words=f"{len(short.split()):,}",
         evaluation_url=rel_url(url, "docs/mine-to-market-evaluation/"),
-        protocol_url=next((rel_url(url, d.url) for p in profiles for d in p.docs if d.source.stem == "evaluation-protocol"), rel_url(url, "profiles/")),
     )
-    site.page(url, "Try the demonstration", body,
-              "Copy a self-contained prompt into ChatGPT or Microsoft Copilot and explore a fictional mineral exploration journey grounded in independently published program profiles.",
-              "demo", [("", "Home")])
+    title = m["exercise"] + (f" · {change}" if change else "")
+    site.page(url, title, body, m["objective"], "demo", [("", "Home"), ("journeys/", "Journeys")])
 
 
 def profile_links(from_url: str, profiles: list[Profile]) -> str:
@@ -644,12 +803,37 @@ class Journey:
 
     @property
     def label(self) -> str:
-        return "Prototype: exploration to drilling" if self.has_demo else "Future illustration · no demonstration yet"
+        return "Prototype · drilling and mine planning" if self.has_demo else "Future illustration · no demonstration yet"
+
+
+def select_profiles(meta: dict[str, str], profiles: list[Profile], path: Path) -> list[Profile]:
+    by_id = {p.pid: p for p in profiles}
+    ids = [pid.strip() for pid in meta.get("profile_ids", "").split(",") if pid.strip()]
+    if any(pid not in by_id for pid in ids) or len(ids) != len(set(ids)):
+        raise SystemExit(f"Unknown or duplicate profile reference: {path}")
+    return [by_id[pid] for pid in ids]
+
+
+def discover_exercises(journey: Journey, profiles: list[Profile]) -> list[Exercise]:
+    exercises = [Exercise("demo/", journey.meta, journey.body, journey.profiles)]
+    for name in journey.meta.get("cases", "").split(","):
+        name = name.strip()
+        if not name:
+            continue
+        url = f"demo/{name}/"
+        if not re.fullmatch(r"[a-z0-9-]+", name) or any(e.url == url for e in exercises):
+            raise SystemExit(f"Invalid or repeated exercise: {name}")
+        path = journey.source.parent / "cases" / f"{name}.md"
+        meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
+        exercises.append(Exercise(url, meta, body, select_profiles(meta, profiles, path)))
+    for exercise in exercises:
+        if not exercise.profiles or not all(exercise.meta.get(k) for k in ("exercise", "objective", "progress", "next")):
+            raise SystemExit(f"Incomplete exercise: {exercise.url}")
+    return exercises
 
 
 def discover_journeys(profiles: list[Profile]) -> list[Journey]:
     """Journey records refer to independent profiles by ID, not by ownership."""
-    by_id = {p.pid: p for p in profiles}
     journeys = []
     for path in sorted((ROOT / "journeys").glob("*.md")):
         meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
@@ -660,14 +844,12 @@ def discover_journeys(profiles: list[Profile]) -> list[Journey]:
                 raise SystemExit(f"Missing {key}: {path}")
         if meta["status"] not in ("prototype", "proposed"):
             raise SystemExit(f"Invalid journey status: {path}")
-        ids = [pid.strip() for pid in meta.get("profile_ids", "").split(",") if pid.strip()]
-        if any(pid not in by_id for pid in ids) or len(ids) != len(set(ids)):
-            raise SystemExit(f"Unknown or duplicate profile reference: {path}")
+        selected = select_profiles(meta, profiles, path)
         if meta.get("demo") not in (None, "", "mining"):
             raise SystemExit(f"Unsupported demonstration: {path}")
-        if meta.get("demo") and (meta["status"] != "prototype" or not ids):
+        if meta.get("demo") and (meta["status"] != "prototype" or not selected):
             raise SystemExit(f"Demonstration requires a prototype and profiles: {path}")
-        journeys.append(Journey(path, meta, body, [by_id[pid] for pid in ids]))
+        journeys.append(Journey(path, meta, body, selected))
     return sorted(journeys, key=lambda j: (int(j.meta["order"]), j.meta["journey_id"]))
 
 
@@ -682,13 +864,13 @@ def journey_card(j: Journey, from_url: str) -> str:
 </article>"""
 
 
-def journey_pages(journeys: list[Journey], site: Site) -> None:
+def journey_pages(journeys: list[Journey], site: Site, exercises: list[Exercise]) -> None:
     url = "journeys/"
     cards = "".join(journey_card(j, url) for j in journeys)
     body = f"""
 <header class="page-head">
   <h1>Journeys</h1>
-  <p class="lead">Different objectives and circumstances, one reusable pattern. Choose a journey to see how independent organizations and assistance could help people and businesses get the job done.</p>
+  <p class="lead">Choose a goal. Try two mining exercises or see what a homeowner or caregiver could reuse.</p>
 </header>
 <h2 class="visually-hidden">Illustrative journeys</h2>
 <div class="grid-3">{cards}</div>
@@ -696,10 +878,15 @@ def journey_pages(journeys: list[Journey], site: Site) -> None:
     site.page(url, "Journeys", body, "Illustrative economic growth, housing supply and independent living journeys.", "journeys", [("", "Home")])
     for j in journeys:
         m = j.meta
-        cards = "".join(profile_card(p, j.url) for p in j.profiles)
-        demo = (f'<p><a class="button button-primary" href="{esc(rel_url(j.url, "demo/"))}">Experience the AI-guided mining journey</a></p>'
-                if j.has_demo else "")
-        profile_block = (f'<section class="section-tight"><h2>Profiles used in this prototype</h2><div class="card-grid">{cards}</div></section>'
+        selected = {p.pid: p for p in j.profiles}
+        if j.has_demo:
+            for exercise in exercises:
+                selected.update((p.pid, p) for p in exercise.profiles)
+        cards = "".join(profile_card(p, j.url) for p in selected.values())
+        demo = "".join(f'<a class="button button-primary" href="{rel_url(j.url, e.url)}">{esc(e.meta["exercise"])}</a> '
+                       for e in exercises if j.has_demo)
+        overview = j.body.split("## Demonstration scenario")[0] if j.has_demo else j.body
+        profile_block = (f'<section class="section-tight"><h2>Profiles in this journey</h2><div class="card-grid">{cards}</div></section>'
                          if cards else '<p class="small muted">No program profiles have been selected for this illustration.</p>')
         body = f"""
 <header class="page-head">
@@ -707,9 +894,9 @@ def journey_pages(journeys: list[Journey], site: Site) -> None:
   <h1>{esc(m['title'])}</h1>
   <p class="lead">“{esc(m['goal'])}”</p>
   <p class="small muted">{esc(j.label)}</p>
-  {demo}
+  <div class="prompt-actions">{demo}</div>
 </header>
-<div class="prose">{markdown.markdown(j.body)}</div>
+<div class="prose">{markdown.markdown(overview)}</div>
 {profile_block}
 <p><a href="{esc(rel_url(j.url, "profiles/"))}">Browse all program profiles</a></p>"""
         site.page(j.url, m["title"], body, m["goal"], "journeys", [("", "Home"), ("journeys/", "Journeys")])
@@ -718,15 +905,11 @@ def journey_pages(journeys: list[Journey], site: Site) -> None:
         site.write(raw, j.source.read_text(encoding="utf-8"))
 
 
-def home_page(profiles: list[Profile], site: Site, journeys: list[Journey], demo: Journey) -> None:
-    lead = demo.profiles[0]
+def home_page(site: Site, demo: Journey) -> None:
     body = load_template("home.html").substitute(
-        profile_url=rel_url("", lead.url),
-        now_url=rel_url("", next(p for p in demo.profiles if p.pid == "bc-mineral-exploration-permitting").url),
-        titles_url=rel_url("", next(p for p in demo.profiles if p.pid == "bc-mineral-titles").url),
+        field_map=field_map("interactive", "Fictional camp and drill site on opposite sides of a creek. "
+                            "The selected plan shows the filed crossing, a new crossing downstream or the claims to check."),
         mine_url=rel_url("", demo.url),
-        journey_cards="".join(journey_card(j, "") for j in journeys),
-        cards="".join(profile_card(p, "") for p in profiles),
     )
     site.page("", "The Economics of Coordination · Governed Program Profiles", body,
               "Independent Jordan Forge research: start with mining, build reusable trusted digital infrastructure for the whole economy.",
@@ -755,7 +938,7 @@ def not_found_page(site: Site) -> None:
     (site.out / "404.html").write_text(layout, encoding="utf-8")
 
 
-def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site, short: str) -> None:
+def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site, exercises: list[Exercise]) -> None:
     catalogue = {
         "publisher": "Jordan Forge (research project)",
         "generated": site.build_date,
@@ -784,7 +967,7 @@ def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site, 
     lines += [f"- [Demonstration and prompts]({site.abs_url('demo/')})", f"- [Machine-readable catalogue]({site.abs_url('profiles/index.json')})", ""]
     (site.out / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
 
-    urls = "".join(f"  <url><loc>{esc(site.abs_url(u))}</loc></url>\n" for u in site.pages)
+    urls = "".join(f"  <url><loc>{esc(site.abs_url(u))}</loc></url>\n" for u in site.pages if "/with/" not in u)
     (site.out / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
         encoding="utf-8")
@@ -817,20 +1000,16 @@ def main() -> int:
     registry: dict[str, dict[str, str]] = {}
     for d in all_docs:
         body, d.toc, d.title = render_markdown(d.body_md)
-        body, d.ids = add_anchors(body)
+        body, d.ids = add_anchors(body, d.toc)
+        scope = registry.setdefault(d.scope, {})
         for ident in d.ids:
-            registry.setdefault(d.scope, {}).setdefault(ident, f"{d.url}#{ident}")
+            if ident in scope:
+                raise SystemExit(f"Duplicate identifier {ident} in {d.scope}")
+            scope[ident] = f"{d.url}#{ident}"
         d.html = body
 
-    # Pass 2: cross-link and write.
-    for d in all_docs:
-        body = rewrite_links(d, d.html, md_index)
-        body = linkify(body, d, registry)
-        d.html = wrap_tables(body)
-        doc_page(d, site, md_index)
-        raw_dest = out / d.raw_url
-        raw_dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(d.source, raw_dest)
+    for prof in profiles:
+        prepare_overview(prof)
 
     journeys = discover_journeys(profiles)
     demos = [j for j in journeys if j.has_demo]
@@ -839,16 +1018,29 @@ def main() -> int:
     demo = demos[0]
     # A journey explicitly selects its profiles. New unrelated profiles do not
     # silently enter the mining scenario or inflate its self-contained prompt.
-    scenario = extract_scenario(demo)
-    short, full = build_prompts(demo.profiles, site, scenario)
-    home_page(profiles, site, journeys, demo)
-    journey_pages(journeys, site)
+    exercises = discover_exercises(demo, profiles)
+
+    # Pass 2: cross-link and write.
+    for d in all_docs:
+        body = rewrite_links(d, d.html, md_index)
+        body = linkify(body, d, registry)
+        d.html = wrap_tables(body)
+        doc_page(d, site, md_index, exercises)
+        raw_dest = out / d.raw_url
+        raw_dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(d.source, raw_dest)
+
+    home_page(site, demo)
+    journey_pages(journeys, site, exercises)
     catalogue_page(profiles, site)
-    demo_page(demo, site, short, full)
+    for exercise in exercises:
+        demo_page(exercise, exercises, site)
+        for label, _ in situations(exercise, "What changes?"):
+            demo_page(exercise, exercises, site, label)
     about_page(project_docs, site)
     not_found_page(site)
     shutil.copytree(SITE_DIR / "assets", out / "assets")
-    machine_files(profiles, project_docs, site, short)
+    machine_files(profiles, project_docs, site, exercises)
 
     print(f"Built {len(site.pages)} pages from {len(all_docs)} Markdown files into {out}")
     return 0

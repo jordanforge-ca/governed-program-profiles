@@ -4,9 +4,11 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+import html
+import re
 import sys
 
-from build import ROOT, discover, discover_journeys
+from build import PASTE_LIMIT, ROOT, change_url, discover, discover_journeys, discover_exercises, situations
 
 
 class Page(HTMLParser):
@@ -23,7 +25,7 @@ class Page(HTMLParser):
             self.ids.append(a["id"])
         if tag in ("a", "link") and "href" in a:
             self.links.append(a["href"])
-        if tag == "script" and "src" in a:
+        if tag in ("script", "img") and "src" in a:
             self.links.append(a["src"])
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical = a["href"]
@@ -60,14 +62,44 @@ def check(root):
     active = [j for j in journeys if j.has_demo]
     assert len(active) == 1
     demo = active[0]
-    expected = [d for p in demo.profiles for d in p.docs if d.source.stem in ("profile", "sources")]
-    bundle = (root / "demo/fallback-prompt.txt").read_text(encoding="utf-8")
-    short = (root / "demo/demo-prompt.txt").read_text(encoding="utf-8")
-    assert bundle.count("===== BEGIN ") == len(expected)
-    for d in expected:
-        assert f"===== BEGIN {d.repo_path} " in bundle
-        assert d.source.read_text(encoding="utf-8").strip() in bundle
-        assert d.url in short
+    cases = [(exercise, change) for exercise in discover_exercises(demo, profiles)
+             for change in [""] + [label for label, _ in situations(exercise, "What changes?")]]
+    for exercise, change in cases:
+        folder = root / change_url(exercise, change)
+        bundle = (folder / "fallback-prompt.txt").read_text(encoding="utf-8")
+        short = (folder / "demo-prompt.txt").read_text(encoding="utf-8")
+        expected = [d for p in exercise.profiles for d in p.docs if d.source.stem in ("profile", "sources")]
+        paths = [d.repo_path for d in expected]
+        assert re.findall(r"^===== BEGIN (\S+) ", bundle, re.M) == paths
+        assert re.findall(r"^===== END (\S+) ", bundle, re.M) == paths
+        for d in expected:
+            assert d.source.read_text(encoding="utf-8").strip() in bundle
+            assert d.url in short
+        for p in profiles:
+            if p not in exercise.profiles:
+                assert p.url not in short
+        for prompt in (short, bundle):
+            for label, answer in situations(exercise, "What changes?"):
+                assert (label in prompt) == (label == change), (folder, label)
+                assert answer not in prompt
+            assert not re.search(r"XP[0-9]{2}|evaluation-(questions|protocol)|## What changes", prompt)
+        demo_path = folder / "index.html"
+        content = demo_path.read_text(encoding="utf-8")
+        for ident, prompt in (("full-prompt", bundle), ("short-prompt", short)):
+            manual = re.search(rf'<pre [^>]*id="{ident}"[^>]*>(.*?)</pre>', content, re.S)
+            assert manual and html.unescape(manual[1]) == prompt, folder
+        downloads = [link for link in pages[demo_path].links if link.startswith("part-")]
+        ranges = re.findall(r'data-part="(\d+)" data-start="(\d+)" data-end="(\d+)"', content)
+        offset = 0
+        for i, (name, bounds) in enumerate(zip(downloads, ranges, strict=True), 1):
+            part = (folder / name).read_text(encoding="utf-8")
+            assert name == f"part-{i}.txt" and 0 < len(part) <= PASTE_LIMIT
+            assert tuple(map(int, bounds)) == (i, offset, offset + len(part))
+            assert bundle[offset:offset + len(part)] == part
+            offset += len(part)
+        assert offset == len(bundle)
+        assert content.index('data-copy="full-prompt"') < content.index('data-copy="short-prompt"')
+        assert {"full-prompt", "short-prompt"}.issubset(pages[demo_path].ids)
     for p in profiles:
         for d in p.docs:
             assert (root / d.raw_url).read_bytes() == d.source.read_bytes(), f"Changed published Markdown: {d.repo_path}"
@@ -76,11 +108,7 @@ def check(root):
         assert path in pages
         if not j.has_demo:
             assert "Future illustration" in path.read_text(encoding="utf-8")
-            assert "Experience the AI-guided mining journey</a>" not in path.read_text(encoding="utf-8")
-    demo_page = (root / "demo/index.html").read_text(encoding="utf-8")
-    assert demo_page.index('data-copy="full-prompt"') < demo_page.index('data-copy="short-prompt"')
-    for required in ('full-prompt', 'short-prompt'):
-        assert required in pages[root / "demo/index.html"].ids
+            assert 'class="button button-primary"' not in path.read_text(encoding="utf-8")
     print(f"Checked {len(pages)} HTML pages, internal links and fragments, unchanged profile Markdown, journey status and selected prompt content.")
 
 

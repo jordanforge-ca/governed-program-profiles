@@ -1,0 +1,12 @@
+{
+  "name": "profile-publication-experiment",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": { "test": "node publication.test.js" },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "didwebvh-ts": "3.2.1"
+  }
+}

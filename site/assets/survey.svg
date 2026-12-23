@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 318">
+  <defs>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 0L10 10" stroke="#b8561e" stroke-width="2"/>
+    </pattern>
+    <path id="river" d="M290 -10C288 56 105 65 173 151S120 273 98 337"/>
+  </defs>
+  <rect width="480" height="318" fill="#f9f3e5"/>
+  <g transform="translate(18 19) rotate(-6 200 130)">
+    <rect x="7" y="7" width="320" height="254" rx="7" fill="#dfd7c2"/>
+    <rect width="320" height="254" rx="7" fill="#fff" stroke="#94aca4"/>
+    <svg x="12" y="12" width="296" height="187" viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="280" fill="#dce7c5"/>
+      <g fill="none" stroke="#91a67e" stroke-width="2">
+        <path d="M-40 100Q18 108 94 55T195-11M-40 80Q18 88 94 35T195-31M-40 60Q18 68 94 15T195-51M-40 40Q18 48 94-5"/>
+        <path d="M181 295C290 200 280 242 328 149S372 133 421 101M201 295C310 200 300 242 348 149S392 133 441 101M221 295C330 200 320 242 368 149S412 133 461 101"/>
+        <use href="#river" stroke="#fff9dc" stroke-width="43"/>
+        <use href="#river" stroke="#42b6b9" stroke-width="31"/>
+        <use href="#river" stroke="#267e8b" stroke-width="13"/>
+        <path d="M53 51H345V228H53Z" fill="url(#hatch)" stroke="#9c451d" stroke-dasharray="12 8" stroke-width="4"/>
+        <path d="M109 88H222V169H109Z" stroke="#134d48" stroke-width="6" fill="#bfefe2" fill-opacity=".6"/>
+      </g>
+    </svg>
+    <text x="17" y="231" font-size="19" font-family="system-ui,sans-serif" font-weight="700" fill="#124944">Habitat survey</text>
+  </g>
+  <g transform="translate(251 60)" font-family="system-ui,sans-serif" font-size="18">
+    <rect x="6" y="7" width="210" height="197" rx="11" fill="#193b36" opacity=".14"/>
+    <rect width="210" height="197" rx="11" fill="#fff" stroke="#94aca4"/>
+    <path fill="#145953" d="M0 11Q0 0 11 0H199Q210 0 210 11V48H0Z"/>
+    <text x="16" y="32" fill="white" font-weight="700">Field notes</text>
+    <g fill="#103c39">
+      <text x="16" y="78">12 May · Creek</text>
+      <rect x="16" y="99" width="22" height="17" fill="#bfefe2" stroke="#134d48" stroke-width="3"/>
+      <text x="50" y="114">Survey area</text>
+      <rect x="16" y="134" width="22" height="17" fill="url(#hatch)" stroke="#9c451d" stroke-width="2"/>
+      <text x="50" y="149">New design</text>
+      <text x="16" y="180" font-weight="700" fill="#984117">Coverage gap</text>
+    </g>
+  </g>
+</svg>
