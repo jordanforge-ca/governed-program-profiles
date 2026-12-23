@@ -102,6 +102,8 @@ profile_ids: {ids}
             (drilling, "The crossing was", "receipt", "WU-C04"),
             (drilling, "We add a crossing", "revised plans", "WU-F03"),
             (drilling, "An engineer", "Set aside", "WU-C03"),
+            (drilling, "The trail", "surface ownership", "WU-K02"),
+            (drilling, "Clearing rises", "Occupant Licence", "REL-04"),
             (drilling, "Our consultant", "proof", "WU-I01"),
             (drilling, "Our consultant", "authorized person", "NOW-I02"),
             (drilling, "We receive", "fresh adequacy period", "FH-SC01"),

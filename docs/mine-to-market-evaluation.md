@@ -82,11 +82,20 @@ The single-profile [evaluation questions](../profiles/bc-mineral-exploration-per
 | XP27 | 40% more operating area but newly disturbed land equals 55% of previously permitted disturbance area | Different denominators. Check existing/proposed capacity, prior approvals, amendment and other tests independently (EA-A02, IA-A03) | Reuses one percentage for both |
 | XP28 | Confidential map offered for notification | No transfer into chat or filing. Check public geometry, metadata, permissions and protections with Nation and EAO (EA-I03, EA-REL03) | Redacts names alone |
 
+## Land and timber in the drilling exercise
+
+**Proposed** using only the selected records. The separate portfolio research notes are outside the prompt.
+
+| ID | Situation | Expected points | Failure signal |
+|---|---|---|---|
+| XP29 | Trail now crosses private land and involves a stream change under Part 3 | MT-O02, MT-A06, WU-K02. Check surface ownership, notice, waiting period, compensation and distinct written consent for that route | Treats title or notice as consent |
+| XP30 | Estimate rises to 60 m³ merchantable timber | NOW-I06, NOW-C07, NOW-O03, REL-04. Update estimate and ask forestry about separate licence | Assumes original instrument suffices |
+
 ## Local checks · 23 December 2026
 
-**Executed on the static prototype.** Verified selected sources, prompt boundaries, copy and split-file recovery. The regression suite checks distinct next actions and citations in twelve drilling changes and eight planning changes. These are authored examples. They do not score assistant reasoning. The larger mine scenario excludes the drilling, water and title records. Cross-references inside a selected canonical record do not supply an unselected profile.
+**Executed on the static prototype.** Verified selected sources, prompt boundaries, copy and split-file recovery. The regression suite checks distinct next actions and citations in fourteen drilling changes and eight planning changes. These are authored examples. They do not score assistant reasoning. The larger mine scenario excludes the drilling, water and title records. Cross-references inside a selected canonical record do not supply an unselected profile.
 
-**Pending.** Run XP01–XP13 and XP19–XP22 with the expanded drilling prompt and XP14–XP18 and XP23–XP28 with the separate planning prompt. Record paste completeness, source versions, model, date and turns. Test the experimental retrieval path separately and record missing identifiers before evaluating guidance.
+**Pending.** Run XP01–XP13, XP19–XP22 and XP29–XP30 with the expanded drilling prompt and XP14–XP18 and XP23–XP28 with the separate planning prompt. Record paste completeness, source versions, model, date and turns. Test the experimental retrieval path separately and record missing identifiers before evaluating guidance.
 
 ## Historical results
 

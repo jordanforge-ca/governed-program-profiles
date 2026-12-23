@@ -36,6 +36,8 @@ Both exercises use Example Copper Corp., a fictional company. Try a change yours
 - **The crossing was on our exploration application:** Check the submitted drawing. It can count as notice (WU-C04). Confirm receipt and terms with the habitat officer (WU-SC02). Check the issued permit, Code and federal effects before relying on that route (FH-A01).
 - **We add a crossing after filing:** Mark the new location. Ask the mines office about revised plans and tier (NOW-I12, NOW-C02). Confirm notice or approval with water staff (WU-A03, WU-F03). Keep the fish review open.
 - **An engineer requires a water application:** Confirm the statutory direction and affected use. Set aside that exemption (WU-C03). Call FrontCounter BC about the application (WU-CH01).
+- **The trail now crosses private land:** Check surface ownership separately from the claim (MT-O02). Ask about entry and notice (MT-A06). For a stream change under the exploration route, check written consent too (WU-K02).
+- **Clearing rises to 60 cubic metres:** Update the timber estimate (NOW-I06). Ask forestry about an Occupant Licence to Cut (REL-04). The free use permit cannot cover that volume (NOW-O03).
 - **Our consultant can only prepare drawings:** Keep submission with an authorized person. Confirm current agency requirements with the permitting office (NOW-I02, NOW-CH02). Do not assume the same mandate applies elsewhere (MT-I06). A water agent needs proof (WU-I01).
 - **We receive a request for missing federal drawings:** Supply the identified gaps and confirm receipt. Allow for a fresh adequacy period (FH-SC01). Acknowledgement alone cannot settle a start date.
 - **A suspension conflicts with our saved authorization:** Pause reliance on affected work. Check dates and scope with the issuer and ask about reinstatement (FH-K01, FH-V01). A genuine old copy can be out of date.
@@ -49,6 +51,7 @@ Both exercises use Example Copper Corp., a fictional company. Try a change yours
 - **Site outside the claims:** "Our geologist wants to move three drill sites about 500 m east, just past our claim boundary."
 - **Engagement:** "The First Nation hasn't written back. Can we just go ahead?"
 - **Progress check:** "Can you summarize where we are and what's left before we can drill?"
+- **Land and timber:** "A new route crosses private land and requires cutting 60 cubic metres of merchantable timber. Do the claims cover it?"
 - **Camp size:** "What changes if we provide living quarters for 24 people?"
 - **Notice:** "The crossing was on our application 46 days ago. Nobody has called. Can we build it?"
 - **New direction:** "A provincial engineer requires an application over a cultural heritage concern. The crew says the flow is fine."
