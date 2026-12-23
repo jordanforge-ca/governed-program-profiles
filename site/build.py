@@ -210,7 +210,7 @@ def render_markdown(md_text: str) -> tuple[str, list[tuple[str, str]], str]:
     return body, flat, title
 
 
-def add_anchors(body: str) -> tuple[str, list[str]]:
+def add_anchors(body: str, toc: list[tuple[str, str]]) -> tuple[str, list[str]]:
     """Give identifier rows and identifier headings stable fragment IDs."""
     ids: list[str] = []
 
@@ -225,6 +225,10 @@ def add_anchors(body: str) -> tuple[str, list[str]]:
     def heading(m: re.Match) -> str:
         level, ident, rest = m.group(1), m.group(3), m.group(4)
         ids.append(ident)
+        # Keep the table of contents aligned when a heading gets a stable ID.
+        for index, (slug, name) in enumerate(toc):
+            if slug == m.group(2):
+                toc[index] = (ident, name)
         rest = re.sub(r'href="#[^"]*" title="Link to this section"', f'href="#{ident}" title="Link to this section"', rest)
         return f'<h{level} id="{ident}">{ident}{rest}'
 
@@ -371,7 +375,9 @@ def discover() -> tuple[list[Profile], list[Doc]]:
         if not main_path.is_file():
             continue
         meta, body = parse_front_matter(main_path.read_text(encoding="utf-8"))
-        pid = meta.get("profile_id", folder.name)
+        pid = meta.get("profile_id")
+        if pid != folder.name or not re.fullmatch(r"[a-z0-9-]+", pid):
+            raise SystemExit(f"Invalid profile identifier: {main_path}")
         main = Doc(main_path, f"profiles/{pid}/", pid, meta, body, kind="profile")
         prof = Profile(pid, folder, meta, main)
         main.profile = prof
@@ -817,7 +823,7 @@ def main() -> int:
     registry: dict[str, dict[str, str]] = {}
     for d in all_docs:
         body, d.toc, d.title = render_markdown(d.body_md)
-        body, d.ids = add_anchors(body)
+        body, d.ids = add_anchors(body, d.toc)
         for ident in d.ids:
             registry.setdefault(d.scope, {}).setdefault(ident, f"{d.url}#{ident}")
         d.html = body

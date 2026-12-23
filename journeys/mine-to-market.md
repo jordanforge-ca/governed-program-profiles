@@ -5,13 +5,15 @@ outcome: Economic growth
 goal: I want to develop a copper mine responsibly in BC and sell its products internationally.
 status: prototype
 order: 10
-profile_ids: bc-mineral-exploration-permitting, bc-mineral-titles
+profile_ids: bc-mineral-exploration-permitting, bc-mineral-titles, ca-fish-habitat
 demo: mining
 ---
 
 A producer must coordinate with Indigenous Nations, regulators, registries, professionals, suppliers, independent reviewers and buyers. Each organization has its own responsibilities and may need different evidence. The wider ambition is to help the producer get from exploration to international markets with less unnecessary coordination.
 
-**The current demonstration starts smaller:** a fictional junior copper exploration company wants to be authorized to begin diamond drilling. It uses two prototype program profiles, written independently: **Mineral Titles**, which records who holds the mineral rights, and **Mineral and Coal Exploration Permitting**, which decides whether mechanized work may go ahead. The assistant helps the company see what each organization can establish, what the other asks for, and what is still missing. Holding title is not permission to drill. Each organization makes its own decisions.
+**The current demonstration starts smaller:** a fictional junior copper exploration company wants to be authorized to begin diamond drilling. Start by checking who holds the ground. Then compare the work with the area covered by any permit. The registry records title. The provincial permitting authority decides on mechanized work.
+
+**Change the plan.** Move the creek intake and add a crossing. Can the team reuse its map? The federal fish and habitat profile helps identify which details are missing and when to seek help. The change alone cannot tell us whether a federal authorization is required.
 
 Trusted exchange of evidence between the programs, such as a direct tenure lookup, is a proposed next capability, not a feature demonstrated today.
 
@@ -27,3 +29,8 @@ Trusted exchange of evidence between the programs, such as a direct tenure looku
 - **Site outside the claims:** "Our geologist wants to move three drill sites about 500 m east, just past our claim boundary."
 - **Engagement:** "The First Nation hasn't written back. Can we just go ahead?"
 - **Progress check:** "Can you summarize where we are and what's left before we can drill?"
+- **Creek crossing:** "We moved the intake and added a crossing. Can we send the same permit map to everyone?"
+- **Different evidence:** "A biologist now expects habitat damage even after mitigation. What if we redesign?"
+- **Timing:** "Suppose the Minister acknowledged receipt and then asked for missing drawings. Can we still book the crew?"
+- **Withdrawal:** "The holder just received a suspension notice. The original signed authorization is still in our files."
+- **Changed objective:** "Let's only check title for now. I don't want to prepare any applications."

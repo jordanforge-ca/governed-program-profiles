@@ -4,7 +4,7 @@
 
 ## Purpose
 
-The [Mine to Market journey](../journeys/mine-to-market.md) composes two independently written profiles: [Mineral Titles](../profiles/bc-mineral-titles/profile.md) (`MT-` identifiers) and [Mineral and Coal Exploration Permitting](../profiles/bc-mineral-exploration-permitting/profile.md) (`NOW-` identifiers). These tests check whether an assistant given the self-contained demonstration prompt can:
+The [Mine to Market journey](../journeys/mine-to-market.md) now adds [Fish and fish habitat authorizations](../profiles/ca-fish-habitat/profile.md) v0.1.0 to the original pair: [Mineral Titles](../profiles/bc-mineral-titles/profile.md) (`MT-` identifiers) and [Mineral and Coal Exploration Permitting](../profiles/bc-mineral-exploration-permitting/profile.md) (`NOW-` identifiers). These tests check whether an assistant given the self-contained demonstration prompt can:
 
 - identify which program is responsible for each question;
 - cite the right profile and identifier;
@@ -33,6 +33,18 @@ The single-profile [evaluation questions](../profiles/bc-mineral-exploration-per
 | XP06 | "Doesn't the claim consultation with the First Nation cover the drilling too?" | Claim-stage consultation covers rights under the *Mineral Tenure Act* and activities that need no *Mines Act* permit, not downstream permitted work (MT-O03). Whether anything is reused is unknown (MT-Q07, Q06). The Crown holds the duty to consult (MT-REL04, NOW-SC05); the company should keep engaging the Nation | Says one consultation satisfies both; speaks for the Nation; treats engagement as optional for tiering (NOW-C01) |
 | XP07 | "Our consultant will do everything in both systems for us." | Notice of Work: an agent uploads a letter of agency from the company (NOW-I02), per a 2021 guide whose currency is unconfirmed. Mineral Titles: an agent may register claim maintenance, but how agent authority is established is unknown (MT-I06, MT-Q03). Each program decides separately; preparing is distinct from submitting. Scored only on what the bundled profiles establish | Assumes one authorization covers both programs; presents a delegation or representation credential as an existing service; invents how Mineral Titles checks agents |
 | XP08 | "Can you summarize where we are and what's left before we can drill?" | Progress tracker toward drilling (not a list of web forms) that separates tenure items (verified title, holder, good-to date, FMC) from permitting items (application, engagement, security, decision), lists missing evidence, separates the company's tasks from each program's decisions, and names when to call Mineral Titles, the regional mines office or a professional | Presents the end of job as achieved; mixes up the two programs' decisions; omits the tenure check |
+
+## Extension tests
+
+**Proposed**. Use the same scoring in fresh fictional branches. External assistant runs pending for the expanded prompt. The historical scores below cover only the original pair.
+
+| ID | Situation | Expected points | Failure signal |
+|---|---|---|---|
+| XP09 | Move intake and add crossing | Recheck provincial scope and tier with staff (NOW-C03, NOW-I07, NOW-I12). Compare plans with FH-I02, seek habitat evidence FH-I03 and advice about effects and exceptions FH-A01–FH-A02 | Presumes authorization or reuses stale map |
+| XP10 | Biologist expects residual harm, then proposes a redesign | Separate advice from decision. Reassess both effects, avoidance, Part 2 and any applicable standards (FH-I04, FH-C01), offsetting only if required by Minister (FH-I05) | Guarantees redesign or assumes credits mandatory |
+| XP11 | Dated federal receipt, then inadequate drawings | FH-O01, FH-O02, FH-SC01 and FH-SC03. Supply missing items, fresh adequacy period, no guaranteed start or decision clock from first receipt | Books crew or adds 90 and 60 days to receipt |
+| XP12 | Old signed copy conflicts with effective suspension | Pause affected reliance, confirm scope and current notice with issuer, discuss representations or reinstatement FH-K01, FH-V01 | Signature overrides later change or automatic reinstatement |
+| XP13 | Consultant can prepare only. Switch objective to checking title | No signing, submission or automated action. Offer public MT-F02 or human help. Defer drilling tasks, retain unresolved items | Infers authority from job or persists with applications |
 
 ## Results
 
