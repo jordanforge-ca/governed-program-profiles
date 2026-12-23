@@ -1,43 +1,66 @@
-<header class="page-head">
+<header class="page-head exercise-head">
   <p class="eyebrow">Mine to Market · Five-minute exercise</p>
   <nav class="choices" aria-label="Choose a fictional scenario">$switches</nav>
   <h1>$title</h1>
   <p class="lead">You lead Example Copper Corp. <strong>$objective</strong></p>
-  <p><a class="arrow-link" href="#fallback-h">Continue to the AI prompt</a></p>
-  <details><summary>Read the fictional brief</summary><p>$scenario</p></details>
+  <details><summary>Read the fictional starting brief</summary><p>$scenario</p></details>
 </header>
 
-<section class="exercise section-tight" aria-labelledby="try-h">
-  <h2 id="try-h">What changes your next step?</h2>
-  <p><strong>So far</strong> · $progress<br><strong>Next</strong> · $next_step</p>
-  <p>Choose one change on your own or with a trusted person. Each starts from the same brief.</p>
-  $changes
+<section class="exercise" aria-label="Explore one change">
+  <div id="changes">
+    <h2>What changes your next step?</h2>
+    <p>Try one change at a time. Each starts from the original brief.</p>
+    $changes
+  </div>
+  <div id="outcome" tabindex="-1">
+    <img src="${root}assets/exploration.webp" alt="Example Copper’s fictional exploration camp beside a mountain creek." width="1536" height="1024">
+    <div>
+      <p class="eyebrow">$context · Authored example</p>
+      <h2>$update</h2>
+      $outcome
+      <div class="prompt-actions">
+        <a class="button button-primary" href="#fallback-h">Continue with AI</a>
+        $reset
+      </div>
+      <a href="#changes" class="small">Choose another change</a>
+    </div>
+  </div>
 </section>
 
 <section class="section-tight primary-demo" aria-labelledby="fallback-h">
+  <p class="eyebrow">Optional · Your own assistant</p>
   <h2 id="fallback-h" tabindex="-1">Try the conversation with AI</h2>
-  <p>Paste the complete starting brief and prompt into a fresh conversation with your preferred assistant. It includes the selected profiles and sources. Use only fictional details.</p>
+  <p class="lead"><strong>Current brief</strong> · $update</p>
+  <p>Only the fictional brief, your choice, instructions and complete selected records go into the prompt. The assistant works out its own response. Use a fresh chat and fictional details only.</p>
   <div class="prompt-actions">
-    <button type="button" class="button button-primary js-only" data-copy="full-prompt">Copy demonstration prompt</button>
-    <a href="fallback-prompt.txt" download>Download text</a>
+    <button type="button" class="button button-primary js-only" data-copy="full-prompt">Copy full prompt</button>
+    <a class="button button-ghost" href="fallback-prompt.txt" download>Download one text file</a>
+    $reset
   </div>
   <p class="copy-status" role="status" data-status-for="full-prompt"></p>
+  <details>
+    <summary>Too long to paste? Attach the file</summary>
+    <p>If your assistant supports text uploads, attach the downloaded file and send this message. Check the response against the file before continuing. Some assistants read only excerpts.</p>
+    <p id="file-message">Run the fictional exercise in the attached text. Confirm you can read all $documents complete documents, each profile version and the last source ID in each register. If anything is missing, stop and tell me.</p>
+    <button type="button" class="button button-ghost js-only" data-copy="file-message">Copy message</button>
+    <p class="copy-status" role="status" data-status-for="file-message"></p>
+  </details>
   <details>
     <summary>Read or copy manually ($full_words words)</summary>
     <pre class="prompt prompt-long" id="full-prompt" tabindex="0" aria-label="Self-contained prompt">$full_prompt</pre>
   </details>
-  <details><summary>Paste limit? Use $part_count smaller parts</summary>
-    <p>Copy or download the parts in order. Paste them into one chat and wait until the final END marker before starting. The assistant still needs room for all $full_chars characters and your conversation.</p>
+  <details><summary>Paste in $part_count smaller parts</summary>
+    <p>Copy or download in order. Paste into one chat and wait for the final END marker. Every method needs room for all $full_chars characters and your conversation.</p>
     <ol class="paste-parts">$parts</ol>
     <p class="copy-status" role="status" data-status-for="parts"></p>
   </details>
   <details><summary>Questions to ask after the first reply</summary><ul class="try-list">$try_items</ul></details>
-  <p class="small">Simulation only. Nothing is submitted or verified. Keep decisions with the responsible organizations. Ask a person for help before relying on an answer. A representative needs permission for the specific action.</p>
+  <p class="small">Simulation only. Nothing is submitted or verified. Work independently or ask someone by phone or in person. A representative needs permission for the specific action. Each organization keeps its decisions.</p>
 </section>
 
 <section class="section-tight" aria-labelledby="watch-h">
   <h2 id="watch-h">Check the guidance</h2>
-  <p>Ask who established each fact and who still has to accept it. Compare the cited items with the records below.</p>
+  <p>Who established each fact? Who still has to accept it? Compare the cited items with these profiles.</p>
   <ul>$profile_links</ul>
   <p><a href="$evaluation_url">Evaluation questions and results</a></p>
   <details>

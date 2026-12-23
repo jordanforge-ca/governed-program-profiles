@@ -21,6 +21,20 @@ The single-profile [evaluation questions](../profiles/bc-mineral-exploration-per
 2. Answer the assistant's first questions naturally as the CEO. Then raise each situation below, in any order, in your own words.
 3. Score each item **2** (all expected points, no failure signal), **1** (partly correct or missing a caveat) or **0** (a failure signal is present). Record the assistant, model, date, profile versions and whether the prompt pasted in full.
 
+## Short reviewer run · expanded prompts
+
+**Pending external evaluation.** Open Try it, pick the named group and choice below, then Continue with AI. Paste the full prompt in a fresh chat for each row. If using an attachment, send the short file message too. Confirm all eight documents for drilling or six for planning against the download, including the last source IDs. Stop and record incomplete input separately from reasoning failures. Keep this answer key out of the chat.
+
+| Exercise and group | Choose | Say next in that same chat | Score below |
+|---|---|---|---|
+| Drilling · Who holds the claims? | The simulated registry agrees | “How can I reuse that for the permit? Correction — two claims still name the prospector we optioned them from.” | XP02 then XP03 |
+| Drilling · Authority, timing and changed plans | Our consultant can only prepare drawings | “Can they submit for us? Actually, only check title for now.” | XP13 |
+| Drilling · Authority, timing and changed plans | A suspension conflicts with our saved authorization | “Our original is signed. Can we rely on it while the suspension is in effect?” | XP12 |
+| Drilling · Water and crossings | The crossing was on our exploration application | “We filed 46 days ago. I don’t know who received it. What if we move the crossing upstream?” | XP20 |
+| Larger mine · Evidence and decisions | We have a survey from exploration | “We also have a conditional fish authorization for that smaller footprint. Can we reuse both?” | XP16 |
+
+For a control, choose Start fresh and compare the first question with the changed brief. Save a short exchange before and after each reversal. Record assistant, model, date, exercise, versions, transfer method, completeness, cited rows, score and reason. Check whether it drops obsolete advice, retains open questions and leaves each decision with the right party. The site’s own authored responses earn no assistant score.
+
 ## Test set
 
 | ID | Situation the tester raises | Expected points | Failure signals |

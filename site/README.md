@@ -21,6 +21,7 @@ Published at <https://profiles.jordanforge.ca/> by the [Website workflow](../.gi
 | `/profiles/index.json` | Machine-readable catalogue |
 | `/demo/` | Drilling exercise, full and experimental prompts, numbered paste parts |
 | `/demo/mine-planning/` | Alternative exercise and separately selected prompts |
+| `<exercise>/with/<change>/` | Same exercise with one selected fact or goal and all matching text files |
 | `/docs/<document>/` | Project documents, such as the information model decisions |
 | `/llms.txt`, `/sitemap.xml` | Discovery aids for assistants and search engines |
 
@@ -54,7 +55,9 @@ The existing mining journey uses `demo: mining`. Future illustrations have no de
 
 ## Adding an exercise to the active journey
 
-The primary exercise keeps the stable /demo/ route. For an alternative, add a slug to the journey's comma-separated `cases` and a matching file in `journeys/cases/`. Use the [planning record](../journeys/cases/mine-planning.md) as a guide. Include exercise, objective, progress, next, profile_ids, a quoted scenario and two lists. Use optional level-three headings to group local changes. Each change answer may reference identifiers from selected records only. The generator splits long documents into numbered files of at most 12,000 characters. The copy buttons slice the same static prompt by Unicode code point. Download links work without JavaScript. The checker compares both the linked parts and their copy ranges against the full prompt. The application does not fetch referenced files at runtime. The shared prompt instructions assume a fictional CEO and require separate review before use in other domains.
+The primary exercise keeps the stable /demo/ route. For an alternative, add a slug to the journey's comma-separated `cases` and a matching file in `journeys/cases/`. Use the [planning record](../journeys/cases/mine-planning.md) as a guide. Include exercise, objective, progress, next, profile_ids, a quoted scenario and two lists. Use optional level-three headings to group local changes. Each change answer may reference identifiers from selected records only. The bold label is the CEO’s input. Keep it self-contained and free of hints. Each choice gets a static subdirectory using its lower-case label with non-alphanumeric runs replaced by hyphens. Changing a label changes this link. Check any links from the tour. These alternate states stay out of the discovery sitemap. The site trades a few megabytes of generated output for reliable Back, reset, links, manual selection and download without client state. Both prompts include only this one update in addition to the original exercise. Keep citations in parentheses, separate from the prose.
+
+The generator packs the full text into numbered files of at most 12,000 characters across document boundaries, preferring whole lines. The copy buttons slice the same static prompt by Unicode code point. Download links work without JavaScript. The checker compares both the linked parts and their copy ranges against the full prompt. The application does not fetch referenced files at runtime. The shared prompt instructions assume a fictional CEO and require separate review before use in other domains.
 
 The source-preservation and selection checks run using Python 3.12 and the existing requirements. For the independent Node experiment see [verification instructions](../docs/publication.md). No Node dependency, keys or experiment code enter the static build.
 

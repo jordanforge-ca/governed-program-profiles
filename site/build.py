@@ -579,10 +579,14 @@ def extract_scenario(exercise: Exercise) -> str:
     return " ".join(line.lstrip("> ").strip() for line in match.group(1).splitlines())
 
 
-def build_prompts(exercise: Exercise, site: Site) -> tuple[str, str]:
+def build_prompts(exercise: Exercise, site: Site, change: str = "") -> tuple[str, str]:
     profiles = exercise.profiles
     instructions = Template((SITE_DIR / "prompts/instructions.txt").read_text(encoding="utf-8")).substitute(
         scenario=extract_scenario(exercise), objective=exercise.meta["objective"]).strip()
+    if change:
+        # Only the CEO's words cross this boundary. Never embed an authored handoff.
+        instructions += ("\n\nLatest update from me (supersedes earlier facts or goals where they differ): "
+                         + change + ". Start from this update.")
     links = []
     for p in profiles:
         links.append(f"- {p.meta.get('title', p.pid)} (version {p.meta.get('profile_version', '')}): {site.abs_url(p.url)}")
@@ -627,56 +631,85 @@ def situations(exercise: Exercise, heading: str) -> list[tuple[str, str]]:
     return [item for _, items in situation_groups(exercise, heading) for item in items]
 
 
-def compare_changes(exercise: Exercise) -> str:
-    # Link only into the selected records. Fail early on a stale citation.
+def change_url(exercise: Exercise, label: str) -> str:
+    if not label:
+        return exercise.url
+    slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+    if not slug:
+        raise SystemExit(f"Missing change slug for {label}")
+    return f"{exercise.url}with/{slug}/"
+
+
+def compare_changes(exercise: Exercise, selected: str = "") -> tuple[str, str]:
+    """Return the choice list and one local handoff, independent of the prompts."""
     references = {i: d.url + "#" + i for p in exercise.profiles for d in p.docs for i in d.ids}
-
-    def link(match: re.Match) -> str:
-        ident = match[0]
-        if ident not in references:
-            raise SystemExit(f"Unknown reference {ident} in {exercise.url}")
-        return f'<a class="idref" href="{rel_url(exercise.url, references[ident])}">{ident}</a>'
-
-    result = []
-    for heading, items in situation_groups(exercise, "What changes?"):
-        if heading:
-            result.append(f"<h3>{esc(heading)}</h3>")
+    here = change_url(exercise, selected)
+    groups = []
+    outcome = ""
+    seen = set()
+    for number, (heading, items) in enumerate(situation_groups(exercise, "What changes?")):
+        choices = []
+        expanded = not selected and number == 0
         for label, answer in items:
-            content = re.sub(rf"\b{ID_RE}\b", link, esc(answer))
-            result.append(f'<details name="change"><summary>{esc(label)}</summary><p>{content}</p></details>')
-    return "".join(result)
+            url = change_url(exercise, label)
+            if url in seen:
+                raise SystemExit(f"Duplicate change in {exercise.url}: {label}")
+            seen.add(url)
+            refs = dict.fromkeys(re.findall(rf"\b{ID_RE}\b", answer))
+            for ident in refs:
+                if ident not in references:
+                    raise SystemExit(f"Unknown reference {ident} in {exercise.url}")
+            if selected == label:
+                expanded = True
+                # Leave the explanation readable and keep every citation one click away.
+                prose = re.sub(r" \([^()]*\b" + ID_RE + r"\b[^()]*\)", "", answer)
+                outcome = f"<p>{esc(prose)}</p>"
+                if refs:
+                    links = " ".join(f'<a class="idref" href="{rel_url(here, references[i])}">{i}</a>'
+                                     for i in refs)
+                    outcome += f'<details class="refs"><summary>Check the profile entries</summary>{links}</details>'
+            current = ' aria-current="page"' if selected == label else ""
+            choices.append(f'<li><a href="{rel_url(here, url + "#outcome")}"{current}>{esc(label)}</a></li>')
+        groups.append(f'<details{" open" if expanded else ""}><summary>{esc(heading or "Changes")}</summary>'
+                      f'<ul>{"".join(choices)}</ul></details>')
+    if selected and not outcome:
+        raise SystemExit(f"Unknown change in {exercise.url}: {selected}")
+    return "".join(groups), outcome
 
 
 PASTE_LIMIT = 12_000  # Editorial target per message. Total context must still fit.
 
 
 def paste_parts(prompt: str, limit: int = PASTE_LIMIT) -> list[tuple[str, str]]:
-    """Keep document boundaries, preferring complete sections within a long file."""
+    """Pack consecutive lines across records. Keep BEGIN with its first line when possible."""
     if limit < 1:
         raise ValueError('Paste limit must be positive')
     parts = []
-    for index, text in enumerate(re.split(r"(?=^===== BEGIN )", prompt, flags=re.M)):
-        label = text.splitlines()[0].split()[2] if index else "Instructions and scenario"
-        chunks = []
-        while len(text) > limit:
-            # Prefer a heading, then a paragraph or line, without tiny leading chunks.
-            for separator in ("\n## ", "\n\n", "\n"):
-                pos = text.rfind(separator, limit // 2, limit)
-                if pos != -1:
-                    break
-            end = pos + 1 if pos != -1 else limit
-            chunks.append(text[:end])
-            text = text[end:]
-        chunks.append(text)
-        for number, chunk in enumerate(chunks, 1):
-            suffix = f" ({number} of {len(chunks)})" if len(chunks) > 1 else ""
-            parts.append((label + suffix, chunk))
+    label = "Instructions and scenario"
+    while prompt:
+        end = min(limit, len(prompt))
+        if end < len(prompt):
+            end = prompt.rfind("\n", 0, end) + 1 or end
+            heading = prompt.rfind("\n## ", 0, end)
+            if heading >= 0 and prompt.count("\n", heading, end) <= 2:
+                end = heading + 1
+            marker = prompt.rfind("\n===== BEGIN ", 0, end)
+            if marker >= 0 and prompt.count("\n", marker, end) <= 2:
+                end = marker + 1
+        chunk, prompt = prompt[:end], prompt[end:]
+        starts = re.findall(r"^===== BEGIN (\S+)", chunk, re.M)
+        if starts and chunk.startswith("===== BEGIN "):
+            label = starts[0]
+        parts.append((label, chunk))
+        if starts:
+            label = starts[-1]
     return parts
 
 
-def demo_page(exercise: Exercise, exercises: list[Exercise], site: Site) -> None:
-    url, m = exercise.url, exercise.meta
-    short, full = build_prompts(exercise, site)
+def demo_page(exercise: Exercise, exercises: list[Exercise], site: Site, change: str = "") -> None:
+    url, m = change_url(exercise, change), exercise.meta
+    choices, outcome = compare_changes(exercise, change)
+    short, full = build_prompts(exercise, site, change)
     site.write(url + "demo-prompt.txt", short)
     site.write(url + "fallback-prompt.txt", full)
     # Copy ranges refer to the existing full prompt. No second copy or runtime fetch.
@@ -686,7 +719,7 @@ def demo_page(exercise: Exercise, exercises: list[Exercise], site: Site) -> None
         name = f"part-{index}.txt"
         site.write(url + name, part)
         downloads.append(
-            f'<li><div class="part"><span><a href="{name}" download>{esc(label)}</a>'
+            f'<li><div class="part"><span><a href="{name}" download>Part {index} · starts with {esc(label)}</a>'
             f'<br>{len(part):,} characters</span>'
             f'<button type="button" class="button button-ghost js-only" data-copy="full-prompt" '
             f'data-part="{index}" data-start="{offset}" data-end="{offset + len(part)}">'
@@ -696,16 +729,20 @@ def demo_page(exercise: Exercise, exercises: list[Exercise], site: Site) -> None
         f'<a href="{rel_url(url, other.url)}"{" aria-current=\"page\"" if other == exercise else ""}>'
         f'{esc(other.meta["exercise"])}</a>' for other in exercises)
     body = load_template("demo.html").substitute(
-        switches=switches, changes=compare_changes(exercise), part_count=len(downloads), parts="".join(downloads),
-        title=esc(m["exercise"]), objective=esc(m["objective"]), progress=esc(m["progress"]),
-        next_step=esc(m["next"]), scenario=esc(extract_scenario(exercise)),
+        switches=switches, changes=choices, part_count=len(downloads), parts="".join(downloads),
+        outcome=outcome or f'<p>{esc(m["progress"])}</p><p><strong>Next</strong> · {esc(m["next"])}</p>',
+        update=esc(change or "Starting brief"), reset=(f'<a href="{rel_url(url, exercise.url)}#outcome">Start fresh</a>' if change else ""),
+        context="Your change" if change else "Starting point", root=rel_url(url, ""),
+        documents=full.count("===== BEGIN "),
+        title=esc(m["exercise"]), objective=esc(m["objective"]), scenario=esc(extract_scenario(exercise)),
         try_items="".join(f"<li><strong>{esc(label)}</strong> {esc(text)}</li>"
                           for label, text in situations(exercise, "Things to try")),
         profile_links=profile_links(url, exercise.profiles), short_prompt=esc(short), full_prompt=esc(full),
         full_chars=f"{len(full):,}", full_words=f"{len(full.split()):,}", short_words=f"{len(short.split()):,}",
         evaluation_url=rel_url(url, "docs/mine-to-market-evaluation/"),
     )
-    site.page(url, m["exercise"], body, m["objective"], "demo", [("", "Home"), ("journeys/", "Journeys")])
+    title = m["exercise"] + (f" · {change}" if change else "")
+    site.page(url, title, body, m["objective"], "demo", [("", "Home"), ("journeys/", "Journeys")])
 
 
 def profile_links(from_url: str, profiles: list[Profile]) -> str:
@@ -893,7 +930,7 @@ def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site, 
     lines += [f"- [Demonstration and prompts]({site.abs_url('demo/')})", f"- [Machine-readable catalogue]({site.abs_url('profiles/index.json')})", ""]
     (site.out / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
 
-    urls = "".join(f"  <url><loc>{esc(site.abs_url(u))}</loc></url>\n" for u in site.pages)
+    urls = "".join(f"  <url><loc>{esc(site.abs_url(u))}</loc></url>\n" for u in site.pages if "/with/" not in u)
     (site.out / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
         encoding="utf-8")
@@ -960,6 +997,8 @@ def main() -> int:
     catalogue_page(profiles, site)
     for exercise in exercises:
         demo_page(exercise, exercises, site)
+        for label, _ in situations(exercise, "What changes?"):
+            demo_page(exercise, exercises, site, label)
     about_page(project_docs, site)
     not_found_page(site)
     shutil.copytree(SITE_DIR / "assets", out / "assets")

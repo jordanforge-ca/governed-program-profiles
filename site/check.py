@@ -4,10 +4,11 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+import html
 import re
 import sys
 
-from build import PASTE_LIMIT, ROOT, discover, discover_journeys, discover_exercises
+from build import PASTE_LIMIT, ROOT, change_url, discover, discover_journeys, discover_exercises, situations
 
 
 class Page(HTMLParser):
@@ -24,7 +25,7 @@ class Page(HTMLParser):
             self.ids.append(a["id"])
         if tag in ("a", "link") and "href" in a:
             self.links.append(a["href"])
-        if tag == "script" and "src" in a:
+        if tag in ("script", "img") and "src" in a:
             self.links.append(a["src"])
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical = a["href"]
@@ -61,8 +62,10 @@ def check(root):
     active = [j for j in journeys if j.has_demo]
     assert len(active) == 1
     demo = active[0]
-    for exercise in discover_exercises(demo, profiles):
-        folder = root / exercise.url
+    cases = [(exercise, change) for exercise in discover_exercises(demo, profiles)
+             for change in [""] + [label for label, _ in situations(exercise, "What changes?")]]
+    for exercise, change in cases:
+        folder = root / change_url(exercise, change)
         bundle = (folder / "fallback-prompt.txt").read_text(encoding="utf-8")
         short = (folder / "demo-prompt.txt").read_text(encoding="utf-8")
         expected = [d for p in exercise.profiles for d in p.docs if d.source.stem in ("profile", "sources")]
@@ -76,9 +79,15 @@ def check(root):
             if p not in exercise.profiles:
                 assert p.url not in short
         for prompt in (short, bundle):
+            for label, answer in situations(exercise, "What changes?"):
+                assert (label in prompt) == (label == change), (folder, label)
+                assert answer not in prompt
             assert not re.search(r"XP[0-9]{2}|evaluation-(questions|protocol)|## What changes", prompt)
         demo_path = folder / "index.html"
         content = demo_path.read_text(encoding="utf-8")
+        for ident, prompt in (("full-prompt", bundle), ("short-prompt", short)):
+            manual = re.search(rf'<pre [^>]*id="{ident}"[^>]*>(.*?)</pre>', content, re.S)
+            assert manual and html.unescape(manual[1]) == prompt, folder
         downloads = [link for link in pages[demo_path].links if link.startswith("part-")]
         ranges = re.findall(r'data-part="(\d+)" data-start="(\d+)" data-end="(\d+)"', content)
         offset = 0

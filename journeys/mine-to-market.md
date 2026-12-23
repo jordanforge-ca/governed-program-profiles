@@ -37,7 +37,7 @@ Both exercises use Example Copper Corp., a fictional company. Try a change yours
 ### Water and crossings
 
 - **Our camp grows from 12 to 24 people:** Revisit camp water separately from drilling. The camp no longer fits the 20-person limit (REL-05). Ask FrontCounter BC about a short-term use approval for the camp (WU-F01). Check the drilling exemption separately against the permit and source (WU-A02, WU-C01).
-- **We move the intake:** Confirm the point and changed works with provincial staff (WU-F04). Ask a habitat specialist to review the new footprint. Compare revised drawings with FH-I02 and ask what fish evidence is missing (FH-I03). A permit map alone cannot answer that question.
+- **We move the intake:** Confirm the point and changed works with provincial staff (WU-F04). Ask a habitat specialist to review the new footprint. Compare revised drawings with the federal requirements and ask what fish evidence is missing (FH-I02, FH-I03). A permit map alone cannot answer that question.
 - **The crossing was on our exploration application:** Check the drawing. The exploration application can count as notice of that change (WU-C04). Confirm receipt and terms with the habitat officer (WU-SC02). Check the issued permit, Code and federal effects before relying on that route (FH-A01).
 - **We add a crossing after filing:** Mark the new location. Ask the mines office about revised plans and tier (NOW-I12, NOW-C02). Confirm notice or approval with water staff (WU-A03, WU-F03). Keep the fish review open.
 - **An engineer requires a water application:** Confirm the statutory direction and affected use. Set aside that exemption (WU-C03). Call FrontCounter BC about the application (WU-CH01).

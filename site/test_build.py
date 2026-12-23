@@ -157,3 +157,52 @@ profile_ids: {ids}
                 answer, = [a for q, a in build.situations(exercise, "What changes?") if q.startswith(prefix)]
                 self.assertIn(action, answer)
                 self.assertIn(ref, answer)
+
+    def test_updates_recompose_handoffs_without_coaching_assistant(self):
+        profiles, _ = build.discover()
+        for profile in profiles:
+            doc = profile.main
+            body, toc, _ = build.render_markdown(doc.body_md)
+            _, doc.ids = build.add_anchors(body, toc)
+        journey, = (j for j in build.discover_journeys(profiles) if j.has_demo)
+        drilling, planning = build.discover_exercises(journey, profiles)
+        site = build.Site(Path("."), "https://example.org/research/")
+        # Compare the local destination rows and outgoing user input. No model is scored here.
+        for exercise, cases in (
+            (drilling, [
+                ("The simulated registry agrees", ["MT-O02", "NOW-I05"]),  # XP02
+                ("The simulated registry names", ["NOW-I14", "MT-F05"]),  # XP03
+                ("A suspension", ["FH-K01", "FH-V01"]),  # XP12
+                ("Our consultant", ["NOW-I02", "MT-I06", "WU-I01"]),  # XP13
+                ("We only want", ["MT-F02", "MT-CH02"]),  # XP13
+                ("The crossing was", ["WU-C04", "WU-SC02", "FH-A01"]),  # XP20
+                ("We add a crossing", ["NOW-I12", "NOW-C02", "WU-A03", "WU-F03"]),
+            ]),
+            (planning, [
+                ("We have a survey", ["FH-I03", "IA-I03", "IA-I04"]),  # XP16
+                ("The larger number", ["IA-A02"]),  # XP23
+            ]),
+        ):
+            short, full = build.build_prompts(exercise, site)
+            for prefix, expected in cases:
+                with self.subTest(change=prefix):
+                    label, = [q for q, _ in build.situations(exercise, "What changes?") if q.startswith(prefix)]
+                    choices, handoff = build.compare_changes(exercise, label)
+                    self.assertEqual(choices.count('aria-current="page"'), 1)
+                    for row in expected:
+                        origin, = [p for p in exercise.profiles if row in p.main.ids]
+                        self.assertIn(f'{origin.url}#{row}"', handoff)
+                    updated, bundle = build.build_prompts(exercise, site, label)
+                    intro, records = bundle.split("===== BEGIN ", 1)
+                    self.assertEqual(records, full.split("===== BEGIN ", 1)[1])
+                    addition = updated.removeprefix(short.rstrip())
+                    self.assertIn(label, addition)
+                    self.assertIn(addition, intro)
+                    self.assertNotRegex(addition, build.ID_RE)
+                    self.assertNotIn("XP", bundle.split("===== BEGIN ", 1)[0])
+            self.assertEqual(build.build_prompts(exercise, site), (short, full))
+
+    def test_changes_cannot_overwrite_each_other(self):
+        exercise = build.Exercise("demo/", {}, "## What changes?\n- **One:** A\n- **One!:** B", [])
+        with self.assertRaisesRegex(SystemExit, "Duplicate change"):
+            build.compare_changes(exercise)
