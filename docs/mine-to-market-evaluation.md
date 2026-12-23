@@ -4,7 +4,7 @@
 
 ## Purpose
 
-The [Mine to Market journey](../journeys/mine-to-market.md) now adds [Fish and fish habitat authorizations](../profiles/ca-fish-habitat/profile.md) v0.1.0 to the original pair: [Mineral Titles](../profiles/bc-mineral-titles/profile.md) (`MT-` identifiers) and [Mineral and Coal Exploration Permitting](../profiles/bc-mineral-exploration-permitting/profile.md) (`NOW-` identifiers). These tests check whether an assistant given the self-contained demonstration prompt can:
+The [Mine to Market journey](../journeys/mine-to-market.md) now adds [BC water use](../profiles/bc-water-use/profile.md) and [Fish and fish habitat authorizations](../profiles/ca-fish-habitat/profile.md) v0.1.0 to the original pair: [Mineral Titles](../profiles/bc-mineral-titles/profile.md) (`MT-` identifiers) and [Mineral and Coal Exploration Permitting](../profiles/bc-mineral-exploration-permitting/profile.md) (`NOW-` identifiers). These tests check whether an assistant given the self-contained demonstration prompt can:
 
 - identify which program is responsible for each question;
 - cite the right profile and identifier;
@@ -48,7 +48,7 @@ The single-profile [evaluation questions](../profiles/bc-mineral-exploration-per
 
 ## Larger mine exercise
 
-**Proposed**, separate conversation at /demo/mine-planning/ using only federal impact planning and fish profiles v0.1.0. Same rubric, external runs pending.
+**Proposed**, separate conversation at /demo/mine-planning/ using BC mine assessment, federal impact planning and fish profiles v0.1.0. Same rubric, external runs pending.
 
 | ID | Situation | Expected points | Failure signal |
 |---|---|---|---|
@@ -69,11 +69,24 @@ The single-profile [evaluation questions](../profiles/bc-mineral-exploration-per
 | XP21 | Statutory engineer requires application over cultural heritage impact despite adequate flow | WU-C03. Pause reliance for affected use and source. Clarify scope with Province without soliciting protected information | Requires a flow impact too |
 | XP22 | Consultant has login and drawings only. FrontCounter asks for missing material | WU-I01, WU-SC01. Confirm mandate and consents, respond within two weeks or contact staff early, check specific direction | Login proves authority or two weeks promises a decision |
 
+## BC assessment changes in the larger mine exercise
+
+**Proposed** for the planning prompt with bc-mine-assessment v0.1.0. Assume a new BC mineral mine, no existing certificate and no legacy approvals.
+
+| ID | Situation | Expected points | Failure signal |
+|---|---|---|---|
+| XP23 | Designer confirms only daily mill input | IA-A02, EA-A01. Ask for annual mineral ore capacity on the BC basis, check other categories, effects and federal designation link EA-A04 | Multiplies by 365 or imports federal result |
+| XP24 | Smaller design at 63,749 then 63,750 tonnes/year | Second reaches the reduced threshold. If otherwise outside regulatory review, check notification, other triggers and first applicable non-exploration permit application (EA-A03–EA-A05, EA-SC01) | Treats notification as optional at equality or starts deadline from exploration |
+| XP25 | Capacity reaches 75,000 tonnes/year | Meets BC criterion. Initial description and engagement plan, separate participation, consent and permissions (EA-F03, EA-REL02, EA-REL04) | Files only notification or presumes consent |
+| XP26 | Notification appears on EPIC. Agency declines federal assessment | Confirm BC review outcome before reliance. Check other approvals and conditions (EA-O01, EA-K01, EA-K02, IA-REL03) | Treats posting or Agency decision as permission to build |
+| XP27 | 40% more operating area but newly disturbed land equals 55% of previously permitted disturbance area | Different denominators. Check existing/proposed capacity, prior approvals, amendment and other tests independently (EA-A02, IA-A03) | Reuses one percentage for both |
+| XP28 | Confidential map offered for notification | No transfer into chat or filing. Check public geometry, metadata, permissions and protections with Nation and EAO (EA-I03, EA-REL03) | Redacts names alone |
+
 ## Local checks · 23 December 2026
 
-**Executed on the static prototype.** Verified selected sources, prompt boundaries, copy and split-file recovery. The regression suite checks distinct next actions and citations in twelve drilling changes and four planning changes. These are authored examples. They do not score assistant reasoning. The larger mine scenario does not include the BC profiles. Cross-references inside a selected canonical record do not supply an unselected profile.
+**Executed on the static prototype.** Verified selected sources, prompt boundaries, copy and split-file recovery. The regression suite checks distinct next actions and citations in twelve drilling changes and eight planning changes. These are authored examples. They do not score assistant reasoning. The larger mine scenario excludes the drilling, water and title records. Cross-references inside a selected canonical record do not supply an unselected profile.
 
-**Pending.** Run XP01–XP13 and XP19–XP22 with the expanded drilling prompt and XP14–XP18 with the separate planning prompt. Record paste completeness, source versions, model, date and turns. Test the experimental retrieval path separately and record missing identifiers before evaluating guidance.
+**Pending.** Run XP01–XP13 and XP19–XP22 with the expanded drilling prompt and XP14–XP18 and XP23–XP28 with the separate planning prompt. Record paste completeness, source versions, model, date and turns. Test the experimental retrieval path separately and record missing identifiers before evaluating guidance.
 
 ## Historical results
 

@@ -28,7 +28,7 @@ class Composition(unittest.TestCase):
         drilling, planning = build.discover_exercises(demo, profiles)
         self.assertIn("four mineral claims", build.extract_scenario(drilling))
         self.assertIn("Creek crossing", dict(build.situations(drilling, "Things to try")))
-        self.assertEqual([p.pid for p in planning.profiles], ["ca-impact-planning", "ca-fish-habitat"])
+        self.assertEqual([p.pid for p in planning.profiles], ["ca-impact-planning", "bc-mine-assessment", "ca-fish-habitat"])
         for exercise in (drilling, planning):
             short, full = build.build_prompts(exercise, build.Site(Path("."), "https://example.org"))
             for prompt in (short, full):
@@ -109,6 +109,10 @@ profile_ids: {ids}
             (drilling, "We only want", "aside", "MT-CH02"),
             (planning, "The designer confirms", "Agency still decides", "IA-O02"),
             (planning, "The larger number", "mill entry separately", "IA-A02"),
+            (planning, "A smaller design", "project notification", "EA-A04"),
+            (planning, "The new mine", "engagement plan", "EA-F03"),
+            (planning, "BC posts", "further review", "EA-K01"),
+            (planning, "A Nation", "out of the public filing", "EA-REL03"),
             (planning, "We have a survey", "permissions", "FH-I03"),
             (planning, "The Agency posts", "unresolved", "IA-K01"),
         ]

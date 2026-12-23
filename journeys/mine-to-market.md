@@ -16,7 +16,7 @@ cases: mine-planning
 
 **Get ready to drill.** A junior explorer wants to start in June. Check who holds the ground. Then move the creek intake. Can the team use its original map, and who can judge whether the crossing will affect fish?
 
-**Explore a larger mine.** In a different future, a designer changes a capacity estimate. See why it matters which figure describes the mine and which describes the mill. Try reusing the earlier habitat survey for a much larger area.
+**Explore a larger mine.** In a different future, a designer changes a capacity estimate. Compare the mine’s annual capacity with daily figures for the mine and mill. What changes for BC and Canada? Try reusing the earlier habitat survey for a much larger area.
 
 Both exercises use Example Copper Corp., a fictional company. Try a change yourself, with a person or with an AI assistant. No records are checked. A registry, a permitting authority and an assessment agency answer different questions. Indigenous Nations determine their own views and participation.
 

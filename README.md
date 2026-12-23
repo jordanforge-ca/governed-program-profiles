@@ -22,7 +22,7 @@ Organizations retain their own systems, authority and decisions. The research te
 
 Journeys express a person's or business's objective; profiles are independent reusable building blocks. See the [journey source records](journeys/) and the [learning experience design](docs/learning-experience.md).
 
-- **Mine to Market — economic growth.** The initial fictional junior copper explorer wants to start exploratory drilling. The drilling exercise combines Mineral Titles, Notice of Work permitting and a conditional federal fish and habitat question. A separate design exercise pairs fish evidence with federal impact planning. Construction, operation and international sales remain future work.
+- **Mine to Market — economic growth.** The initial fictional junior copper explorer wants to start exploratory drilling. The drilling exercise combines Mineral Titles, Notice of Work permitting, BC water use and a conditional federal fish and habitat question. A separate design exercise compares BC and federal assessment entry and revisits the fish evidence. Construction, operation and international sales remain future work.
 - **Secondary Suite — housing supply.** A future illustration of legal rental-suite development; no demonstration built.
 - **Aging at Home — independent living.** A future illustration of helping people remain safely at home with support; no demonstration built.
 
@@ -69,6 +69,7 @@ A second profile, revised after design review (issue 7, PR 8), tests composition
 Additional research prototypes await review. They use dated legislation and public guidance. See each register for the provisions checked and limits.
 
 - [Short-term water use and stream changes](profiles/bc-water-use/profile.md) v0.1.0 · [sources](profiles/bc-water-use/sources.md) · [questions](profiles/bc-water-use/open-questions.md)
+- [BC environmental assessment entry for mineral mines](profiles/bc-mine-assessment/profile.md) v0.1.0 · [sources](profiles/bc-mine-assessment/sources.md) · [questions](profiles/bc-mine-assessment/open-questions.md)
 - [Fish and fish habitat authorizations](profiles/ca-fish-habitat/profile.md) v0.1.0 · [sources](profiles/ca-fish-habitat/sources.md) · [questions](profiles/ca-fish-habitat/open-questions.md)
 - [Federal impact assessment planning for metal mines](profiles/ca-impact-planning/profile.md) v0.1.0 · [sources](profiles/ca-impact-planning/sources.md) · [questions](profiles/ca-impact-planning/open-questions.md)
 

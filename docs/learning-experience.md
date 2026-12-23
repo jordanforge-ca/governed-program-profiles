@@ -24,7 +24,7 @@ Secondary Suite and Aging at Home remain visible as future journey illustrations
 | Experience | Purpose |
 |---|---|
 | Home | Lead with the ambition, economic proposition and simple mental model. Provide immediate paths to the prototype profile and AI journey. |
-| Journeys | Real-world objectives. Mine to Market is the active illustration (drilling preparation and an alternative federal planning exercise); Secondary Suite and Aging at Home are future illustrations with no working demonstrations. |
+| Journeys | Real-world objectives. Mine to Market is the active illustration (drilling preparation and an alternative BC and federal planning exercise); Secondary Suite and Aging at Home are future illustrations with no working demonstrations. |
 | Program Profiles | Independent, reusable descriptions, browsable without following a journey. Profiles are authoritative only if published and governed by the accountable organization; this repository publishes prototype examples. |
 | Demonstration | An executive can copy a self-contained prompt and paste it into their preferred AI conversation. Concise questions, progressive disclosure, honest uncertainty, assistance and human alternatives. |
 | About and supporting documents | Governance, sources, evaluation, future capabilities and technical details, available through progressive disclosure. |

@@ -675,7 +675,7 @@ class Journey:
 
     @property
     def label(self) -> str:
-        return "Prototype · drilling and federal planning" if self.has_demo else "Future illustration · no demonstration yet"
+        return "Prototype · drilling and mine planning" if self.has_demo else "Future illustration · no demonstration yet"
 
 
 def select_profiles(meta: dict[str, str], profiles: list[Profile], path: Path) -> list[Profile]:
