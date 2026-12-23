@@ -14,13 +14,13 @@ next: Compare the holder, good-to dates and boundaries with the planned sites.
 cases: mine-planning
 ---
 
-A producer must coordinate with Indigenous Nations, regulators, registries, professionals, suppliers, independent reviewers and buyers. Each organization has its own responsibilities and may need different evidence. The wider ambition is to help the producer get from exploration to international markets with less unnecessary coordination.
+**Get ready to drill.** A junior explorer wants to start in June. Check who holds the ground. Then move the creek intake. Can the team use its original map, and who can judge whether the crossing will affect fish?
 
-**The current demonstration starts smaller:** a fictional junior copper exploration company wants to be authorized to begin diamond drilling. Start by checking who holds the ground. Then compare the work with the area covered by any permit. The registry records title. The provincial permitting authority decides on mechanized work.
+**Explore a larger mine.** In a different future, a designer changes a capacity estimate. See why it matters which figure describes the mine and which describes the mill. Try reusing the earlier habitat survey for a much larger area.
 
-**Change the plan.** Move the creek intake and add a crossing. Can the team reuse its map? The federal fish and habitat profile helps identify which details are missing and when to seek help. The change alone cannot tell us whether a federal authorization is required.
+Both exercises use Example Copper Corp., a fictional company. Try a change yourself, with a person or with an AI assistant. No records are checked. A registry, a permitting authority and an assessment agency answer different questions. Indigenous Nations determine their own views and participation.
 
-Trusted exchange of evidence between the programs, such as a direct tenure lookup, is a proposed next capability, not a feature demonstrated today.
+**Where this stops.** Building and operating a mine, demonstrating responsible production and selling internationally remain future work. A professional, a supplier or a buyer could each add a service without controlling the whole journey.
 
 ## Demonstration scenario (fictional)
 
@@ -33,6 +33,10 @@ Trusted exchange of evidence between the programs, such as a direct tenure looku
 - **The simulated registry names another holder:** Pause the ownership claim. Ask about owner authorization (NOW-I14) or transfer eligibility (MT-F05). Confirm co-holder requirements with the program.
 - **Our camp grows from 12 to 24 people:** Revisit camp water separately from drilling. The camp no longer fits the 20-person limit (REL-05). Even at 12, check the actual permit, source and restrictions with provincial staff.
 - **We move the intake:** Recheck the plans with provincial staff and a habitat specialist. Compare revised drawings with FH-I02 and ask what fish evidence is missing (FH-I03). A permit map alone cannot answer that question.
+- **Our consultant can only prepare drawings:** Keep submission with an authorized person. Confirm current agency requirements with the permitting office (NOW-I02, NOW-CH02). Do not assume the same mandate applies elsewhere (MT-I06).
+- **We receive a request for missing federal drawings:** Supply the identified gaps and confirm receipt. Allow for a fresh adequacy period (FH-SC01). Acknowledgement alone cannot settle a start date.
+- **A suspension conflicts with our saved authorization:** Pause reliance on affected work. Check dates and scope with the issuer and ask about reinstatement (FH-K01, FH-V01). A genuine old copy can be out of date.
+- **We only want to check title today:** Put the drilling application aside. Look up the titles by number or location, or ask Mineral Titles for help (MT-F02, MT-CH02). Permit and water questions remain open.
 
 ## Things to try
 

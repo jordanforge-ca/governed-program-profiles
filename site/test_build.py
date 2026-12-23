@@ -73,3 +73,41 @@ profile_ids: {ids}
                     self.assertIn(f"profiles/{selected}/", prompt)
                     self.assertNotIn(excluded, prompt)
                     self.assertNotIn("SECRET ANSWER", prompt)
+
+    def test_overview_fails_on_stale_version_or_reference(self):
+        profiles, _ = build.discover()
+        prof = profiles[0]
+        with tempfile.TemporaryDirectory() as temp, patch.object(build, "SITE_DIR", Path(temp)):
+            path = Path(temp) / "overviews" / f"{prof.pid}.md"
+            path.parent.mkdir()
+            for version, reason in (("unreviewed", "outdated overview"),
+                                    (prof.meta["profile_version"], "missing reference")):
+                path.write_text(f"---\nprofile_version: {version}\n---\n- **Ask?** Check. ZZ-I99\n")
+                with self.assertRaisesRegex(SystemExit, reason):
+                    build.prepare_overview(prof)
+
+    def test_changed_facts_have_distinct_handoffs(self):
+        profiles, _ = build.discover()
+        demo, = (j for j in build.discover_journeys(profiles) if j.has_demo)
+        drilling, planning = build.discover_exercises(demo, profiles)
+        # These check the authored local exercise, never an assistant response.
+        cases = [
+            (drilling, "The CEO says", "registry", "MT-F02"),
+            (drilling, "The simulated registry agrees", "map", "NOW-I05"),
+            (drilling, "The simulated registry names", "owner authorization", "NOW-I14"),
+            (drilling, "Our camp grows", "separately", "REL-05"),
+            (drilling, "We move the intake", "specialist", "FH-I03"),
+            (drilling, "Our consultant", "authorized person", "NOW-I02"),
+            (drilling, "We receive", "fresh adequacy period", "FH-SC01"),
+            (drilling, "A suspension", "reinstatement", "FH-V01"),
+            (drilling, "We only want", "aside", "MT-CH02"),
+            (planning, "The designer confirms", "Agency still decides", "IA-O02"),
+            (planning, "The larger number", "mill entry separately", "IA-A02"),
+            (planning, "We have a survey", "permissions", "FH-I03"),
+            (planning, "The Agency posts", "unresolved", "IA-K01"),
+        ]
+        for exercise, prefix, action, ref in cases:
+            with self.subTest(change=prefix):
+                answer, = [a for q, a in build.situations(exercise, "What changes?") if q.startswith(prefix)]
+                self.assertIn(action, answer)
+                self.assertIn(ref, answer)

@@ -179,6 +179,8 @@ class Profile:
     meta: dict[str, str]
     main: Doc
     docs: list[Doc] = field(default_factory=list)
+    overview: str = ""
+    offer: str = ""
 
     @property
     def url(self) -> str:
@@ -255,7 +257,7 @@ def wrap_tables(body: str) -> str:
                        f"<table>{m.group(2)}</table></div>")
         pos = m.end()
     out.append(body[pos:])
-    return "".join(out)
+    return "".join(out).replace("<th>", '<th scope="col">')
 
 
 def rewrite_links(doc: Doc, body: str, md_index: dict[str, Doc]) -> str:
@@ -344,8 +346,8 @@ class Site:
              breadcrumbs: list[tuple[str, str]] | None = None, wide: bool = False) -> None:
         r = lambda dest: rel_url(url, dest)  # noqa: E731
         nav_items = [("", "Home", "home"), ("journeys/", "Journeys", "journeys"),
-                     ("profiles/", "Program Profiles", "profiles"),
-                     ("demo/", "Try the demonstration", "demo"), ("about/", "About", "about")]
+                     ("profiles/", "Profiles", "profiles"),
+                     ("demo/", "Try it", "demo"), ("about/", "About", "about")]
         nav = "".join(
             f'<li><a href="{r(u)}"{" aria-current=\"page\"" if s == section else ""}>{esc(label)}</a></li>'
             for u, label, s in nav_items)
@@ -447,14 +449,14 @@ def meta_panel(doc: Doc, site: Site, md_index: dict[str, Doc]) -> str:
 
 def side_nav(doc: Doc) -> str:
     toc = "".join(f'<li><a href="#{esc(i)}">{n}</a></li>' for i, n in doc.toc)
-    toc_html = f'<div class="side-toc-block"><h2 class="side-h">On this page</h2><ol class="side-toc">{toc}</ol></div>' if toc else ""
+    toc_html = f'<div class="side-toc-block"><p class="side-h">On this page</p><ol class="side-toc">{toc}</ol></div>' if toc else ""
     docs_html = ""
     if doc.profile:
         items = []
         for d in doc.profile.docs:
             cur = ' aria-current="page"' if d is doc else ""
             items.append(f'<li><a href="{esc(rel_url(doc.url, d.url))}"{cur}>{esc(doc_label(d))}</a></li>')
-        docs_html = f'<h2 class="side-h">Profile documents</h2><ul class="side-docs">{"".join(items)}</ul>'
+        docs_html = f'<p class="side-h">Profile documents</p><ul class="side-docs">{"".join(items)}</ul>'
     return f'<nav class="side" aria-label="Document navigation">{docs_html}{toc_html}</nav>'
 
 
@@ -478,6 +480,12 @@ def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc]) -> None:
                "doc": "Project document"}[doc.kind]
     version = doc.meta.get("profile_version") or doc.meta.get("companion_version")
     version_html = f'<p class="doc-version">Version <strong>{esc(version)}</strong></p>' if version else ""
+    text = f'<div class="prose">{doc.html}</div>'
+    overview = ""
+    if doc.kind == "profile" and doc.profile and doc.profile.overview:
+        overview = doc.profile.overview
+        text = f'<details class="full-record"><summary>Full profile · authority, evidence and obligations</summary>{text}</details>'
+    raw = esc(rel_url(doc.url, doc.raw_url))
     body = f"""
 <div class="doc-layout">
   {side_nav(doc)}
@@ -487,11 +495,11 @@ def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc]) -> None:
       <h1>{doc.title}</h1>
       {version_html}
     </header>
-    {meta_panel(doc, site, md_index)}
+    {overview}
+    <p class="small"><a href="{raw}">Read canonical Markdown</a></p>
+    <details><summary>Publication record and sources</summary>{meta_panel(doc, site, md_index)}</details>
     {mobile_toc(doc)}
-    <div class="prose">
-{doc.html}
-    </div>
+    {text}
   </article>
 </div>"""
     desc = f"{re.sub(r'<[^>]+>', '', doc.title)}. Research by Jordan Forge using public material."
@@ -499,34 +507,40 @@ def doc_page(doc: Doc, site: Site, md_index: dict[str, Doc]) -> None:
               "profiles" if doc.profile else "about", crumbs, wide=True)
 
 
-def count_ids(prof: Profile, pattern: str) -> int:
-    rx = re.compile(pattern)
-    return sum(1 for d in prof.docs for i in d.ids if rx.match(i))
-
-
-def profile_stats(prof: Profile) -> list[tuple[int, str]]:
-    return [
-        (count_ids(prof, r"^[A-Z]+-F\d\d$"), "public functions"),
-        (count_ids(prof, r"^[A-Z]+-I\d\d$"), "inputs and evidence"),
-        (count_ids(prof, r"^REL-\d\d$"), "related authorities"),
-        (count_ids(prof, r"^S\d\d$"), "cited public sources"),
-        (count_ids(prof, r"^Q\d\d$"), "open questions"),
-    ]
+def prepare_overview(prof: Profile) -> None:
+    """Optional plain-language guide, reviewed against one version and its row IDs."""
+    path = SITE_DIR / "overviews" / f"{prof.pid}.md"
+    if not path.exists():
+        return
+    meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
+    if meta.get("profile_version") != prof.meta["profile_version"]:
+        raise SystemExit(f"Review outdated overview: {path}")
+    rows = []
+    for line in body.strip().splitlines():
+        match = re.fullmatch(r"- \*\*(.+?)\*\* (.+?) ((?:" + ID_RE + r" *)+)", line)
+        if not match:
+            raise SystemExit(f"Expected a question, answer and references: {path}: {line}")
+        label, answer, refs = match.groups()
+        if not rows:
+            prof.offer = answer
+        links = []
+        for ident in refs.split():
+            if ident not in prof.main.ids:
+                raise SystemExit(f"Review missing reference {ident}: {path}")
+            links.append(f'<a class="idref" href="#{ident}">{ident}</a>')
+        rows.append(f'<div><dt>{esc(label)}</dt><dd>{esc(answer)} '
+                    f'<span class="refs">{" ".join(links)}</span></dd></div>')
+    prof.overview = f'<dl class="overview">{"".join(rows)}</dl>'
 
 
 def profile_card(prof: Profile, from_url: str) -> str:
     m = prof.meta
-    stats = "".join(f"<li><strong>{n}</strong> {esc(label)}</li>" for n, label in profile_stats(prof) if n)
+    offer = f"<p>{esc(prof.offer)}</p>" if prof.offer else ""
     return f"""
 <article class="card profile-card">
-  <p class="eyebrow"><span class="pill pill-warn">{esc(status_label(m.get('profile_status', 'prototype')))}</span> <span class="muted">Version {esc(m.get('profile_version', ''))} · {esc(m.get('jurisdiction', ''))}</span></p>
-  <h3><a href="{esc(rel_url(from_url, prof.url))}">{esc(m.get('title', prof.pid))}</a></h3>
-  <dl class="mini">
-    <div><dt>Accountable authority</dt><dd>{esc(m.get('accountable_authority', ''))}</dd></div>
-    <div><dt>Profile identifier</dt><dd><code>{esc(prof.pid)}</code></dd></div>
-    <div><dt>Sources checked</dt><dd>{esc(human_date(m.get('sources_checked', '')))}</dd></div>
-  </dl>
-  <ul class="stats">{stats}</ul>
+  <p class="eyebrow">{esc(m["jurisdiction"])} · {esc(status_label(m["profile_status"]))} {esc(m["profile_version"])}</p>
+  <h3><a href="{esc(rel_url(from_url, prof.url))}">{esc(m["title"])}</a></h3>
+  {offer}
 </article>"""
 
 
@@ -606,7 +620,7 @@ def compare_changes(exercise: Exercise) -> str:
             raise SystemExit(f"Unknown reference {ident} in {exercise.url}")
         return f'<a class="idref" href="{rel_url(exercise.url, references[ident])}">{ident}</a>'
 
-    return "".join(f'<details><summary>{esc(label)}</summary><p>{re.sub(ID_RE, link, esc(answer))}</p></details>'
+    return "".join(f'<details name="change"><summary>{esc(label)}</summary><p>{re.sub(rf"\b{ID_RE}\b", link, esc(answer))}</p></details>'
                    for label, answer in situations(exercise, "What changes?"))
 
 
@@ -661,7 +675,7 @@ class Journey:
 
     @property
     def label(self) -> str:
-        return "Prototype: exploration to drilling" if self.has_demo else "Future illustration · no demonstration yet"
+        return "Prototype · drilling and federal planning" if self.has_demo else "Future illustration · no demonstration yet"
 
 
 def select_profiles(meta: dict[str, str], profiles: list[Profile], path: Path) -> list[Profile]:
@@ -728,7 +742,7 @@ def journey_pages(journeys: list[Journey], site: Site, exercises: list[Exercise]
     body = f"""
 <header class="page-head">
   <h1>Journeys</h1>
-  <p class="lead">Different objectives and circumstances, one reusable pattern. Choose a journey to see how independent organizations and assistance could help people and businesses get the job done.</p>
+  <p class="lead">Choose a goal. Try two mining exercises or see what a homeowner or caregiver could reuse.</p>
 </header>
 <h2 class="visually-hidden">Illustrative journeys</h2>
 <div class="grid-3">{cards}</div>
@@ -736,11 +750,15 @@ def journey_pages(journeys: list[Journey], site: Site, exercises: list[Exercise]
     site.page(url, "Journeys", body, "Illustrative economic growth, housing supply and independent living journeys.", "journeys", [("", "Home")])
     for j in journeys:
         m = j.meta
-        cards = "".join(profile_card(p, j.url) for p in j.profiles)
+        selected = {p.pid: p for p in j.profiles}
+        if j.has_demo:
+            for exercise in exercises:
+                selected.update((p.pid, p) for p in exercise.profiles)
+        cards = "".join(profile_card(p, j.url) for p in selected.values())
         demo = "".join(f'<a class="button button-primary" href="{rel_url(j.url, e.url)}">{esc(e.meta["exercise"])}</a> '
                        for e in exercises if j.has_demo)
         overview = j.body.split("## Demonstration scenario")[0] if j.has_demo else j.body
-        profile_block = (f'<section class="section-tight"><h2>Profiles for the first exercise</h2><div class="card-grid">{cards}</div></section>'
+        profile_block = (f'<section class="section-tight"><h2>Profiles in this journey</h2><div class="card-grid">{cards}</div></section>'
                          if cards else '<p class="small muted">No program profiles have been selected for this illustration.</p>')
         body = f"""
 <header class="page-head">
@@ -748,7 +766,7 @@ def journey_pages(journeys: list[Journey], site: Site, exercises: list[Exercise]
   <h1>{esc(m['title'])}</h1>
   <p class="lead">“{esc(m['goal'])}”</p>
   <p class="small muted">{esc(j.label)}</p>
-  {demo}
+  <div class="prompt-actions">{demo}</div>
 </header>
 <div class="prose">{markdown.markdown(overview)}</div>
 {profile_block}
@@ -759,15 +777,10 @@ def journey_pages(journeys: list[Journey], site: Site, exercises: list[Exercise]
         site.write(raw, j.source.read_text(encoding="utf-8"))
 
 
-def home_page(profiles: list[Profile], site: Site, journeys: list[Journey], demo: Journey) -> None:
-    lead = demo.profiles[0]
+def home_page(site: Site, journeys: list[Journey], demo: Journey) -> None:
     body = load_template("home.html").substitute(
-        profile_url=rel_url("", lead.url),
-        now_url=rel_url("", next(p for p in demo.profiles if p.pid == "bc-mineral-exploration-permitting").url),
-        titles_url=rel_url("", next(p for p in demo.profiles if p.pid == "bc-mineral-titles").url),
         mine_url=rel_url("", demo.url),
         journey_cards="".join(journey_card(j, "") for j in journeys),
-        cards="".join(profile_card(p, "") for p in profiles),
     )
     site.page("", "The Economics of Coordination · Governed Program Profiles", body,
               "Independent Jordan Forge research: start with mining, build reusable trusted digital infrastructure for the whole economy.",
@@ -796,7 +809,7 @@ def not_found_page(site: Site) -> None:
     (site.out / "404.html").write_text(layout, encoding="utf-8")
 
 
-def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site) -> None:
+def machine_files(profiles: list[Profile], project_docs: list[Doc], site: Site, exercises: list[Exercise]) -> None:
     catalogue = {
         "publisher": "Jordan Forge (research project)",
         "generated": site.build_date,
@@ -859,9 +872,15 @@ def main() -> int:
     for d in all_docs:
         body, d.toc, d.title = render_markdown(d.body_md)
         body, d.ids = add_anchors(body, d.toc)
+        scope = registry.setdefault(d.scope, {})
         for ident in d.ids:
-            registry.setdefault(d.scope, {}).setdefault(ident, f"{d.url}#{ident}")
+            if ident in scope:
+                raise SystemExit(f"Duplicate identifier {ident} in {d.scope}")
+            scope[ident] = f"{d.url}#{ident}"
         d.html = body
+
+    for prof in profiles:
+        prepare_overview(prof)
 
     # Pass 2: cross-link and write.
     for d in all_docs:
@@ -881,7 +900,7 @@ def main() -> int:
     # A journey explicitly selects its profiles. New unrelated profiles do not
     # silently enter the mining scenario or inflate its self-contained prompt.
     exercises = discover_exercises(demo, profiles)
-    home_page(profiles, site, journeys, demo)
+    home_page(site, journeys, demo)
     journey_pages(journeys, site, exercises)
     catalogue_page(profiles, site)
     for exercise in exercises:
@@ -889,7 +908,7 @@ def main() -> int:
     about_page(project_docs, site)
     not_found_page(site)
     shutil.copytree(SITE_DIR / "assets", out / "assets")
-    machine_files(profiles, project_docs, site)
+    machine_files(profiles, project_docs, site, exercises)
 
     print(f"Built {len(site.pages)} pages from {len(all_docs)} Markdown files into {out}")
     return 0

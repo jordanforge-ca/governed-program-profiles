@@ -3,19 +3,20 @@
   <nav class="choices" aria-label="Choose a fictional scenario">$switches</nav>
   <h1>$title</h1>
   <p class="lead">You lead Example Copper Corp. <strong>$objective</strong></p>
+  <p><a href="#fallback-h">Go straight to the AI prompt</a></p>
   <details><summary>Read the fictional brief</summary><p>$scenario</p></details>
 </header>
 
 <section class="exercise section-tight" aria-labelledby="try-h">
   <h2 id="try-h">What changes your next step?</h2>
   <p><strong>So far</strong> · $progress<br><strong>Next</strong> · $next_step</p>
-  <p>Try a change on your own or with someone you trust. Each starts from the same brief.</p>
+  <p>Choose one change on your own or with a trusted person. Each starts from the same brief.</p>
   $changes
 </section>
 
 <section class="section-tight primary-demo" aria-labelledby="fallback-h">
   <h2 id="fallback-h">Try the conversation with AI</h2>
-  <p>Paste the complete prompt into a fresh conversation with your preferred assistant. It includes the selected profiles and sources. Use only fictional details.</p>
+  <p>Paste the complete starting brief and prompt into a fresh conversation with your preferred assistant. It includes the selected profiles and sources. Use only fictional details.</p>
   <div class="prompt-actions">
     <button type="button" class="button button-primary js-only" data-copy="full-prompt">Copy demonstration prompt</button>
     <a href="fallback-prompt.txt" download>Download text</a>
