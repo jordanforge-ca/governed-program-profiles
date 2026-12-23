@@ -241,6 +241,11 @@ main:focus { outline: none; }
 .prompt-long { max-height: 32rem; overflow: auto; }
 .prompt:focus-visible { outline-color: var(--copper-light); }
 .copy-status { min-height: 1.5em; font-size: .92rem; color: var(--existing); font-weight: 600; margin: 0; }
+.paste-parts { padding-left: 1.6rem; font-size: .9rem; }
+.part { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding-block: .65rem; }
+.paste-parts li + li { border-top: 1px solid var(--line); }
+.part span { min-width: 0; }
+.part button { font-size: .9rem; min-width: 8rem; }
 .prompt-details summary { cursor: pointer; font-weight: 600; color: var(--link); padding: .4rem 0; }
 .try-list { padding-left: 1.2rem; }
 .try-list li { margin-bottom: .45rem; }

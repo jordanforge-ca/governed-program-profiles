@@ -7,7 +7,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 import re
 import sys
 
-from build import ROOT, discover, discover_journeys, discover_exercises
+from build import PASTE_LIMIT, ROOT, discover, discover_journeys, discover_exercises
 
 
 class Page(HTMLParser):
@@ -77,10 +77,18 @@ def check(root):
                 assert p.url not in short
         for prompt in (short, bundle):
             assert not re.search(r"XP[0-9]{2}|evaluation-(questions|protocol)|## What changes", prompt)
-        assert "".join((folder / f"part-{i}.txt").read_text(encoding="utf-8")
-                       for i in range(1, len(expected) + 2)) == bundle
         demo_path = folder / "index.html"
         content = demo_path.read_text(encoding="utf-8")
+        downloads = [link for link in pages[demo_path].links if link.startswith("part-")]
+        ranges = re.findall(r'data-part="(\d+)" data-start="(\d+)" data-end="(\d+)"', content)
+        offset = 0
+        for i, (name, bounds) in enumerate(zip(downloads, ranges, strict=True), 1):
+            part = (folder / name).read_text(encoding="utf-8")
+            assert name == f"part-{i}.txt" and 0 < len(part) <= PASTE_LIMIT
+            assert tuple(map(int, bounds)) == (i, offset, offset + len(part))
+            assert bundle[offset:offset + len(part)] == part
+            offset += len(part)
+        assert offset == len(bundle)
         assert content.index('data-copy="full-prompt"') < content.index('data-copy="short-prompt"')
         assert {"full-prompt", "short-prompt"}.issubset(pages[demo_path].ids)
     for p in profiles:

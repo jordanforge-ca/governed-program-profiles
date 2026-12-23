@@ -28,16 +28,27 @@ Both exercises use Example Copper Corp., a fictional company. Try a change yours
 
 ## What changes?
 
+### Who holds the claims?
+
 - **The CEO says all four claims are ours:** Treat this as a lead. Check the current registry record (MT-F02) before relying on it. A person can help through MT-CH02.
 - **The simulated registry agrees:** Use the confirmed details to prepare the title list and map (MT-O02 → NOW-I05). Check the dates again before relying on them. The drilling decision is still open.
 - **The simulated registry names another holder:** Pause the ownership claim. Ask about owner authorization (NOW-I14) or transfer eligibility (MT-F05). Confirm co-holder requirements with the program.
+
+### Water and crossings
+
 - **Our camp grows from 12 to 24 people:** Revisit camp water separately from drilling. The camp no longer fits the 20-person limit (REL-05). Ask FrontCounter BC about a short-term use approval for the camp (WU-F01). Check the drilling exemption separately against the permit and source (WU-A02, WU-C01).
 - **We move the intake:** Confirm the point and changed works with provincial staff (WU-F04). Ask a habitat specialist to review the new footprint. Compare revised drawings with FH-I02 and ask what fish evidence is missing (FH-I03). A permit map alone cannot answer that question.
-- **The crossing was on our exploration application:** Check the submitted drawing. It can count as notice (WU-C04). Confirm receipt and terms with the habitat officer (WU-SC02). Check the issued permit, Code and federal effects before relying on that route (FH-A01).
+- **The crossing was on our exploration application:** Check the drawing. The exploration application can count as notice of that change (WU-C04). Confirm receipt and terms with the habitat officer (WU-SC02). Check the issued permit, Code and federal effects before relying on that route (FH-A01).
 - **We add a crossing after filing:** Mark the new location. Ask the mines office about revised plans and tier (NOW-I12, NOW-C02). Confirm notice or approval with water staff (WU-A03, WU-F03). Keep the fish review open.
 - **An engineer requires a water application:** Confirm the statutory direction and affected use. Set aside that exemption (WU-C03). Call FrontCounter BC about the application (WU-CH01).
+
+### Access and clearing
+
 - **The trail now crosses private land:** Check surface ownership separately from the claim (MT-O02). Ask about entry and notice (MT-A06). For a stream change under the exploration route, check written consent too (WU-K02).
 - **Clearing rises to 60 cubic metres:** Update the timber estimate (NOW-I06). Ask forestry about an Occupant Licence to Cut (REL-04). The free use permit cannot cover that volume (NOW-O03).
+
+### Authority, timing and changed plans
+
 - **Our consultant can only prepare drawings:** Keep submission with an authorized person. Confirm current agency requirements with the permitting office (NOW-I02, NOW-CH02). Do not assume the same mandate applies elsewhere (MT-I06). A water agent needs proof (WU-I01).
 - **We receive a request for missing federal drawings:** Supply the identified gaps and confirm receipt. Allow for a fresh adequacy period (FH-SC01). Acknowledgement alone cannot settle a start date.
 - **A suspension conflicts with our saved authorization:** Pause reliance on affected work. Check dates and scope with the issuer and ask about reinstatement (FH-K01, FH-V01). A genuine old copy can be out of date.

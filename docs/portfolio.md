@@ -12,7 +12,7 @@
 | Could the intake or a new crossing affect fish? | NOW-I07, NOW-I08 and any NOW-I12 → federal location and design evidence | First expansion. Different legal test, additional habitat evidence and an independent decision even if provincial questions are resolved. Don't presume an application. |
 | What if the explorer proposes a mine instead? | Site baseline and engineering estimates → separate BC and federal entry checks | Compare EA-A01 with IA-A02. A federally designated project can also trigger BC notification under EA-A04. Check the land exception and whether already reviewable in BC. |
 
-These are **proposed** connections. For existing BC facts see the dated [titles](../profiles/bc-mineral-titles/sources.md) and [permitting](../profiles/bc-mineral-exploration-permitting/sources.md) registers. Evidence reuse means checking permission, scope, format, freshness and acceptance each time. A Nation determines its position and how its information is shared. The Crown's obligations remain its own. Do not propagate engagement records just because a second application asks about the same place.
+These are **proposed** connections. Check the dated [titles](../profiles/bc-mineral-titles/sources.md), [permitting](../profiles/bc-mineral-exploration-permitting/sources.md), [water](../profiles/bc-water-use/sources.md) and [assessment](../profiles/bc-mine-assessment/sources.md) registers for BC sources. Evidence reuse means checking permission, scope, format, freshness and acceptance each time. A Nation determines its position and how its information is shared. The Crown's obligations remain its own. Do not propagate engagement records just because a second application asks about the same place.
 
 ## If the route changes
 

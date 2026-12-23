@@ -12,11 +12,19 @@ profile_ids: ca-impact-planning, bc-mine-assessment, ca-fish-habitat
 
 ## What changes?
 
+### Mine or mill?
+
 - **The designer confirms 5,000 tonnes of ore production capacity a day:** Check the new metal mine entry (IA-A02) and project scope (IA-A01). Plan for an initial description. The Agency still decides whether assessment is required (IA-O02). Ask for the annual figure for BC (EA-A01).
 - **The larger number is mill input:** Check the mill entry separately (IA-A02). Below the mine threshold, other entries and discretionary designation still matter (IA-A04).
+
+### BC assessment and notification
+
 - **A smaller design would produce 65,000 tonnes of mineral ore a year at capacity:** Check BC effects and other categories (EA-A03). If the new mine is below review thresholds, prepare a project notification with the provincial office (EA-A04, EA-F01). Check the filing deadline now (EA-SC01).
 - **The new mine has capacity for 75,000 tonnes of mineral ore a year:** That meets the BC mineral mine threshold (EA-A01). Discuss an initial description and engagement plan with the provincial office (EA-F03). Keep federal questions open.
 - **BC posts our project notification:** Check for a decision or further review (EA-O01). Public posting alone does not clear construction (EA-K01). Confirm the next step with the provincial team (EA-CH01).
+
+### Evidence and decisions
+
 - **A Nation shared a map in confidence:** Keep it out of the public filing and this chat. Ask the Nation and each authority about permitted handling (EA-REL03, IA-REL02). Work out what can safely appear on the required maps (EA-I03).
 - **We have a survey from exploration:** Compare dates and affected areas (FH-I03). Review public information and permissions before using it (IA-I03, IA-I04). Ask the Agency and specialists where new evidence is needed.
 - **The Agency posts that assessment is unnecessary:** Check that the decision matches this project. Revisit fish and BC decisions (IA-K01, IA-REL03, EA-K02, EA-REL04). Construction readiness is unresolved.

@@ -23,16 +23,25 @@
     if (!button) return;
     var id = button.getAttribute('data-copy');
     var source = document.getElementById(id);
-    var status = document.querySelector('[data-status-for="' + id + '"]');
+    var part = button.dataset.part;
+    var status = document.querySelector('[data-status-for="' + (part ? 'parts' : id) + '"]');
     if (!source) return;
-    var label = button.textContent;
-    copyText(source.textContent).then(function () {
-      button.textContent = 'Copied';
+    var label = button.dataset.label || button.textContent;
+    button.dataset.label = label;
+    // Python offsets count Unicode code points, not UTF-16 code units.
+    var text = source.textContent;
+    if (part) text = Array.from(text).slice(+button.dataset.start, +button.dataset.end).join('');
+    copyText(text).then(function () {
+      button.textContent = part ? 'Copied part ' + part : 'Copied';
       button.classList.add('is-copied');
-      if (status) status.textContent = 'Copied to the clipboard. Paste it into a new conversation with your assistant.';
+      if (status) status.textContent = part
+        ? 'Part ' + part + ' copied. Paste it in the same conversation.'
+        : 'Copied to the clipboard. Paste it into a new conversation with your assistant.';
       setTimeout(function () { button.textContent = label; button.classList.remove('is-copied'); }, 2500);
     }, function () {
-      if (status) status.textContent = 'Copying did not work in this browser. Select the text and copy it instead.';
+      if (status) status.textContent = part
+        ? 'Download part ' + part + ' and copy the text manually.'
+        : 'Copying did not work in this browser. Select the text and copy it instead.';
     });
   });
 })();

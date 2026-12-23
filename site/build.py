@@ -602,12 +602,29 @@ def build_prompts(exercise: Exercise, site: Site) -> tuple[str, str]:
     return short, full
 
 
+def situation_groups(exercise: Exercise, heading: str) -> list[tuple[str, list[tuple[str, str]]]]:
+    """Read a complete section. Never silently truncate choices after a blank line."""
+    section = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", exercise.body, re.M | re.S)
+    groups = []
+    for line in section[1].splitlines() if section else []:
+        if not line.strip():
+            continue
+        if line.startswith("### ") and line[4:].strip():
+            groups.append((line[4:].strip(), []))
+            continue
+        item = re.fullmatch(r"- \*\*(.+?):\*\* (.+)", line)
+        if not item:
+            raise SystemExit(f"Malformed {heading} in {exercise.url}: {line}")
+        if not groups:
+            groups.append(("", []))
+        groups[-1][1].append((item[1], item[2]))
+    if not groups or any(not items for _, items in groups):
+        raise SystemExit(f"Missing {heading} items in {exercise.url}")
+    return groups
+
+
 def situations(exercise: Exercise, heading: str) -> list[tuple[str, str]]:
-    match = re.search(rf"^## {re.escape(heading)}\n+((?:- .*\n?)+)", exercise.body, re.M)
-    items = re.findall(r"^- \*\*(.+?):\*\* (.+)$", match[1], re.M) if match else []
-    if not items or len(items) != len(match[1].splitlines()):
-        raise SystemExit(f"Missing or malformed {heading} in {exercise.url}")
-    return items
+    return [item for _, items in situation_groups(exercise, heading) for item in items]
 
 
 def compare_changes(exercise: Exercise) -> str:
@@ -620,8 +637,41 @@ def compare_changes(exercise: Exercise) -> str:
             raise SystemExit(f"Unknown reference {ident} in {exercise.url}")
         return f'<a class="idref" href="{rel_url(exercise.url, references[ident])}">{ident}</a>'
 
-    return "".join(f'<details name="change"><summary>{esc(label)}</summary><p>{re.sub(rf"\b{ID_RE}\b", link, esc(answer))}</p></details>'
-                   for label, answer in situations(exercise, "What changes?"))
+    result = []
+    for heading, items in situation_groups(exercise, "What changes?"):
+        if heading:
+            result.append(f"<h3>{esc(heading)}</h3>")
+        for label, answer in items:
+            content = re.sub(rf"\b{ID_RE}\b", link, esc(answer))
+            result.append(f'<details name="change"><summary>{esc(label)}</summary><p>{content}</p></details>')
+    return "".join(result)
+
+
+PASTE_LIMIT = 12_000  # Editorial target per message. Total context must still fit.
+
+
+def paste_parts(prompt: str, limit: int = PASTE_LIMIT) -> list[tuple[str, str]]:
+    """Keep document boundaries, preferring complete sections within a long file."""
+    if limit < 1:
+        raise ValueError('Paste limit must be positive')
+    parts = []
+    for index, text in enumerate(re.split(r"(?=^===== BEGIN )", prompt, flags=re.M)):
+        label = text.splitlines()[0].split()[2] if index else "Instructions and scenario"
+        chunks = []
+        while len(text) > limit:
+            # Prefer a heading, then a paragraph or line, without tiny leading chunks.
+            for separator in ("\n## ", "\n\n", "\n"):
+                pos = text.rfind(separator, limit // 2, limit)
+                if pos != -1:
+                    break
+            end = pos + 1 if pos != -1 else limit
+            chunks.append(text[:end])
+            text = text[end:]
+        chunks.append(text)
+        for number, chunk in enumerate(chunks, 1):
+            suffix = f" ({number} of {len(chunks)})" if len(chunks) > 1 else ""
+            parts.append((label + suffix, chunk))
+    return parts
 
 
 def demo_page(exercise: Exercise, exercises: list[Exercise], site: Site) -> None:
@@ -629,19 +679,24 @@ def demo_page(exercise: Exercise, exercises: list[Exercise], site: Site) -> None
     short, full = build_prompts(exercise, site)
     site.write(url + "demo-prompt.txt", short)
     site.write(url + "fallback-prompt.txt", full)
-    # Split between complete records for assistants with per-message paste limits.
-    parts = re.split(r"(?=^===== BEGIN )", full, flags=re.M)
+    # Copy ranges refer to the existing full prompt. No second copy or runtime fetch.
+    offset = 0
     downloads = []
-    for index, part in enumerate(parts, 1):
+    for index, (label, part) in enumerate(paste_parts(full), 1):
         name = f"part-{index}.txt"
         site.write(url + name, part)
-        label = part.splitlines()[0].split()[2] if index > 1 else "Instructions and scenario"
-        downloads.append(f'<li><a href="{name}" download>{esc(label)}</a> ({len(part):,} characters)</li>')
+        downloads.append(
+            f'<li><div class="part"><span><a href="{name}" download>{esc(label)}</a>'
+            f'<br>{len(part):,} characters</span>'
+            f'<button type="button" class="button button-ghost js-only" data-copy="full-prompt" '
+            f'data-part="{index}" data-start="{offset}" data-end="{offset + len(part)}">'
+            f'Copy part {index}</button></div></li>')
+        offset += len(part)
     switches = "".join(
         f'<a href="{rel_url(url, other.url)}"{" aria-current=\"page\"" if other == exercise else ""}>'
         f'{esc(other.meta["exercise"])}</a>' for other in exercises)
     body = load_template("demo.html").substitute(
-        switches=switches, changes=compare_changes(exercise), parts="".join(downloads),
+        switches=switches, changes=compare_changes(exercise), part_count=len(downloads), parts="".join(downloads),
         title=esc(m["exercise"]), objective=esc(m["objective"]), progress=esc(m["progress"]),
         next_step=esc(m["next"]), scenario=esc(extract_scenario(exercise)),
         try_items="".join(f"<li><strong>{esc(label)}</strong> {esc(text)}</li>"

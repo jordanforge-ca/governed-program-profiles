@@ -10,6 +10,40 @@ import build
 
 
 class Composition(unittest.TestCase):
+    def test_paste_parts_are_lossless_and_bounded(self):
+        header = "Instructions 🍁\n"
+        record = "===== BEGIN first-document =====\n## Heading\n" + "長" * 80 + "\n===== END first-document =====\n"
+        next_record = "===== BEGIN last =====\n===== END last =====\n"
+        full = header + record + next_record
+        parts = build.paste_parts(full, limit=48)
+        self.assertEqual(parts[0], ("Instructions and scenario", header))
+        self.assertEqual(parts[-1], ("last", next_record))
+        self.assertEqual("".join(text for _, text in parts), full)
+        self.assertTrue(all(0 < len(text) <= 48 for _, text in parts))
+        self.assertTrue(parts[2][1].startswith("## Heading"))
+
+    def test_all_groups_use_only_selected_references(self):
+        exercise = build.Exercise("demo/", {}, """## What changes?
+
+### Title
+
+- **First:** Check.
+
+### Water
+
+- **Second:** Check WU-A01.
+
+## Things to try
+
+- **Question:** Ask.
+""", [])
+        self.assertEqual(len(build.situations(exercise, "What changes?")), 2)
+        with self.assertRaisesRegex(SystemExit, "Unknown reference WU-A01"):
+            build.compare_changes(exercise)
+        exercise.body = exercise.body.replace("- **Second:", "Second:")
+        with self.assertRaisesRegex(SystemExit, "Malformed"):
+            build.compare_changes(exercise)
+
     def test_stable_heading(self):
         html, toc, _ = build.render_markdown("## EX-FC01. Details")
         body, ids = build.add_anchors(html, toc)

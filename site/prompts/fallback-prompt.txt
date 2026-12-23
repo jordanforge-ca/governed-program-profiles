@@ -1,4 +1,4 @@
-Research simulation with a fictional company. Nothing will be submitted. Below are the complete selected research profiles and sources by Jordan Forge, built from public material ($demo_url). Use only these references. Expect $count documents. If the final END marker or a document is missing, wait for the rest. First confirm the profile versions and last source identifier in each register, then ask your first question.
+Research simulation with a fictional company. Nothing will be submitted. Below are the complete selected research profiles and sources by Jordan Forge, built from public material ($demo_url). Use only these references. Expect $count documents. The prompt may arrive in parts. Wait for all $count matching BEGIN and END pairs, even if a document spans messages. If anything is missing, ask for it before advising. First confirm the profile versions and last source identifier in each register, then ask your first question.
 
 $instructions
 
