@@ -1,39 +1,92 @@
 <section class="hero" aria-labelledby="hero-h">
-  <div class="hero-inner">
-    <p class="eyebrow eyebrow-light">The Economics of Coordination · From Mine to Market</p>
-    <h1 id="hero-h">What if BC became the easiest place in the world to develop a mine responsibly?</h1>
+  <img src="assets/exploration.webp" width="1536" height="1024" fetchpriority="high" alt="A geologist studies a map above a BC mountain creek, timber crossing and exploration camp.">
+  <div class="hero-inner container">
+    <p class="eyebrow">The Economics of Coordination · From Mine to Market</p>
+    <h1 id="hero-h">What if BC became the easiest place in the world to develop a mine <em>responsibly?</em></h1>
     <p class="hero-lead">Reducing the cost of coordination is the next generation of red tape reduction. Explore how trusted digital infrastructure could help people and businesses get things done across the economy.</p>
     <div class="hero-actions">
-      <a class="button button-primary" href="demo/">Try the AI-guided journey</a>
+      <a class="button button-primary" href="demo/">Try the AI-guided journey <span aria-hidden="true">→</span></a>
       <a class="button button-ghost" href="profiles/bc-mineral-exploration-permitting/">Explore a program profile</a>
     </div>
-    <p class="hero-note">Research prototype · fictional drilling and mine planning exercises</p>
+    <p class="hero-note">Research prototype · Fictional drilling and mine planning exercises</p>
   </div>
 </section>
 
 <section class="section mental-section" aria-labelledby="mental-h">
   <p class="eyebrow">The idea in a minute</p>
   <h2 id="mental-h">Flatten government, not people's lives.</h2>
-  <p class="lead">A new drill site changes the map. It shouldn’t mean starting every conversation again. Here’s how a team could adapt.</p>
-  <ol class="loop" aria-label="A repeating loop">
-    <li class="loop-step loop-goal">
+  <p class="lead">Your team wants to drill for copper. The trail needs a creek crossing. Who can help when the plan changes?</p>
+
+  <div class="comparison">
+    <div>
+      <h3>A route built in advance</h3>
+      <img src="assets/route.svg" width="460" height="168" alt="A portal connects a plan, titles and a permit. The crossing falls outside this example’s built-in route.">
+      <p>A one-stop portal can connect selected services. If the crossing falls outside that design, the team may have to find the next program itself.</p>
+    </div>
+    <div>
+      <h3>Programs combined around your goal</h3>
+      <img src="assets/compose.svg" width="460" height="168" alt="The same drill site connects independently to the registry for titles and mines for the plan. Adding a crossing brings in water staff.">
+      <p>In this proposal, each program publishes what it needs and delivers. Your adviser can add the water question and reuse evidence where accepted. Systems still need connections.</p>
+    </div>
+  </div>
+
+  <fieldset class="fieldwork">
+    <legend>Change the plan</legend>
+    <p>Try one change at Example Copper. The map and next steps are fictional examples.</p>
+    <div class="switch">
+      <input type="radio" name="plan" id="filed" checked>
+      <label for="filed">Crossing on file</label>
+      <input type="radio" name="plan" id="added">
+      <label for="added">Added later</label>
+      <input type="radio" name="plan" id="title-only">
+      <label for="title-only">Title only</label>
+    </div>
+    <div class="field-scene">
+      $field_map
+      <div aria-live="polite" aria-atomic="true">
+        <div class="filed">
+          <p class="eyebrow">Original application</p>
+          <h3>Did the officer receive notice?</h3>
+          <p><a href="profiles/bc-water-use/#WU-C04">BC water</a> · The exploration application can count as notice for the crossing it shows. Confirm receipt and terms with the habitat officer.</p>
+          <p><a href="profiles/bc-mineral-exploration-permitting/">Mines</a> · Check the permit and Code. <a href="profiles/ca-fish-habitat/">Fish effects</a> still need a separate look.</p>
+          <a class="arrow-link" href="demo/with/the-crossing-was-on-our-exploration-application/#outcome">Try the filed crossing</a>
+        </div>
+        <div class="added">
+          <p class="eyebrow">New location after filing</p>
+          <h3>The filed map misses this crossing.</h3>
+          <p><a href="profiles/bc-mineral-exploration-permitting/#NOW-I12">Mines</a> · Mark the new location and ask about revised plans. Keep the title list if still current and accepted.</p>
+          <p><a href="profiles/bc-water-use/">BC water</a> · Ask about notice or approval for this site. Recheck <a href="profiles/ca-fish-habitat/#FH-I03">fish habitat</a> here too.</p>
+          <a class="arrow-link" href="demo/with/we-add-a-crossing-after-filing/#outcome">Try the new crossing</a>
+        </div>
+        <div class="title-only">
+          <p class="eyebrow">New goal · Check the ground</p>
+          <h3>Who holds the four claims?</h3>
+          <p><a href="profiles/bc-mineral-titles/#MT-F02">Mineral Titles</a> · Check holders, boundaries and dates in the registry or ask staff for help. The CEO’s word alone leaves this open.</p>
+          <p>Set the application aside. Water, fish and drilling decisions can wait until you return to that goal.</p>
+          <a class="arrow-link" href="demo/with/we-only-want-to-check-title-today/#outcome">Try checking title alone</a>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+  <ol class="loop" aria-label="How the plan adapts">
+    <li class="loop-step">
       <h3><span class="loop-n" aria-hidden="true">1</span>Set a goal</h3>
-      <p>“We want to drill for copper in June. What’s still in the way?”</p>
+      <p>“We’d like to drill in June. What’s still in the way?”</p>
     </li>
-    <li class="loop-step loop-help">
+    <li class="loop-step">
       <h3><span class="loop-n" aria-hidden="true">2</span>Choose help</h3>
-      <p>Work independently, with a person or AI, or through a trusted representative.</p>
+      <p>Work independently, with a person by phone, with AI or through a trusted representative.</p>
     </li>
-    <li class="loop-step loop-orgs">
-      <h3><span class="loop-n" aria-hidden="true">3</span>Keep decisions independent</h3>
-      <p>The registry records who holds the claims. The permitting authority decides what work can go ahead.</p>
+    <li class="loop-step">
+      <h3><span class="loop-n" aria-hidden="true">3</span>Get separate decisions</h3>
+      <p>The registry records title. The permitting authority decides which work can go ahead.</p>
     </li>
-    <li class="loop-step loop-result">
+    <li class="loop-step">
       <h3><span class="loop-n" aria-hidden="true">4</span>See what changed</h3>
-      <p>“Three new sites fall beyond our claims. The old map no longer fits.”</p>
+      <p>“The permit came back. Our new crossing is outside the approved area.”</p>
     </li>
   </ol>
-  <p class="loop-return"><span><strong>Adapt the plan.</strong> Move the sites back or check who holds the new ground. Choose help again as needed.</span></p>
+  <p class="loop-return"><span><strong>Adapt the plan.</strong> Rethink the route or ask about a revision. Choose help again as needed.</span></p>
 </section>
 
 <section class="section pathway-section" aria-labelledby="path-h">
@@ -71,7 +124,7 @@
           <a class="arrow-link" href="demo/mine-planning/">Try planning</a>
         </li>
       </ol>
-      <p class="small muted">Try changes here or copy a prompt. <a href="docs/mine-to-market-evaluation/">See what’s been tested</a>.</p>
+      <p class="small muted"><a href="docs/mine-to-market-evaluation/">See what’s been tested</a>.</p>
     </li>
     <li class="stage stage-future">
       <p class="stage-status"><span class="shape shape-hollow" aria-hidden="true"></span>Future extension</p>
@@ -92,34 +145,47 @@
   <p class="small muted">No live lookups, credentials, exchanges, applications or decisions. Future stages are illustrative.</p>
 </section>
 
-<section class="section section-tint" aria-labelledby="foundations">
-  <p class="eyebrow">How it could work</p>
-  <h2 id="foundations">One survey. More than one use.</h2>
-  <p class="lead">A biologist could supply a dated survey once. With permission, a mapping service could show where the next design needs fresh fieldwork.</p>
-  <div class="branches" aria-label="Possible uses of one survey" role="group">
-    <strong>Site survey</strong>
-    <ul>
-      <li><strong>Explorer</strong> Compare a proposed creek crossing</li>
-      <li><strong>Regulator</strong> Judge whether evidence fits this application</li>
-      <li><strong>Independent service</strong> Flag changes for the next design team</li>
-    </ul>
+<section class="section survey" aria-labelledby="foundations">
+  <p class="eyebrow">Three foundations · Proposed</p>
+  <h2 id="foundations">Can we use the same survey twice?</h2>
+  <div class="survey-story">
+    <div>
+      <img src="assets/survey.svg" alt="The biologist surveyed a small area around the creek on May 12. The larger design extends beyond it." width="480" height="318">
+      <a class="arrow-link" href="demo/mine-planning/with/we-have-a-survey-from-exploration/#outcome">Try reusing the survey</a>
+    </div>
+    <div>
+      <h3>Find what’s needed</h3>
+      <p><a href="profiles/">Composable program profiles</a> let a team compare what <a href="profiles/ca-fish-habitat/#FH-I03">fish specialists</a> and <a href="profiles/ca-impact-planning/#IA-I04">federal planners</a> need. Both may find the same site observations useful.</p>
+      <h3>Reuse what can be proven</h3>
+      <p>With permission, check at the source or share a <a href="docs/evidence/">verifiable credential</a>. Each recipient decides what it accepts. The old survey leaves a gap in the new design.</p>
+      <h3>Know what changed</h3>
+      <p><a href="docs/publication/">Verifiable history</a> could show which version of the biologist’s offer you used. An authentic copy can still be out of date.</p>
+      <details>
+        <summary>What did the offline experiment prove?</summary>
+        <p>In the <a href="docs/publication/">fictional publication test</a>, a survey desk added observation dates to its offer. Both releases matched the same publisher’s signed history. Detecting a missing update required a separately saved reference to the later release.</p>
+        <p>A signature proves neither truth nor current legal authority. This test didn’t exchange credentials or check a real survey.</p>
+      </details>
+    </div>
   </div>
-  <p>Each new participant could offer a useful service without running the whole journey. Nations govern their own knowledge. A survey never substitutes for their views or Crown consultation.</p>
-  <details><summary>What does each program need?</summary>
-    <p>A <a href="profiles/">Governed Program Profile</a> describes what one organization offers, accepts and returns. People or services can combine these public descriptions around different goals.</p>
-  </details>
-  <details><summary>Which facts can travel?</summary>
-    <p>Check a record at its source or carry a verifiable credential. Share only what is needed and permitted. The recipient still checks issuer, scope, freshness and fit. <a href="docs/evidence/">Explore reusable evidence</a>.</p>
-  </details>
-  <details><summary>Which version did we rely on?</summary>
-    <p>A signed history can connect a copy to a publisher and show what changed. An old copy may still be genuine. <a href="docs/publication/">See the offline experiment</a>.</p>
-  </details>
+  <div class="growth">
+    <img src="assets/growth.svg" alt="A biologist’s survey could serve an explorer and a regulator. A new mapping service could compare coverage with the explorer’s revised plan." width="474" height="230">
+    <div>
+      <p class="eyebrow">An open market for help</p>
+      <h3>What if a mapping firm joins?</h3>
+      <p>It could sell explorers a comparison of each redesign with the survey data they have permission to use. Crews could see where to return. That could save repeat fieldwork without waiting for a government portal to add the feature.</p>
+      <p class="small">Nations govern their knowledge and participation. A survey cannot stand in for their views or Crown consultation.</p>
+    </div>
+  </div>
 </section>
 
-<section class="section" aria-labelledby="journeys-h">
-  <div class="section-head">
-    <div><h2 id="journeys-h">Start with mining. Build for the whole economy.</h2></div>
-    <a class="arrow-link" href="journeys/">Explore the journeys</a>
+<section class="section market" aria-labelledby="journeys-h">
+  <div>
+    <p class="eyebrow">Future opportunity · International trade</p>
+    <h2 id="journeys-h">From the creek to a customer.</h2>
+    <p>A buyer asks where a shipment of copper came from. A supplier could connect a facility record, an independent assessment and the batch in a <a href="docs/evidence/">product passport</a>. The buyer sets its own evidence requirements.</p>
+    <p>This is a research proposal. Interoperability and savings remain unproven.</p>
+    <a class="arrow-link" href="journeys/">Explore all journeys</a>
   </div>
-  <div class="grid-3">$journey_cards</div>
+  <img src="assets/harbour.webp" alt="Coils of copper on a wharf beside a freighter in a mountain harbour." width="1100" height="733">
 </section>
+<p class="future-links container">Future journeys <a href="journeys/secondary-suite/">Secondary Suite</a> <a href="journeys/aging-at-home/">Aging at Home</a></p>

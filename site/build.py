@@ -706,6 +706,18 @@ def paste_parts(prompt: str, limit: int = PASTE_LIMIT) -> list[tuple[str, str]]:
     return parts
 
 
+# Reuse the illustrative map on the matching drilling exercises only.
+MAP_STATES = {
+    "demo/with/the-crossing-was-on-our-exploration-application/": "filed",
+    "demo/with/we-add-a-crossing-after-filing/": "added",
+    "demo/with/we-only-want-to-check-title-today/": "title-only",
+}
+
+
+def field_map(state: str, description: str) -> str:
+    return load_template("field-map.svg").substitute(state=state, description=esc(description))
+
+
 def demo_page(exercise: Exercise, exercises: list[Exercise], site: Site, change: str = "") -> None:
     url, m = change_url(exercise, change), exercise.meta
     choices, outcome = compare_changes(exercise, change)
@@ -732,7 +744,10 @@ def demo_page(exercise: Exercise, exercises: list[Exercise], site: Site, change:
         switches=switches, changes=choices, part_count=len(downloads), parts="".join(downloads),
         outcome=outcome or f'<p>{esc(m["progress"])}</p><p><strong>Next</strong> · {esc(m["next"])}</p>',
         update=esc(change or "Starting brief"), reset=(f'<a href="{rel_url(url, exercise.url)}#outcome">Start fresh</a>' if change else ""),
-        context="Your change" if change else "Starting point", root=rel_url(url, ""),
+        context="Your change" if change else "Starting point",
+        scene=(field_map(MAP_STATES[url], change) if url in MAP_STATES else
+               f'<img src="{rel_url(url, "assets/exploration.webp")}" alt="Exploration camp beside a mountain creek." '
+               'width="1536" height="1024">'),
         documents=full.count("===== BEGIN "),
         title=esc(m["exercise"]), objective=esc(m["objective"]), scenario=esc(extract_scenario(exercise)),
         try_items="".join(f"<li><strong>{esc(label)}</strong> {esc(text)}</li>"
@@ -869,10 +884,11 @@ def journey_pages(journeys: list[Journey], site: Site, exercises: list[Exercise]
         site.write(raw, j.source.read_text(encoding="utf-8"))
 
 
-def home_page(site: Site, journeys: list[Journey], demo: Journey) -> None:
+def home_page(site: Site, demo: Journey) -> None:
     body = load_template("home.html").substitute(
+        field_map=field_map("interactive", "Fictional camp and drill site on opposite sides of a creek. "
+                            "The selected plan shows the filed crossing, a new crossing downstream or the claims to check."),
         mine_url=rel_url("", demo.url),
-        journey_cards="".join(journey_card(j, "") for j in journeys),
     )
     site.page("", "The Economics of Coordination · Governed Program Profiles", body,
               "Independent Jordan Forge research: start with mining, build reusable trusted digital infrastructure for the whole economy.",
@@ -992,7 +1008,7 @@ def main() -> int:
     # A journey explicitly selects its profiles. New unrelated profiles do not
     # silently enter the mining scenario or inflate its self-contained prompt.
     exercises = discover_exercises(demo, profiles)
-    home_page(site, journeys, demo)
+    home_page(site, demo)
     journey_pages(journeys, site, exercises)
     catalogue_page(profiles, site)
     for exercise in exercises:

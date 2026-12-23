@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 230">
+  <g fill="none" stroke="#206d66" stroke-width="3">
+    <path d="M96 48L210 88 363 48M210 88L367 152"/>
+    <path d="M210 88L110 162H367" stroke="#ac4d22" stroke-dasharray="7 5"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="19" text-anchor="middle" font-weight="600" fill="#124542">
+    <circle cx="96" cy="48" r="8" fill="#206d66"/><text x="96" y="28">Biologist</text>
+    <circle cx="363" cy="48" r="8" fill="#206d66"/><text x="363" y="28">Regulator</text>
+    <rect x="152" y="66" width="118" height="44" rx="22" fill="#125a54"/>
+    <text x="211" y="95" fill="white">Survey</text>
+    <rect x="303" y="132" width="134" height="41" rx="20" fill="#d8e9df"/>
+    <text x="370" y="159">Explorer</text>
+    <rect x="5" y="142" width="214" height="41" rx="20" fill="#9e451c"/>
+    <text x="112" y="169" fill="white">+ Mapping service</text>
+    <text x="232" y="212" fill="#96411b">New offer · Flag gaps in a redesign</text>
+  </g>
+</svg>
