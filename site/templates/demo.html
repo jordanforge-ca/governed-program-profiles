@@ -1,52 +1,51 @@
 <header class="page-head">
-  <p class="eyebrow">Mine to Market · Exploration to drilling</p>
-  <h1>Experience the guided mining journey</h1>
-  <p class="lead">Play the CEO of a fictional junior copper exploration company. Ask your preferred AI assistant to help you get ready to start drilling, using independent profiles covering title, exploration permits and possible effects on fish habitat.</p>
+  <p class="eyebrow">Mine to Market · Five-minute exercise</p>
+  <nav class="choices" aria-label="Choose a fictional scenario">$switches</nav>
+  <h1>$title</h1>
+  <p class="lead">You lead Example Copper Corp. <strong>$objective</strong></p>
+  <details><summary>Read the fictional brief</summary><p>$scenario</p></details>
 </header>
 
+<section class="exercise section-tight" aria-labelledby="try-h">
+  <h2 id="try-h">What changes your next step?</h2>
+  <p><strong>So far</strong> · $progress<br><strong>Next</strong> · $next_step</p>
+  <p>Try a change on your own or with someone you trust. Each starts from the same brief.</p>
+  $changes
+</section>
+
 <section class="section-tight primary-demo" aria-labelledby="fallback-h">
-  <h2 id="fallback-h">Copy, paste and start talking</h2>
-  <p>Copy the prompt below, then paste it into a new ChatGPT or Microsoft Copilot conversation. It includes all selected profiles in full and their source registers, so the assistant does not need to retrieve pages from the web.</p>
+  <h2 id="fallback-h">Try the conversation with AI</h2>
+  <p>Paste the complete prompt into a fresh conversation with your preferred assistant. It includes the selected profiles and sources. Use only fictional details.</p>
   <div class="prompt-actions">
     <button type="button" class="button button-primary js-only" data-copy="full-prompt">Copy demonstration prompt</button>
+    <a href="fallback-prompt.txt" download>Download text</a>
   </div>
-  <p class="copy-status" role="status" aria-live="polite" data-status-for="full-prompt"></p>
-  <details class="prompt-details">
-    <summary>See the self-contained prompt or copy manually ($full_words words)</summary>
-    <p class="small muted">The prompt is long ($full_chars characters); some assistants may impose paste limits. <a href="fallback-prompt.txt" download>Download the text if needed.</a></p>
+  <p class="copy-status" role="status" data-status-for="full-prompt"></p>
+  <details>
+    <summary>Read or copy manually ($full_words words)</summary>
     <pre class="prompt prompt-long" id="full-prompt" tabindex="0" aria-label="Self-contained prompt">$full_prompt</pre>
   </details>
-  <p class="small"><strong>Simulation only.</strong> No real application is submitted, no program is contacted and no real First Nation is named or spoken for. The assistant does not make or predict regulatory decisions. Confirm important points with the programs.</p>
-</section>
-
-<section class="section-tight" aria-labelledby="try-h">
-  <h2 id="try-h">Things to try</h2>
-  <p>Answer the assistant's questions in your own words. Here are some optional situations to explore.</p>
-  <details class="prompt-details">
-    <summary>Show suggested questions and situations</summary>
-    <ul class="try-list">
-$try_items
-    </ul>
+  <details><summary>Paste limit? Get smaller parts</summary>
+    <p>Paste each file in order in one chat. Check the last END marker before starting. The assistant still needs room for all $full_chars characters and your conversation.</p>
+    <ol>$parts</ol>
   </details>
-  <p>Explore the profiles used in this demonstration:</p>
-  <ul>$profile_links</ul>
-</section>
-
-<section class="section-tight" aria-labelledby="prompt-h">
-  <h2 id="prompt-h">Experimental: retrieve the profile from the web</h2>
-  <p>This shorter prompt points to the published profile pages, but direct web retrieval has not been reliable in assistant tests. Use the self-contained prompt above for the demonstration.</p>
-  <details class="prompt-details">
-    <summary>Try the URL-based prompt ($short_words words)</summary>
-    <div class="prompt-actions">
-      <button type="button" class="button button-ghost js-only" data-copy="short-prompt">Copy short experimental prompt</button>
-      <a href="demo-prompt.txt" download>Download text</a>
-    </div>
-    <pre class="prompt" id="short-prompt" tabindex="0" aria-label="Short experimental prompt">$short_prompt</pre>
-    <p class="copy-status" role="status" aria-live="polite" data-status-for="short-prompt"></p>
-  </details>
+  <details><summary>Questions to ask after the first reply</summary><ul class="try-list">$try_items</ul></details>
+  <p class="small">Simulation only. Nothing is submitted or verified. Keep decisions with the responsible organizations. Ask a person for help before relying on an answer. A representative needs permission for the specific action.</p>
 </section>
 
 <section class="section-tight" aria-labelledby="watch-h">
-  <h2 id="watch-h">What this prototype tests</h2>
-  <p>Can a general-purpose AI assistant combine independently governed program profiles to help a business work toward its objective? Look for concise guidance, the right program for each question, correct citations, the difference between holding title and being permitted to drill, missing evidence, honest uncertainty and appropriate human help. The <a href="$evaluation_url">cross-profile evaluation</a> and the single-profile <a href="$protocol_url">evaluation protocol</a> are available for a structured assessment.</p>
+  <h2 id="watch-h">Check the guidance</h2>
+  <p>Ask who established each fact and who still has to accept it. Compare the cited items with the records below.</p>
+  <ul>$profile_links</ul>
+  <p><a href="$evaluation_url">Evaluation questions and results</a></p>
+  <details>
+    <summary>Experimental web retrieval ($short_words words)</summary>
+    <p>Assistants have failed to read the published pages in early tests. If a version or source is missing, return to the full prompt.</p>
+    <div class="prompt-actions">
+      <button type="button" class="button button-ghost js-only" data-copy="short-prompt">Copy experimental prompt</button>
+      <a href="demo-prompt.txt" download>Download text</a>
+    </div>
+    <pre class="prompt" id="short-prompt" tabindex="0" aria-label="Short experimental prompt">$short_prompt</pre>
+    <p class="copy-status" role="status" data-status-for="short-prompt"></p>
+  </details>
 </section>

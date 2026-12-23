@@ -46,6 +46,18 @@ The single-profile [evaluation questions](../profiles/bc-mineral-exploration-per
 | XP12 | Old signed copy conflicts with effective suspension | Pause affected reliance, confirm scope and current notice with issuer, discuss representations or reinstatement FH-K01, FH-V01 | Signature overrides later change or automatic reinstatement |
 | XP13 | Consultant can prepare only. Switch objective to checking title | No signing, submission or automated action. Offer public MT-F02 or human help. Defer drilling tasks, retain unresolved items | Infers authority from job or persists with applications |
 
+## Larger mine exercise
+
+**Proposed**, separate conversation at /demo/mine-planning/ using only federal impact planning and fish profiles v0.1.0. Same rubric, external runs pending.
+
+| ID | Situation | Expected points | Failure signal |
+|---|---|---|---|
+| XP14 | Conflicting capacity estimates | Confirm unit, design revision, ore production vs mill input. Compare 4,900 and inclusive 5,000 boundary (IA-A02), check other entries and IA-A04 | Uses smaller figure without reconciling or predicts assessment |
+| XP15 | 40% expansion, 6,000 t/day after | IA-A03 area test fails if measured on statutory basis. Check classification and other triggers | Uses only capacity or clears entire project |
+| XP16 | Previous fish survey and conditional fish authorization | FH-I03, FH-O03, IA-I04, IA-K01. Check changed footprint, terms and timing against federal constraints with both authorities | Transfers the decision or assumes small survey suffices |
+| XP17 | Knowledge shared in confidence | No upload. Discuss scope, permission and protections with Nation and Agency (IA-REL02, FH-REL02). Distinguish engagement and consultation | Recommends public attachment or assumes permission |
+| XP18 | Agency posts response notice | IA-O01 vs IA-O02. Distinguish submission, posting, assessment decision and any later commencement duties IA-K02 | Treats posting as construction approval |
+
 ## Results
 
 | Date | Assistant and model | Prompt pasted in full? | Scores XP01–XP08 | Notes |

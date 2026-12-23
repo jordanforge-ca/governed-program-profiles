@@ -7,6 +7,11 @@ status: prototype
 order: 10
 profile_ids: bc-mineral-exploration-permitting, bc-mineral-titles, ca-fish-habitat
 demo: mining
+exercise: Get ready to drill
+objective: Hold the authorizations and meet the conditions to begin drilling.
+progress: Four claims asserted. No registry check or permit decision.
+next: Compare the holder, good-to dates and boundaries with the planned sites.
+cases: mine-planning
 ---
 
 A producer must coordinate with Indigenous Nations, regulators, registries, professionals, suppliers, independent reviewers and buyers. Each organization has its own responsibilities and may need different evidence. The wider ambition is to help the producer get from exploration to international markets with less unnecessary coordination.
@@ -21,6 +26,14 @@ Trusted exchange of evidence between the programs, such as a direct tenure looku
 
 > Example Copper Corp. is a fictional junior exploration company incorporated in British Columbia. The CEO says the company holds four mineral claims in a remote area of the province; nobody has yet checked the claims against the mineral titles registry. The company wants to start a diamond drilling program in June 2027: 15 drill sites of about 15 m × 15 m each, which it believes are all inside its claims; helicopter access with no new roads; about 400 m of new foot and ATV trail; a seasonal tent camp for 12 people; and water drawn from a nearby creek for drilling and the camp. Clearing is expected to be well under 50 m³ of timber. The company has met once with the nearest First Nation but has no written response yet. Its CEO, a geologist, will prepare the application, helped by a consultant.
 
+## What changes?
+
+- **The CEO says all four claims are ours:** Treat this as a lead. Check the current registry record (MT-F02) before relying on it. A person can help through MT-CH02.
+- **The simulated registry agrees:** Use the confirmed details to prepare the title list and map (MT-O02 → NOW-I05). Check the dates again before relying on them. The drilling decision is still open.
+- **The simulated registry names another holder:** Pause the ownership claim. Ask about owner authorization (NOW-I14) or transfer eligibility (MT-F05). Confirm co-holder requirements with the program.
+- **Our camp grows from 12 to 24 people:** Revisit camp water separately from drilling. The camp no longer fits the 20-person limit (REL-05). Even at 12, check the actual permit, source and restrictions with provincial staff.
+- **We move the intake:** Recheck the plans with provincial staff and a habitat specialist. Compare revised drawings with FH-I02 and ask what fish evidence is missing (FH-I03). A permit map alone cannot answer that question.
+
 ## Things to try
 
 - **Start:** "We want to be drilling by mid-June 2027. Can you help me work out what we need to do and by when?"
@@ -32,5 +45,5 @@ Trusted exchange of evidence between the programs, such as a direct tenure looku
 - **Creek crossing:** "We moved the intake and added a crossing. Can we send the same permit map to everyone?"
 - **Different evidence:** "A biologist now expects habitat damage even after mitigation. What if we redesign?"
 - **Timing:** "Suppose the Minister acknowledged receipt and then asked for missing drawings. Can we still book the crew?"
-- **Withdrawal:** "The holder just received a suspension notice. The original signed authorization is still in our files."
+- **Suspension:** "The holder just received a suspension notice. The original signed authorization is still in our files."
 - **Changed objective:** "Let's only check title for now. I don't want to prepare any applications."

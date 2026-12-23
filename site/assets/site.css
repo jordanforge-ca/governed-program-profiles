@@ -450,3 +450,13 @@ td:first-child a.idref { font-weight: 700; }
 .shape-solid { background: currentColor; }
 .shape-half { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 .shape-hollow { background: transparent; }
+
+/* Exercise choices and progressive reading */
+.choices { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 1.5rem; }
+.choices a { padding: .5rem .95rem; border: 1px solid var(--teal); border-radius: 2rem; color: var(--teal); font-weight: 600; }
+.choices [aria-current] { color: white; background: var(--teal); text-decoration: none; }
+.exercise { max-width: 52rem; }
+details { overflow-wrap: anywhere; }
+summary { color: var(--teal); font-weight: 600; cursor: pointer; padding-block: .65rem; }
+details + details { border-top: 1px solid var(--line); }
+summary:hover { text-decoration: underline; }

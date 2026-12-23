@@ -24,8 +24,16 @@ class Composition(unittest.TestCase):
         self.assertEqual(versions["bc-mineral-titles"], "0.1.1")
         self.assertEqual(versions["bc-mineral-exploration-permitting"], "0.2.1")
         self.assertEqual(versions["ca-fish-habitat"], "0.1.0")
-        self.assertIn("four mineral claims", build.extract_scenario(demo))
-        self.assertIn("Creek crossing", build.extract_events(demo))
+        drilling, planning = build.discover_exercises(demo, profiles)
+        self.assertIn("four mineral claims", build.extract_scenario(drilling))
+        self.assertIn("Creek crossing", dict(build.situations(drilling, "Things to try")))
+        self.assertEqual([p.pid for p in planning.profiles], ["ca-impact-planning", "ca-fish-habitat"])
+        for exercise in (drilling, planning):
+            short, full = build.build_prompts(exercise, build.Site(Path("."), "https://example.org"))
+            for prompt in (short, full):
+                self.assertIn(exercise.meta["objective"], prompt)
+                for _, answer in build.situations(exercise, "What changes?"):
+                    self.assertNotIn(answer, prompt)
 
     def test_independent_discovery_and_explicit_selection(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(build, "ROOT", Path(temp)):
@@ -58,7 +66,9 @@ profile_ids: {ids}
                 with self.assertRaises(SystemExit):
                     select(ids)
             for selected, excluded in (("beta", "alpha"), ("alpha", "beta")):
-                prompts = build.build_prompts(select(selected), build.Site(root, "https://example.org"), "Test")
+                exercise = build.Exercise("demo/", {"objective": "Test"},
+                                          "## Demonstration scenario\n\n> Test", select(selected))
+                prompts = build.build_prompts(exercise, build.Site(root, "https://example.org"))
                 for prompt in prompts:
                     self.assertIn(f"profiles/{selected}/", prompt)
                     self.assertNotIn(excluded, prompt)
